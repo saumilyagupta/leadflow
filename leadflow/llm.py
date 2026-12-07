@@ -18,6 +18,13 @@ class LLMTimeout(LLMError):
     pass
 
 
+class LLMFatalError(LLMError):
+    """Request can never succeed as sent (bad key, bad model, bad request): do not retry."""
+
+
+FATAL_STATUS = frozenset({400, 401, 403, 404})
+
+
 @dataclass(frozen=True)
 class LLMResponse:
     text: str
@@ -67,7 +74,13 @@ class AnthropicClient(LLMClient):
         except httpx.HTTPError as exc:
             raise LLMError("anthropic transport error: " + type(exc).__name__) from exc
         if response.status_code != 200:
-            raise LLMError("anthropic HTTP {}".format(response.status_code))
+            try:
+                error = response.json().get("error") or {}
+            except ValueError:
+                error = {}
+            error_cls = LLMFatalError if response.status_code in FATAL_STATUS else LLMError
+            raise error_cls("anthropic HTTP {} {}: {}".format(
+                response.status_code, error.get("type", ""), str(error.get("message", ""))[:200]))
         data = response.json()
         text = "".join(
             block.get("text", "") for block in data.get("content", []) if block.get("type") == "text"

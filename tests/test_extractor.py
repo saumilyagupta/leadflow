@@ -117,3 +117,16 @@ def test_retry_helper_bounds_attempts():
         retry(flaky, attempts=3, sleeper=NoSleep())
     assert len(calls) == 3
     assert retry(lambda: 7, attempts=1) == 7
+
+
+def test_fatal_errors_skip_retries_and_reason_is_recorded():
+    from leadflow.llm import LLMFatalError
+
+    primary = FakeLLM([LLMFatalError("HTTP 401 authentication_error")], model="primary")
+    fallback = FakeLLM([LLMFatalError("HTTP 401 authentication_error")], model="fallback")
+
+    with pytest.raises(ExtractionError) as info:
+        make(primary, fallback).extract(TEXT)
+
+    assert info.value.attempts == 2  # one per client, no retries
+    assert "authentication_error" in str(info.value)

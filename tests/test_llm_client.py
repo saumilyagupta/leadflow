@@ -56,3 +56,13 @@ def test_factory_uses_heuristic_without_key_and_llm_with_key():
     assert isinstance(build_extractor(Settings()), HeuristicExtractor)
     llm = build_extractor(Settings(anthropic_api_key="k"), prompt_version="v2")
     assert isinstance(llm, LLMExtractor) and llm.prompt_version == "v2"
+
+
+def test_auth_errors_are_fatal(monkeypatch):
+    from leadflow.llm import LLMFatalError
+
+    body = {"error": {"type": "authentication_error", "message": "invalid x-api-key"}}
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: FakeResponse(401, body))
+    with pytest.raises(LLMFatalError) as info:
+        AnthropicClient("key", "m").complete("s", [])
+    assert "authentication_error" in str(info.value)

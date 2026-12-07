@@ -13,7 +13,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from pydantic import ValidationError
 
 from leadflow.heuristic import heuristic_extract
-from leadflow.llm import LLMClient, LLMError
+from leadflow.llm import LLMClient, LLMError, LLMFatalError
 from leadflow.models import Extraction, ExtractionResult
 
 PROMPT_DIR = Path(__file__).resolve().parent.parent / "prompts"
@@ -96,12 +96,16 @@ class LLMExtractor:
 
     def _run_client(self, client: LLMClient, text: str, counters: dict) -> Tuple[Extraction, str, str]:
         messages = [{"role": "user", "content": wrap_lead_text(text)}]
-        last_output = None
+        last_output, last_error = None, "no attempt made"
         for attempt in range(self._attempts):
             counters["attempts"] += 1
             try:
                 response = client.complete(self._system, messages)
-            except LLMError:
+            except LLMFatalError as exc:
+                last_error = "{}: {}".format(type(exc).__name__, exc)
+                break  # retrying an auth/model error only burns time
+            except LLMError as exc:
+                last_error = "{}: {}".format(type(exc).__name__, exc)
                 self._sleep(self._delay * (2 ** attempt))
                 continue
             counters["input_tokens"] += response.input_tokens
@@ -113,20 +117,24 @@ class LLMExtractor:
                 return Extraction.model_validate(data), response.model, response.text
             except (ValueError, ValidationError) as exc:
                 error = str(exc)[:500]
+                last_error = "invalid output: " + error[:200]
                 messages = messages + [
                     {"role": "assistant", "content": response.text or "(empty)"},
                     {"role": "user", "content": self._repair.format(error=error)},
                 ]
-        raise ExtractionError("client {} exhausted".format(client.model), counters["attempts"], last_output)
+        raise ExtractionError("{} exhausted ({})".format(client.model, last_error),
+                              counters["attempts"], last_output)
 
     def extract(self, text: str) -> ExtractionResult:
         counters = {"attempts": 0, "input_tokens": 0, "output_tokens": 0}
         last_error: Optional[ExtractionError] = None
+        reasons: List[str] = []
         for index, client in enumerate(self._clients):
             try:
                 extraction, model, raw = self._run_client(client, text, counters)
             except ExtractionError as exc:
                 last_error = exc
+                reasons.append(str(exc))
                 continue
             verified, dropped = verify_evidence(extraction, text)
             return ExtractionResult(
@@ -142,7 +150,7 @@ class LLMExtractor:
                 raw_output=raw,
             )
         raise ExtractionError(
-            "all LLM clients failed",
+            "all LLM clients failed: " + "; ".join(reasons),
             counters["attempts"],
             last_error.last_output if last_error else None,
         )
