@@ -93,3 +93,11 @@ def test_confidence_and_points_always_in_range(budget, timeline, dm):
     result = score(ex(budget_inr=budget, timeline_days=timeline, is_decision_maker=dm), Channel.IG_DM, IG_ONLY)
     assert 0 <= result.points <= 100
     assert 0.0 <= result.confidence <= 1.0
+
+
+def test_regression_no_rush_lead_is_capped_below_near_hot():
+    """Eval case N3: owner + small budget + 'next year' was sent to human review as near-hot."""
+    result = score(ex(budget_inr=40000, timeline_days=365, is_decision_maker=True), Channel.WEB_FORM, EMAIL)
+    assert result.band == Band.WARM
+    assert not result.near_hot
+    assert "no rush" in result.reason

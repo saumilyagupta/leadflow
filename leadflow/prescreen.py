@@ -34,6 +34,7 @@ SENSITIVE: List[Tuple[str, List[Pattern]]] = [
                 r"\b(complain\w*|refund|scammed|cheated|fraud)\b",
                 r"\byour (service|team|work|company|app|website) (is|was) (the )?"
                 r"(worst|terrible|useless|pathetic|bad)\b",
+                r"\b(worst|pathetic|useless|fraud) (agency|company|service|team)\b",
                 r"\b(not working|broke|broken) (since|after) (you|your)\b",
                 r"\bpaisa wapas\b",
             ]
@@ -51,7 +52,7 @@ SENSITIVE: List[Tuple[str, List[Pattern]]] = [
         "abuse",
         _compile(
             [
-                r"\b(idiot|stupid|fuck\w*|bastard|shit|chutiya|bewakoof|harami)\b",
+                r"\b(idiots?|stupid|fuck\w*|bastards?|shit|chutiy[ae]|bewakoof|harami)\b",
             ]
         ),
     ),

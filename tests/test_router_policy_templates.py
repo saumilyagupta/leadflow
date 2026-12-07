@@ -113,3 +113,9 @@ def test_templates_contain_no_prices_dates_or_promises(key):
     text = render(key, build_slots(SETTINGS, "A", ServiceCategory.WEBSITE))
     assert not PRICE_OR_DATE.search(text)
     assert "STOP" in text
+
+
+def test_regression_exploring_leads_are_not_sent_clarifying_questions():
+    """Eval cases C3/X2: 'just browsing' got a clarifying question before this fix."""
+    browsing = Extraction(intent=Intent.EXPLORING)
+    assert route_for(browsing, words=4).route == Route.NURTURE

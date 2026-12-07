@@ -11,6 +11,7 @@ from leadflow.models import (
     Contact,
     Decision,
     Extraction,
+    Intent,
     LeadStatus,
     PrescreenResult,
     Route,
@@ -28,6 +29,8 @@ class LeadContext:
 
 
 def _clarify_template(score: ScoreResult, ex: Extraction):
+    if ex.intent == Intent.EXPLORING:
+        return None  # "just browsing" is an answer, not missing data; do not pester
     if ex.service_category == ServiceCategory.NONE:
         return "clarify_need"
     if "budget" in score.missing_fields and "timeline" in score.missing_fields:

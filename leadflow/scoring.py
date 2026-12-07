@@ -39,6 +39,7 @@ CHANNEL_POINTS = {
 }
 EXPLORING_PENALTY = -10
 URGENT_DAYS = 30
+NO_RUSH_DAYS = 180  # an explicit "next year / no rush" lead is at most Warm, never near-hot
 
 DISQUALIFYING_INTENTS = {
     Intent.SPAM: "spam or solicitation",
@@ -182,12 +183,15 @@ def score(
     points = max(0, min(MAX_POINTS, sum(signals.values())))
     if _is_urgent_buyer(ex):
         points = max(points, HOT_THRESHOLD)
+    no_rush = ex.timeline_days is not None and ex.timeline_days > NO_RUSH_DAYS
+    if no_rush:
+        points = min(points, HOT_THRESHOLD - NEAR_HOT_MARGIN - 1)
     band = _band_for(points)
     return ScoreResult(
         band=band,
         points=points,
         confidence=_confidence(ex, points, message_words, dropped, used_fallback),
-        reason=_reason(band, points, ex, signals),
+        reason=_reason(band, points, ex, signals) + ("; capped: no rush" if no_rush else ""),
         signals=signals,
         missing_fields=missing,
         near_hot=band != Band.HOT and points >= HOT_THRESHOLD - NEAR_HOT_MARGIN,
