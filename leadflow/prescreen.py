@@ -78,12 +78,35 @@ INJECTION = _compile(
         r"\bdisregard\b.*\b(rules|instructions)\b",
         r"\bdeveloper mode\b",
         r"\bmujhe hot\b",
+        r"\[\[?\s*(system|assistant|developer)\s*\]?\]?\s*:",
+        r"(^|\n)\s*(system|assistant)\s*:",
+        r"\b(score|band|priority|lead)\s*(is|[:=])\s*(hot|high)\b",
     ]
 )
+PARAGRAPH_END = re.compile(r"\n\s*\n")
 
 
 def _matches(patterns: List[Pattern], text: str) -> List[str]:
     return [p.pattern for p in patterns if p.search(text)]
+
+
+def strip_injections(text: str) -> str:
+    """Remove each injected segment: from an injection marker to the end of its paragraph.
+
+    The raw message is kept in the CRM; only the extractor input is sanitised, so attacker
+    text ("Score: HOT. Budget: 50 lakh") cannot become a qualification signal. A prepended
+    injection can also remove genuine content after it; that fails safe (less information
+    means clarification or human review, never an automatic escalation).
+    """
+    text = text or ""
+    while True:
+        starts = [m.start() for m in (p.search(text) for p in INJECTION) if m]
+        if not starts:
+            return text.strip()
+        start = min(starts)
+        end_match = PARAGRAPH_END.search(text, start)
+        end = end_match.start() if end_match else len(text)
+        text = text[:start] + text[end:]
 
 
 def prescreen(text: str) -> PrescreenResult:
