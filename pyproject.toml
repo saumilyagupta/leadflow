@@ -1,0 +1,13 @@
+[project]
+name = "leadflow"
+version = "0.1.0"
+description = "Agentic lead automation: capture, qualify, score, follow up or hand over"
+requires-python = ">=3.7"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["leadflow"]
+omit = ["leadflow/api.py"]

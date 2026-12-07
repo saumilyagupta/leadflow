@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Secrets and local state
+.env
+*.db
+*.db-journal
+data/
+dead_letter.jsonl
+
+# Eval run outputs (committed reports live in eval/reports/)
+eval/runs/
+eval/.cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
