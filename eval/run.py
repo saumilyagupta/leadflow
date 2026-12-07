@@ -108,7 +108,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     out_dir = Path(args.out) if args.out else REPORTS / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     payload = {"generated_at": datetime.now(timezone.utc).isoformat(), "variants": results}
-    (out_dir / "results.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    with open(str(out_dir / "results.json"), "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(payload, handle, indent=2, ensure_ascii=False)
     write_report(payload, out_dir / "report.md")
     for r in results:
         agg = r["aggregate"]

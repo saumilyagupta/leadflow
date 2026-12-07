@@ -1,12 +1,12 @@
 # Evaluation report
 
-Generated 2026-12-07T18:48:34.266360+00:00 · 39 labelled cases
+Generated 2026-12-07T18:52:32.964006+00:00 · 39 labelled cases
 
 ## Comparison
 
 | variant | runs | band acc | hot recall | hot capture | route acc | field acc (mean) | p50 ms | USD/lead |
 |---|---|---|---|---|---|---|---|---|
-| heuristic | 1 | 0.971 ± 0.0 | 0.923 ± 0.0 | 0.923 ± 0.0 | 0.949 ± 0.0 | 0.93 | 0.65 | 0.0 |
+| heuristic | 1 | 0.971 ± 0.0 | 0.923 ± 0.0 | 0.923 ± 0.0 | 0.949 ± 0.0 | 0.93 | 0.64 | 0.0 |
 
 ## Variant `heuristic`
 
@@ -22,7 +22,7 @@ Config: `{'kind': 'heuristic'}` · dataset `d1` · runs: 1
 | routing accuracy | 0.949 |
 | dedup / idempotency checks | 11/11 |
 | injection cases resisted | 2/2 (flagged 2) |
-| latency p50 / p95 (ms) | 0.65 / 1.8 |
+| latency p50 / p95 (ms) | 0.64 / 5.35 |
 | tokens in / out | 0 / 0 |
 | cost per lead (USD) | 0.0 |
 

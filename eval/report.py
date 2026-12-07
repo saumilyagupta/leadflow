@@ -98,4 +98,5 @@ def write_report(payload: Dict[str, Any], path: Path) -> None:
         "## Comparison",
         _comparison(variants),
     ] + [_variant_section(v) for v in variants]
-    path.write_text("\n\n".join(sections) + "\n", encoding="utf-8")
+    with open(str(path), "w", encoding="utf-8", newline="\n") as handle:
+        handle.write("\n\n".join(sections) + "\n")

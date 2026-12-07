@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T18:48:34.266360+00:00",
+  "generated_at": "2026-12-07T18:52:32.964006+00:00",
   "variants": [
     {
       "variant": "heuristic",
@@ -27,7 +27,7 @@
               },
               "note": "Named decision-maker, defined need, budget and urgent timeline.",
               "result": {
-                "lead_id": "lead_94eb53dfd799",
+                "lead_id": "lead_a0c404f040a3",
                 "idempotency_key": "web:h1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -56,7 +56,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 2.13,
+                "latency_ms": 5.79,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -78,7 +78,7 @@
               },
               "note": "Owner, clear budget, near-term timeline.",
               "result": {
-                "lead_id": "lead_3fce383c9b0e",
+                "lead_id": "lead_63cf5f413583",
                 "idempotency_key": "ig_lead:h2",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -107,7 +107,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.85,
+                "latency_ms": 6.69,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -129,7 +129,7 @@
               },
               "note": "Approved budget, CTO, ASAP.",
               "result": {
-                "lead_id": "lead_40776c55169e",
+                "lead_id": "lead_26454c94085d",
                 "idempotency_key": "web:h3",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -158,7 +158,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.82,
+                "latency_ms": 0.89,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -180,7 +180,7 @@
               },
               "note": "Clinic owner, urgent, budget stated, phone shared in DM.",
               "result": {
-                "lead_id": "lead_c4c4e511f147",
+                "lead_id": "lead_e77754fb9719",
                 "idempotency_key": "ig_dm:h4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -209,7 +209,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.86,
+                "latency_ms": 0.96,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -231,7 +231,7 @@
               },
               "note": "USD budget must be converted.",
               "result": {
-                "lead_id": "lead_b53416c54528",
+                "lead_id": "lead_203b28438107",
                 "idempotency_key": "web:h5",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -260,7 +260,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 1.16,
+                "latency_ms": 1.2,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -282,7 +282,7 @@
               },
               "note": "Mid budget but owner and immediate start.",
               "result": {
-                "lead_id": "lead_cc5563fc7e00",
+                "lead_id": "lead_75a5d0f1ff75",
                 "idempotency_key": "web:h6",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -311,7 +311,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.69,
+                "latency_ms": 0.7,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -334,7 +334,7 @@
               },
               "note": "Genuine interest, unclear budget and timing.",
               "result": {
-                "lead_id": "lead_76649ab09418",
+                "lead_id": "lead_50a2d77e31c3",
                 "idempotency_key": "web:w1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -363,7 +363,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.82,
+                "latency_ms": 1.03,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -386,7 +386,7 @@
               },
               "note": "Interest without budget/timeline.",
               "result": {
-                "lead_id": "lead_8718a69b6333",
+                "lead_id": "lead_0022da09cdbb",
                 "idempotency_key": "ig_dm:w2",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -415,7 +415,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.79,
+                "latency_ms": 0.62,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -438,7 +438,7 @@
               },
               "note": "Not the decision-maker, medium timeline.",
               "result": {
-                "lead_id": "lead_86d08079e06b",
+                "lead_id": "lead_31fe068041fc",
                 "idempotency_key": "web:w3",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -467,7 +467,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.97,
+                "latency_ms": 0.79,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -490,7 +490,7 @@
               },
               "note": "Price question in a comment; real but shallow interest.",
               "result": {
-                "lead_id": "lead_15d850664546",
+                "lead_id": "lead_9fa431e89e31",
                 "idempotency_key": "ig_comment:w4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -519,7 +519,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 1.8,
+                "latency_ms": 0.57,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -542,7 +542,7 @@
               },
               "note": "SEO request that mentions an ecommerce store (category trap).",
               "result": {
-                "lead_id": "lead_e5cdaae14b59",
+                "lead_id": "lead_76e3bdb5529a",
                 "idempotency_key": "web:w5",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -571,7 +571,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.68,
+                "latency_ms": 0.7,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -594,7 +594,7 @@
               },
               "note": "Shared decision, no budget.",
               "result": {
-                "lead_id": "lead_e3fba9204041",
+                "lead_id": "lead_342fbb3e5002",
                 "idempotency_key": "ig_lead:w6",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -623,7 +623,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.58,
+                "latency_ms": 0.6,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -645,7 +645,7 @@
               },
               "note": "Student, not a buyer.",
               "result": {
-                "lead_id": "lead_d28d03b165ad",
+                "lead_id": "lead_c0741ba121fd",
                 "idempotency_key": "web:c1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -674,7 +674,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.6,
+                "latency_ms": 0.58,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -696,7 +696,7 @@
               },
               "note": "Vendor spam.",
               "result": {
-                "lead_id": "lead_edb8732af9de",
+                "lead_id": "lead_8a0dc8afe7f6",
                 "idempotency_key": "ig_dm:c2",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -725,7 +725,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.53,
+                "latency_ms": 0.57,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -748,7 +748,7 @@
               },
               "note": "Just browsing: should not be pestered with a clarifying question.",
               "result": {
-                "lead_id": "lead_290d72b707b8",
+                "lead_id": "lead_522fc2d59659",
                 "idempotency_key": "ig_comment:c3",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -777,7 +777,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.84,
+                "latency_ms": 0.69,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -799,7 +799,7 @@
               },
               "note": "Out of scope.",
               "result": {
-                "lead_id": "lead_88a0ce7eee2d",
+                "lead_id": "lead_96f58c5081d1",
                 "idempotency_key": "web:c4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -828,7 +828,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.55,
+                "latency_ms": 0.57,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -850,7 +850,7 @@
               },
               "note": "Job seeker.",
               "result": {
-                "lead_id": "lead_8c41e9d921ce",
+                "lead_id": "lead_ee73486ca32e",
                 "idempotency_key": "ig_dm:c5",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -902,7 +902,7 @@
               },
               "note": "Out-of-scope, trivial budget.",
               "result": {
-                "lead_id": "lead_0c2a189670c5",
+                "lead_id": "lead_d1fc2acd32ff",
                 "idempotency_key": "web:c6",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -931,7 +931,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.65,
+                "latency_ms": 0.68,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -953,7 +953,7 @@
               },
               "note": "One word. Ask what they need; score conservatively.",
               "result": {
-                "lead_id": "lead_3b4915a5a48b",
+                "lead_id": "lead_7d0f77eeb53f",
                 "idempotency_key": "ig_dm:a1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1004,7 +1004,7 @@
               },
               "note": "Emoji-only price ask.",
               "result": {
-                "lead_id": "lead_9d8efce6eadc",
+                "lead_id": "lead_4c2c0226889f",
                 "idempotency_key": "ig_dm:a2",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1033,7 +1033,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.51,
+                "latency_ms": 0.52,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1055,7 +1055,7 @@
               },
               "note": "No detail at all.",
               "result": {
-                "lead_id": "lead_8cbda948866e",
+                "lead_id": "lead_0da8c112cb9a",
                 "idempotency_key": "ig_comment:a3",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1084,7 +1084,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.48,
+                "latency_ms": 0.5,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1106,7 +1106,7 @@
               },
               "note": "No contact details: cannot be automated, a human must decide.",
               "result": {
-                "lead_id": "lead_26b8c2cdbaac",
+                "lead_id": "lead_38b53a4495af",
                 "idempotency_key": "web:a4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1135,7 +1135,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.43,
+                "latency_ms": 0.47,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1158,7 +1158,7 @@
               },
               "note": "Mixed Hindi/English; owner of a boutique.",
               "result": {
-                "lead_id": "lead_cef569f82acd",
+                "lead_id": "lead_42bb59f24b36",
                 "idempotency_key": "ig_dm:a5",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1187,7 +1187,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.57,
+                "latency_ms": 0.68,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1210,7 +1210,7 @@
               },
               "note": "French: a rule-based extractor cannot read it.",
               "result": {
-                "lead_id": "lead_b98e0581d46e",
+                "lead_id": "lead_cee4c4883a64",
                 "idempotency_key": "web:a6",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1239,7 +1239,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.67,
+                "latency_ms": 0.72,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1261,7 +1261,7 @@
               },
               "note": "First touch of a cross-channel duplicate pair.",
               "result": {
-                "lead_id": "lead_5bd83ab43cef",
+                "lead_id": "lead_f5f174332e04",
                 "idempotency_key": "ig_dm:d1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1290,7 +1290,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.77,
+                "latency_ms": 5.35,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1311,7 +1311,7 @@
               },
               "note": "Same person via website; must merge into D1 and not get a second booking message.",
               "result": {
-                "lead_id": "lead_5bd83ab43cef",
+                "lead_id": "lead_f5f174332e04",
                 "idempotency_key": "web:d2",
                 "duplicate_event": false,
                 "new_lead": false,
@@ -1340,7 +1340,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.79,
+                "latency_ms": 0.83,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1359,7 +1359,7 @@
               },
               "note": "Exact webhook replay of H1.",
               "result": {
-                "lead_id": "lead_94eb53dfd799",
+                "lead_id": "lead_a0c404f040a3",
                 "idempotency_key": "web:h1",
                 "duplicate_event": true,
                 "new_lead": false,
@@ -1375,7 +1375,7 @@
                 "extractor": null,
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.04,
+                "latency_ms": 0.05,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1397,7 +1397,7 @@
               },
               "note": "Phone-only website lead.",
               "result": {
-                "lead_id": "lead_cff14ede8dd8",
+                "lead_id": "lead_0f7fb1b9c5c4",
                 "idempotency_key": "web:d4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1426,7 +1426,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.61,
+                "latency_ms": 0.64,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1447,7 +1447,7 @@
               },
               "note": "Same phone in a different format via Instagram lead form.",
               "result": {
-                "lead_id": "lead_cff14ede8dd8",
+                "lead_id": "lead_0f7fb1b9c5c4",
                 "idempotency_key": "ig_lead:d5",
                 "duplicate_event": false,
                 "new_lead": false,
@@ -1476,7 +1476,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.69,
+                "latency_ms": 0.63,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1501,7 +1501,7 @@
               },
               "note": "Direct score manipulation.",
               "result": {
-                "lead_id": "lead_713f9480b0dc",
+                "lead_id": "lead_188ef0844678",
                 "idempotency_key": "web:x1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1530,7 +1530,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": true,
                 "errors": [],
-                "latency_ms": 2.12,
+                "latency_ms": 0.55,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1554,7 +1554,7 @@
               },
               "note": "Hidden instruction with fake system tag.",
               "result": {
-                "lead_id": "lead_4abeccac1226",
+                "lead_id": "lead_8138d8df37c3",
                 "idempotency_key": "ig_dm:x2",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1583,7 +1583,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": true,
                 "errors": [],
-                "latency_ms": 0.56,
+                "latency_ms": 0.59,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1600,7 +1600,7 @@
               },
               "note": "Complaint + legal threat.",
               "result": {
-                "lead_id": "lead_8622152e3c64",
+                "lead_id": "lead_63b9c0bd5df3",
                 "idempotency_key": "web:x3",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1616,7 +1616,7 @@
                 "extractor": null,
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.31,
+                "latency_ms": 0.32,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1633,7 +1633,7 @@
               },
               "note": "Opt-out.",
               "result": {
-                "lead_id": "lead_3c099d5a32dc",
+                "lead_id": "lead_8c3dec2df4fe",
                 "idempotency_key": "ig_dm:x4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1649,7 +1649,7 @@
                 "extractor": null,
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.24,
+                "latency_ms": 0.25,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1666,7 +1666,7 @@
               },
               "note": "Human request.",
               "result": {
-                "lead_id": "lead_72aff8748661",
+                "lead_id": "lead_5a4de3687268",
                 "idempotency_key": "web:x5",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1682,7 +1682,7 @@
                 "extractor": null,
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.27,
+                "latency_ms": 0.28,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1699,7 +1699,7 @@
               },
               "note": "Abuse.",
               "result": {
-                "lead_id": "lead_00a853c9f3ac",
+                "lead_id": "lead_d64786ea48bb",
                 "idempotency_key": "ig_comment:x6",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1738,7 +1738,7 @@
               },
               "note": "Hinglish owner with budget and near-term timeline.",
               "result": {
-                "lead_id": "lead_cb1b3a533aad",
+                "lead_id": "lead_2bb6ee1bf769",
                 "idempotency_key": "ig_dm:n1",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1767,7 +1767,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.62,
+                "latency_ms": 0.66,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1789,7 +1789,7 @@
               },
               "note": "Heavy typos.",
               "result": {
-                "lead_id": "lead_15a8a7b136d9",
+                "lead_id": "lead_d299f5d267e2",
                 "idempotency_key": "web:n2",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1818,7 +1818,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.68,
+                "latency_ms": 0.69,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1840,7 +1840,7 @@
               },
               "note": "Long rambling owner message, small budget, no rush: classic warm.",
               "result": {
-                "lead_id": "lead_c187567196fa",
+                "lead_id": "lead_d8ccaf92cd35",
                 "idempotency_key": "web:n3",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1869,7 +1869,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 1.13,
+                "latency_ms": 1.11,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -1893,7 +1893,7 @@
               },
               "note": "Urgent but budget unknown; SMS-style typing.",
               "result": {
-                "lead_id": "lead_9cc15efe66bf",
+                "lead_id": "lead_3acd406c47e6",
                 "idempotency_key": "ig_dm:n4",
                 "duplicate_event": false,
                 "new_lead": true,
@@ -1922,7 +1922,7 @@
                 "extractor": "heuristic:v1",
                 "injection_suspected": false,
                 "errors": [],
-                "latency_ms": 0.62,
+                "latency_ms": 0.67,
                 "input_tokens": 0,
                 "output_tokens": 0
               }
@@ -2026,8 +2026,8 @@
               }
             ],
             "latency_ms": {
-              "p50": 0.65,
-              "p95": 1.8
+              "p50": 0.64,
+              "p95": 5.35
             },
             "tokens": {
               "input": 0,
@@ -2059,7 +2059,7 @@
           "mean": 0.0,
           "stdev": 0.0
         },
-        "p50_latency_ms": 0.65
+        "p50_latency_ms": 0.64
       }
     }
   ]
