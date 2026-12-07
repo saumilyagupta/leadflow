@@ -1,0 +1,22 @@
+# Prompt pack
+
+| File | Version | Purpose |
+|---|---|---|
+| `extract_v1.md` | v1 | Minimal extraction prompt: schema + security rules. Baseline. |
+| `extract_v2.md` | v2 | v1 + Indian-market normalisation guide (lakh/crore, Hinglish), intent definitions, 2 few-shot examples (one contains an injection). |
+| `repair_v1.md` | r1 | Sent as a follow-up turn when output is not valid JSON or fails schema validation. |
+
+## Design notes
+
+- **The LLM extracts, code decides.** No prompt asks the model for a score, a route or a
+  reply. That removes the main prompt-injection payoff: even a fully hijacked extraction
+  can only change fields, and every field is schema-validated and evidence-checked.
+- **Lead text is fenced** in `<lead_message>` tags, and the prompt names it as untrusted data.
+- **Verbatim evidence.** `budget_text`, `timeline_text`, `role_text`, `company`, `location`
+  must be exact quotes. `leadflow/extractor.py::verify_evidence` drops any field whose
+  quote is not in the source text, so a hallucinated budget cannot inflate the score.
+- **Normalisation lives in the prompt (v2), but checks live in code.** Pydantic enforces
+  enum values, non-negative integers and length limits; invalid output goes through the
+  repair prompt, then the fallback model, then the deterministic heuristic extractor.
+- **Versioning.** The prompt version is recorded on every audit-log row and in eval reports,
+  so a score can be traced back to the exact prompt that produced its inputs.
