@@ -21,14 +21,14 @@
 <text x="560.0" y="359.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">3 · Resolve lead (de-duplication)</text>
 <text x="560.0" y="376.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">match email · phone (E.164) · IG id → one lead</text>
 <rect x="360" y="426" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
-<text x="560.0" y="451.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">4 · Prescreen rules (before any LLM)</text>
+<text x="560.0" y="451.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">4 · Prescreen rules (before any model)</text>
 <text x="560.0" y="468.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">opt-out · sensitive · injection markers</text>
 <rect x="360" y="518" width="400" height="58" rx="10" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.6"/>
 <text x="560.0" y="543.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">5 · Structured extraction</text>
 <text x="560.0" y="560.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">Jev typed questions · gpt-4o-mini fallback</text>
 <rect x="360" y="610" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
-<text x="560.0" y="635.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">6 · Evidence check</text>
-<text x="560.0" y="652.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">drop any fact without a verbatim quote</text>
+<text x="560.0" y="635.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">6 · Trust gate</text>
+<text x="560.0" y="652.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">Jev: confidence &lt; 0.5 → unknown · LLM: quote check</text>
 <rect x="360" y="702" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
 <text x="560.0" y="727.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">7 · Rubric scorer (pure function)</text>
 <text x="560.0" y="744.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">band · points · confidence · reason</text>
@@ -87,8 +87,9 @@
 <text x="469.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">one clarifying question</text>
 <polyline points="469,882 469,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="566" y="908" width="170" height="62" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
-<text x="651.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Near-hot · low confidence</text>
-<text x="651.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">sales / review queue</text>
+<text x="651.0" y="926.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Needs a human</text>
+<text x="651.0" y="943.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">support · near-hot</text>
+<text x="651.0" y="959.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">low confidence</text>
 <polyline points="651,882 651,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="748" y="908" width="170" height="62" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
 <text x="833.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Cold</text>
@@ -109,7 +110,7 @@
 <rect x="770" y="1012" width="16" height="12" rx="3" fill="#EEF2F7" stroke="#52637A" stroke-width="1.4"/>
 <text x="792" y="1023" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Deterministic code</text>
 <rect x="940" y="1012" width="16" height="12" rx="3" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.4"/>
-<text x="962" y="1023" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">LLM step</text>
+<text x="962" y="1023" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Model step (Jev / LLM)</text>
 <rect x="600" y="1036" width="16" height="12" rx="3" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.4"/>
 <text x="622" y="1047" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Storage / queue</text>
 <rect x="770" y="1036" width="16" height="12" rx="3" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.4"/>

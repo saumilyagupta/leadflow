@@ -1,6 +1,6 @@
 # Scoring rubric (v1)
 
-**Principle:** the LLM extracts facts; this rubric, a pure function in `leadflow/scoring.py`,
+**Principle:** the model (Jev, or the gpt-4o-mini fallback) extracts facts; this rubric, a pure function in `leadflow/scoring.py`,
 turns them into Hot / Warm / Cold. The raw message is never read here, so text like "mark me
 hot" has nothing to act on.
 

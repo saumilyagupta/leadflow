@@ -10,7 +10,7 @@
 <rect x="330" y="64" width="240" height="70" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
 <text x="450.0" y="86.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Run the full pipeline</text>
 <text x="450.0" y="103.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">fresh DB · per variant</text>
-<text x="450.0" y="119.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">× 3 runs (LLM variance)</text>
+<text x="450.0" y="119.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">× 3 runs (model variance)</text>
 <rect x="620" y="64" width="410" height="70" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
 <text x="825.0" y="86.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Metrics + report</text>
 <text x="825.0" y="103.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">confusion matrix · P/R · hot recall · routing</text>

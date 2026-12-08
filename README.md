@@ -58,14 +58,17 @@ flowchart LR
     D --> P[Prescreen rules<br/>opt-out / sensitive / injection]
     P -- opt-out --> OO[Opted out<br/>never contacted]
     P -- sensitive --> H[Human queue]
-    P -- ok --> E[LLM extractor<br/>schema + repair + retries]
-    E -- all models fail --> DG[Heuristic degraded mode<br/>+ error queue]
-    E --> V[Evidence check<br/>drop unquoted facts]
-    DG --> S
-    V --> S[Rubric scorer<br/>pure function]
+    P -- ok --> J[Jev - TypeSafe<br/>typed Choice questions<br/>+ calibrated confidence]
+    J --> C[Confidence gate<br/>answer below 0.5 = unknown]
+    J -- error / fatal --> L[Fallback: gpt-4o-mini<br/>prompt v3c, JSON schema<br/>repair + retries]
+    L --> V[Evidence check<br/>drop unquoted facts]
+    L -- fails too --> DG[Heuristic degraded mode<br/>+ error queue]
+    C --> S
+    V --> S
+    DG --> S[Rubric scorer<br/>pure function]
     S --> R[Router + policy<br/>state machine, caps]
     R -- hot --> B[Booking template<br/>Meet link from config]
-    R -- near-hot / low confidence --> H
+    R -- support issue / near-hot / low confidence --> H
     R -- missing info --> Q[Clarifying question<br/>max 1 round]
     R -- warm --> W[Warm follow-up template]
     R -- cold --> NU[Nurture]
@@ -78,8 +81,9 @@ flowchart LR
 | `leadflow/normalize.py` | Instagram (Meta webhook shape) and website payloads → `NormalizedLead`, idempotency keys, contacts found inside DM text |
 | `leadflow/repository.py` | SQLite CRM. Idempotency, de-dup and one-message-per-template are **DB constraints**. Masked audit log, error queue. |
 | `leadflow/prescreen.py` | Rule-based opt-out, sensitive (complaint, legal, abuse, human request) and injection detection. Strips injected segments before extraction. |
-| `leadflow/extractor.py` | LLM extraction with Pydantic validation, repair turn, timeout backoff, fallback model, fail-fast on auth errors, verbatim-evidence check |
-| `leadflow/heuristic.py` | Deterministic extractor: offline baseline and degraded-mode fallback |
+| `leadflow/jev.py` | **Default extractor.** TypeSafe Jev: every field asked as a typed Choice question in one request; answers below Jev's own confidence become unknown |
+| `leadflow/extractor.py` | LLM fallback extractor (Pydantic validation, repair turn, timeout backoff, fail-fast on auth errors, verbatim-evidence check) and `ChainExtractor` (Jev → gpt-4o-mini) |
+| `leadflow/heuristic.py` | Deterministic extractor: offline baseline and last-resort degraded mode |
 | `leadflow/scoring.py` | Hot/Warm/Cold rubric, confidence, near-hot band ([rubric](docs/scoring_rubric.md)) |
 | `leadflow/router.py`, `policy.py` | Routing priorities, message caps, opt-out and handover checks |
 | `leadflow/state_machine.py` | Allowed status transitions, enforced in code |

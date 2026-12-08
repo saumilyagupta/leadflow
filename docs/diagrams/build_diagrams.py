@@ -28,7 +28,7 @@ KINDS = {
 LEGEND = [
     ("source", "Inbound source"),
     ("code", "Deterministic code"),
-    ("llm", "LLM step"),
+    ("llm", "Model step (Jev / LLM)"),
     ("store", "Storage / queue"),
     ("human", "Human takes over"),
     ("action", "Automated message"),
@@ -125,9 +125,9 @@ def end_to_end() -> Svg:
         ("code", ["1 · Normalise", "every source → one NormalizedLead schema"]),
         ("code", ["2 · Idempotency gate", "claim the webhook event key (DB primary key)"]),
         ("code", ["3 · Resolve lead (de-duplication)", "match email · phone (E.164) · IG id → one lead"]),
-        ("code", ["4 · Prescreen rules (before any LLM)", "opt-out · sensitive · injection markers"]),
+        ("code", ["4 · Prescreen rules (before any model)", "opt-out · sensitive · injection markers"]),
         ("llm", ["5 · Structured extraction", "Jev typed questions · gpt-4o-mini fallback"]),
-        ("code", ["6 · Evidence check", "drop any fact without a verbatim quote"]),
+        ("code", ["6 · Trust gate", "Jev: confidence < 0.5 → unknown · LLM: quote check"]),
         ("code", ["7 · Rubric scorer (pure function)", "band · points · confidence · reason"]),
         ("code", ["8 · Router + policy", "priority rules · state machine · message cap"]),
     ]
@@ -162,7 +162,7 @@ def end_to_end() -> Svg:
         ("action", ["Hot", "Google Meet booking link"]),
         ("action", ["Warm", "personalised template"]),
         ("action", ["Missing info", "one clarifying question"]),
-        ("human", ["Near-hot · low confidence", "sales / review queue"]),
+        ("human", ["Needs a human", "support · near-hot", "low confidence"]),
         ("terminal", ["Cold", "nurture, no message"]),
         ("terminal", ["Disqualified", "park (closed)"]),
     ]
@@ -326,7 +326,7 @@ def dedup() -> Svg:
 def eval_loop() -> Svg:
     s = Svg("06_evaluation_loop", 1060, 420, "Evaluation loop: measure → explain → change one thing → lock it with a test")
     s.box(30, 64, 250, 70, "store", ["Labelled dataset (82 leads)", "dev 41 (tuned) · holdout 41", "labels written before runs"], size=12.5)
-    s.box(330, 64, 240, 70, "code", ["Run the full pipeline", "fresh DB · per variant", "× 3 runs (LLM variance)"], size=12.5)
+    s.box(330, 64, 240, 70, "code", ["Run the full pipeline", "fresh DB · per variant", "× 3 runs (model variance)"], size=12.5)
     s.box(620, 64, 410, 70, "code", ["Metrics + report", "confusion matrix · P/R · hot recall · routing",
                                       "fields · dedup · injection · latency · cost"], size=12.5)
     s.box(760, 234, 270, 70, "human", ["Failure analysis", "which case · expected vs got", "root cause"], size=12.5)

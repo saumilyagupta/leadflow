@@ -2,7 +2,7 @@
 
 ![End-to-end lead flow](diagrams/01_end_to_end_flow.svg)
 
-*Colour shows who acts: grey-blue = deterministic code, purple = LLM, amber = storage/queues,
+*Colour shows who acts: grey-blue = deterministic code, purple = model (Jev, gpt-4o-mini fallback), amber = storage/queues,
 red = a human takes over, green = an automated message goes out, grey = no message.*
 
 ## Step by step

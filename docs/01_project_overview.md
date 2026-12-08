@@ -27,9 +27,11 @@ Leadflow automates that loop end to end and hands over to a person at clearly de
 
 ## The one design decision everything follows from
 
-> **The LLM reads and extracts. Code decides.**
+> **The model reads and extracts. Code decides.**
+>
+> The model is Jev (TypeSafe's structured-decision model), with gpt-4o-mini as fallback.
 
-| The LLM does | Code does |
+| The model (Jev, or the LLM fallback) does | Code does |
 |---|---|
 | Understand messy text (typos, Hinglish, French, rambling) | Decide Hot / Warm / Cold (pure function) |
 | Turn "2L, live in 3 weeks" into `budget_inr=200000, timeline_days=21` | Choose the route, in fixed priority order |
@@ -45,7 +47,7 @@ Why this split:
   never quote a price or claim availability.
 - **Guarantees can be tested.** Status rules, caps and routing are ordinary code with unit
   tests. They don't depend on a prompt behaving.
-- **Cheap and replaceable.** The LLM does one narrow job, so a small model is enough
+- **Cheap and replaceable.** The model does one narrow job, so a small, fast model is enough
   (Jev at ~$0.00005 per lead), and the provider can be swapped (Jev, OpenAI or Anthropic).
 
 ## Automated vs handed to humans
