@@ -149,6 +149,18 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 | No invented facts in messages | `templates.py` slot whitelist | template + guardrail tests |
 | Sensitive → human immediately | `prescreen.py` + router priority | `test_prescreen.py`, guardrails |
 
+## Optional configuration
+
+All off by default; see `.env.example` for the full list.
+
+| Setting | Effect |
+|---|---|
+| `LEADFLOW_QUIET_HOURS=22:00-08:00`, `LEADFLOW_QUIET_UTC_OFFSET_MIN=330` | Warm follow-ups wait until the window ends. Booking links and clarifying questions never wait. `POST /jobs/retry-deliveries` sends the deferred ones |
+| `SMTP_HOST`, `SMTP_FROM` (+ `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_PORT`) | Real email delivery; other channels stay simulated |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | A PII-masked alert when a lead is handed to a human |
+| `LEADFLOW_RATE_LIMIT_PER_MINUTE` | Per-IP webhook rate limit |
+| `LEADFLOW_LOG_JSON=1` | One JSON object per log line, for a log shipper |
+
 ## Security
 
 | Control | Behaviour |

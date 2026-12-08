@@ -72,7 +72,7 @@ Why this split:
 | Orchestration | Plain Python pipeline | The flow is linear. A graph framework would add abstraction, not capability. |
 | CRM | SQLite behind a repository class | Zero setup. Constraints give real idempotency. Maps 1:1 to Supabase/Postgres. |
 | API | FastAPI | Typed webhooks and free OpenAPI docs for the demo |
-| Delivery | Simulated outbox | Real IG/WhatsApp sending needs Meta business approval. Retry and outbox logic is real. |
+| Delivery | Simulated outbox, SMTP email, Telegram handover alerts | Real IG/WhatsApp sending needs Meta business approval. Retry and outbox logic is real. Email and Telegram are implemented and unit-tested with fakes, not run against live services. |
 
 ## Where to go next
 

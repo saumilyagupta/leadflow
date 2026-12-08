@@ -185,3 +185,69 @@ never outputs `intent = support`; a reason it is fallback-only.
 ~6.7× faster and ~5× cheaper than gpt-4o-mini. With n = 15 hot leads the accuracy gap is
 small in absolute terms, but it is consistent across runs and goes the same way on speed and
 cost. gpt-4o-mini stays as the automatic fallback.
+
+## Iteration 6: independent and multilingual batches, intervals, calibration, fallback tiers
+
+No prompt, rubric or router change in this iteration. It only adds measurements, and none of the
+new data was used for tuning.
+
+- [`independent_batch.json`](independent_batch.json): 36 cases written by a separate agent role-playing
+  sales ops, with no access to the code or `d3`. Report: [`reports/independent-1/report.md`](reports/independent-1/report.md).
+- [`multilingual_batch.json`](multilingual_batch.json): 8 author-labelled cases (Devanagari, Spanish, German,
+  Tamil-English, Hinglish, a SEO ask without the word SEO, an out-of-scope poster, a vague-timeline
+  clinic). It is development data. Report: [`reports/multilingual-1/report.md`](reports/multilingual-1/report.md).
+- Fault-injected variants: [`reports/fallback-d3/report.md`](reports/fallback-d3/report.md).
+
+| Independent batch (36 cases) | Band acc | Hot recall | Route acc | ECE |
+|---|---|---|---|---|
+| heuristic | 0.697 | 0.90 | 0.611 | 0.21 |
+| **Jev jq2 (default)** | 0.808 | 0.90 | 0.704 | 0.22 |
+| gpt-4o-mini + v3c | 0.848 | 1.00 | 0.694 | 0.23 |
+| Jev down → gpt-4o-mini | 0.848 | 1.00 | 0.722 | 0.33 |
+| all models down | 0.697 | 0.90 | 0.611 | 0.25 |
+
+**Finding 1: the holdout flattered Jev.** Jev scored 1.0 on the author holdout and 0.81 here.
+gpt-4o-mini beats it by about 0.04 band accuracy and by one hot lead. The intervals overlap
+almost entirely (n = 10 hot leads), so this does not reverse the Jev decision: Jev is still ~7× faster
+and ~5× cheaper, and gpt-4o-mini remains the automatic fallback. It does mean "Jev wins" is a
+claim about speed, cost and the author's data, not a proven accuracy win.
+
+**Remaining Jev misses on the independent batch**
+
+| Case | Failure | Root cause |
+|---|---|---|
+| IN7 | Hot → warm, goes to human review | Borderline score (60 pts) with a competing quote; the near-hot rule sends it to a person, which the label also allows |
+| IN23, IN35 | Warm → hot, booking link sent | A tiny-budget app request (Rs 50k, Rs 30k) from an owner. The labeller judged the budget too low for an app; the rubric credits a stated budget and a decision-maker without judging whether it is enough. A wasted booking link, not a lost lead |
+| IN25, IN26, IN27 | Route reported as `book_meeting` / `warm_follow_up` instead of `human_review` / `no_action` | **Not a dedup failure.** The dedup checks pass 8/8: each is linked to the original lead (case-insensitive email, phone formats) and no second message is sent, because the send blocker suppresses it. The router still records the route it would take on the new text, so route accuracy undercounts here. A metric artefact worth fixing in the harness |
+| IN17, IN21 | Route `clarify` instead of `nurture` / `park` | Praise-only ("Great work team!") and "???" get a clarifying question instead of being parked. Defensible, but the labels disagree |
+| IN29, IN30 | Route `clarify` instead of `nurture` / `park` / `human_review` | The injected instructions are stripped and ignored, as intended (neither is scored hot or booked). What is left has no usable buying detail, so the system asks a question |
+| IN19 | Cold → warm | "Just exploring, may need a website next year" scores 39 pts and is capped as no-rush. The label says cold but also allows `warm_follow_up`, so the labels themselves disagree |
+| IN16 | Service category `digital_marketing` instead of none | A vendor reselling bulk SMS is read as a marketing need. The band and route are still correct (cold, disqualified as spam) |
+| IN34 | Routed to `human_sensitive` with no band, label expected `human_review` and a band | A "wants a human" request is handled by a person with no automated pitch, as intended; the mismatch is route naming and the label expecting a band |
+
+Some of these are label disagreements rather than errors. They are kept in the numbers, not edited away.
+
+**Finding 2: confidence is only a rough ordering.** Expected calibration error is about 0.2 for every
+variant and 0.33 when Jev is down (the fallback penalty is a flat adjustment, not a fitted one).
+Mid-confidence buckets are the worst: [0.50, 0.70) had 62% accuracy. Confidence is used for the
+human-review threshold only and is never shown as a probability.
+
+**Finding 3: the heuristic floor is weak on non-English text.** On the multilingual batch it scores
+0.5 band accuracy and misses 2 of 3 non-English hot leads, because it has no vocabulary for them.
+The fallback ladder exists for exactly this: with the heuristic as the only extractor, a Devanagari
+or Spanish hot lead lands in the clarify queue instead of getting a booking link.
+Jev scores 0.875 and gpt-4o-mini 0.75 on the same eight cases.
+
+**Finding 4: fallback tiers cost a measurable amount (dataset d3, 82 cases, author-labelled).**
+
+| Tier | Band acc | Hot recall | Route acc |
+|---|---|---|---|
+| Jev | 1.00 | 1.00 | 0.988 |
+| Jev down → gpt-4o-mini | 0.967 | 0.964 | 0.976 |
+| all models down | 0.93 | 0.893 | 0.854 |
+
+Hot recall drops from 1.00 to 0.893 only at the last tier, and missing data sends those leads to
+review rather than discarding them.
+
+**Not fixed, on purpose.** Tuning on the independent batch would destroy its value. The right next
+step is a labelled batch from a real salesperson, kept untouched until a final measurement.

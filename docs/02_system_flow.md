@@ -63,8 +63,11 @@ The order encodes the business priorities:
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /webhooks/instagram`, `POST /webhooks/website` | Ingest leads (returns the pipeline result per lead) |
+| `POST /webhooks/instagram`, `POST /webhooks/website` | Ingest leads (returns the pipeline result per lead). HMAC-signed when a secret is set, and per-IP rate limited when configured |
+| `POST /simulate/{source}` | Operator-only ingest used by the dashboard simulator (needs the admin key, skips webhook signatures) |
 | `GET /leads`, `GET /leads/{id}` | CRM view: lead, activity history, outbox |
-| `GET /queues/human`, `GET /queues/errors` | What people need to act on, and what failed |
+| `GET /queues/human`, `GET /queues/errors`, `GET /summary` | What people need to act on, what failed, and dashboard totals |
 | `POST /jobs/finalize-unanswered` | Score leads that never answered their clarifying question (conservatively) |
-| `POST /jobs/retry-deliveries` | Re-send failed messages (skips opted-out / handed-over leads) |
+| `POST /jobs/retry-deliveries` | Re-send failed and quiet-hours-deferred messages (skips opted-out, handed-over and closed leads, re-checks the message cap) |
+
+Every endpoint except `/health`, the webhooks and `/dashboard` needs the `X-API-Key` header. See the Security section of the [README](../README.md#security) for how auth behaves when secrets are unset.
