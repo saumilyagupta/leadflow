@@ -4,27 +4,27 @@ Generated 2026-12-08T14:06:27.960343+00:00 · 82 labelled cases
 
 ## Comparison: holdout split (never used for tuning; the number to trust)
 
-| variant | runs | band acc | hot recall | hot capture | route acc | field acc (mean) | p50 ms | USD/lead | degraded |
-|---|---|---|---|---|---|---|---|---|---|
-| heuristic | 3 | 0.892 ± 0.0 | 0.867 ± 0.0 | 0.933 ± 0.0 | 0.805 ± 0.0 | 0.75 | 0.77 | 0.0 | 0 |
-| jev-jq2 | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 | 0.975 | 377.83 | 5.3e-05 | 0 |
-| openai-v3c-4o-mini | 3 | 0.946 ± 0.0 | 0.933 ± 0.0 | 1.0 ± 0.0 | 0.976 ± 0.0 | 0.933 | 2529.67 | 0.000254 | 0 |
+| variant | runs | band acc | hot recall | band acc 95% CI | hot recall 95% CI | ECE | hot capture | route acc | field acc (mean) | p50 ms | USD/lead | degraded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| heuristic | 3 | 0.892 ± 0.0 | 0.867 ± 0.0 | [0.753, 0.957] | [0.621, 0.963] | 0.349 | 0.933 ± 0.0 | 0.805 ± 0.0 | 0.75 | 0.77 | 0.0 | 0 |
+| jev-jq2 | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | [0.906, 1.0] | [0.796, 1.0] | 0.348 | 1.0 ± 0.0 | 1.0 ± 0.0 | 0.975 | 377.83 | 5.3e-05 | 0 |
+| openai-v3c-4o-mini | 3 | 0.946 ± 0.0 | 0.933 ± 0.0 | [0.823, 0.985] | [0.702, 0.988] | 0.282 | 1.0 ± 0.0 | 0.976 ± 0.0 | 0.933 | 2529.67 | 0.000254 | 0 |
 
 ## Comparison: dev split (prompts and rules were tuned here; optimistic)
 
-| variant | runs | band acc | hot recall | hot capture | route acc | field acc (mean) | p50 ms | USD/lead | degraded |
-|---|---|---|---|---|---|---|---|---|---|
-| heuristic | 3 | 0.971 ± 0.0 | 0.923 ± 0.0 | 0.923 ± 0.0 | 0.902 ± 0.0 | 0.93 | 0.66 | 0.0 | 0 |
-| jev-jq2 | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 | 0.976 ± 0.0 | 0.977 | 366.43 | 4.9e-05 | 0 |
-| openai-v3c-4o-mini | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 | 0.977 | 2249.42 | 0.000222 | 0 |
+| variant | runs | band acc | hot recall | band acc 95% CI | hot recall 95% CI | ECE | hot capture | route acc | field acc (mean) | p50 ms | USD/lead | degraded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| heuristic | 3 | 0.971 ± 0.0 | 0.923 ± 0.0 | [0.851, 0.995] | [0.667, 0.986] | 0.34 | 0.923 ± 0.0 | 0.902 ± 0.0 | 0.93 | 0.66 | 0.0 | 0 |
+| jev-jq2 | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | [0.898, 1.0] | [0.772, 1.0] | 0.339 | 1.0 ± 0.0 | 0.976 ± 0.0 | 0.977 | 366.43 | 4.9e-05 | 0 |
+| openai-v3c-4o-mini | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | [0.898, 1.0] | [0.772, 1.0] | 0.326 | 1.0 ± 0.0 | 1.0 ± 0.0 | 0.977 | 2249.42 | 0.000222 | 0 |
 
 ## Comparison: all cases
 
-| variant | runs | band acc | hot recall | hot capture | route acc | field acc (mean) | p50 ms | USD/lead | degraded |
-|---|---|---|---|---|---|---|---|---|---|
-| heuristic | 3 | 0.93 ± 0.0 | 0.893 ± 0.0 | 0.929 ± 0.0 | 0.854 ± 0.0 | 0.865 | 0.69 | 0.0 | 0 |
-| jev-jq2 | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | 1.0 ± 0.0 | 0.988 ± 0.0 | 0.976 | 371.7 | 5.1e-05 | 0 |
-| openai-v3c-4o-mini | 3 | 0.972 ± 0.0 | 0.964 ± 0.0 | 1.0 ± 0.0 | 0.988 ± 0.0 | 0.961 | 2365.32 | 0.000238 | 0 |
+| variant | runs | band acc | hot recall | band acc 95% CI | hot recall 95% CI | ECE | hot capture | route acc | field acc (mean) | p50 ms | USD/lead | degraded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| heuristic | 3 | 0.93 ± 0.0 | 0.893 ± 0.0 | [0.846, 0.97] | [0.728, 0.963] | 0.345 | 0.929 ± 0.0 | 0.854 ± 0.0 | 0.865 | 0.69 | 0.0 | 0 |
+| jev-jq2 | 3 | 1.0 ± 0.0 | 1.0 ± 0.0 | [0.949, 1.0] | [0.879, 1.0] | 0.343 | 1.0 ± 0.0 | 0.988 ± 0.0 | 0.976 | 371.7 | 5.1e-05 | 0 |
+| openai-v3c-4o-mini | 3 | 0.972 ± 0.0 | 0.964 ± 0.0 | [0.903, 0.992] | [0.823, 0.994] | 0.303 | 1.0 ± 0.0 | 0.988 ± 0.0 | 0.961 | 2365.32 | 0.000238 | 0 |
 
 ## Variant `heuristic`
 
@@ -35,7 +35,10 @@ Config: `{'kind': 'heuristic'}` · dataset `d3` · runs: 3
 | metric | value |
 |---|---|
 | band accuracy | 0.93 |
+| band accuracy 95% Wilson CI | [0.846, 0.97] |
 | **hot recall** | **0.893** |
+| hot recall 95% Wilson CI | [0.728, 0.963] |
+| expected calibration error (lower is better) | 0.345 |
 | hot capture rate (booked or with sales) | 0.929 |
 | routing accuracy | 0.854 |
 | dedup / idempotency checks | 19/23 |
@@ -132,7 +135,10 @@ Config: `{'kind': 'jev', 'provider': 'typesafe', 'prompt': 'jq2', 'model': 'jev-
 | metric | value |
 |---|---|
 | band accuracy | 1.0 |
+| band accuracy 95% Wilson CI | [0.949, 1.0] |
 | **hot recall** | **1.0** |
+| hot recall 95% Wilson CI | [0.879, 1.0] |
+| expected calibration error (lower is better) | 0.343 |
 | hot capture rate (booked or with sales) | 1.0 |
 | routing accuracy | 0.988 |
 | dedup / idempotency checks | 23/23 |
@@ -204,7 +210,10 @@ Config: `{'kind': 'llm', 'provider': 'openai', 'prompt': 'v3c', 'model': 'gpt-4o
 | metric | value |
 |---|---|
 | band accuracy | 0.972 |
+| band accuracy 95% Wilson CI | [0.903, 0.992] |
 | **hot recall** | **0.964** |
+| hot recall 95% Wilson CI | [0.823, 0.994] |
+| expected calibration error (lower is better) | 0.303 |
 | hot capture rate (booked or with sales) | 1.0 |
 | routing accuracy | 0.988 |
 | dedup / idempotency checks | 23/23 |

@@ -4153,7 +4153,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.846,
+              "high": 0.97
+            },
             "hot_recall": 0.893,
+            "hot_recall_ci": {
+              "low": 0.728,
+              "high": 0.963
+            },
+            "ece": 0.345,
             "hot_capture_rate": 0.929,
             "route_accuracy": 0.854,
             "field_accuracy": {
@@ -4280,7 +4289,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.851,
+                "high": 0.995
+              },
               "hot_recall": 0.923,
+              "hot_recall_ci": {
+                "low": 0.667,
+                "high": 0.986
+              },
+              "ece": 0.34,
               "hot_capture_rate": 0.923,
               "route_accuracy": 0.902,
               "field_accuracy": {
@@ -4398,7 +4416,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.753,
+                "high": 0.957
+              },
               "hot_recall": 0.867,
+              "hot_recall_ci": {
+                "low": 0.621,
+                "high": 0.963
+              },
+              "ece": 0.349,
               "hot_capture_rate": 0.933,
               "route_accuracy": 0.805,
               "field_accuracy": {
@@ -8619,7 +8646,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.846,
+              "high": 0.97
+            },
             "hot_recall": 0.893,
+            "hot_recall_ci": {
+              "low": 0.728,
+              "high": 0.963
+            },
+            "ece": 0.345,
             "hot_capture_rate": 0.929,
             "route_accuracy": 0.854,
             "field_accuracy": {
@@ -8746,7 +8782,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.851,
+                "high": 0.995
+              },
               "hot_recall": 0.923,
+              "hot_recall_ci": {
+                "low": 0.667,
+                "high": 0.986
+              },
+              "ece": 0.34,
               "hot_capture_rate": 0.923,
               "route_accuracy": 0.902,
               "field_accuracy": {
@@ -8864,7 +8909,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.753,
+                "high": 0.957
+              },
               "hot_recall": 0.867,
+              "hot_recall_ci": {
+                "low": 0.621,
+                "high": 0.963
+              },
+              "ece": 0.349,
               "hot_capture_rate": 0.933,
               "route_accuracy": 0.805,
               "field_accuracy": {
@@ -13085,7 +13139,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.846,
+              "high": 0.97
+            },
             "hot_recall": 0.893,
+            "hot_recall_ci": {
+              "low": 0.728,
+              "high": 0.963
+            },
+            "ece": 0.345,
             "hot_capture_rate": 0.929,
             "route_accuracy": 0.854,
             "field_accuracy": {
@@ -13212,7 +13275,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.851,
+                "high": 0.995
+              },
               "hot_recall": 0.923,
+              "hot_recall_ci": {
+                "low": 0.667,
+                "high": 0.986
+              },
+              "ece": 0.34,
               "hot_capture_rate": 0.923,
               "route_accuracy": 0.902,
               "field_accuracy": {
@@ -13330,7 +13402,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.753,
+                "high": 0.957
+              },
               "hot_recall": 0.867,
+              "hot_recall_ci": {
+                "low": 0.621,
+                "high": 0.963
+              },
+              "ece": 0.349,
               "hot_capture_rate": 0.933,
               "route_accuracy": 0.805,
               "field_accuracy": {
@@ -17637,7 +17718,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.949,
+              "high": 1.0
+            },
             "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.879,
+              "high": 1.0
+            },
+            "ece": 0.343,
             "hot_capture_rate": 1.0,
             "route_accuracy": 0.988,
             "field_accuracy": {
@@ -17747,7 +17837,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.898,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.772,
+                "high": 1.0
+              },
+              "ece": 0.339,
               "hot_capture_rate": 1.0,
               "route_accuracy": 0.976,
               "field_accuracy": {
@@ -17856,7 +17955,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.906,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.796,
+                "high": 1.0
+              },
+              "ece": 0.348,
               "hot_capture_rate": 1.0,
               "route_accuracy": 1.0,
               "field_accuracy": {
@@ -22068,7 +22176,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.949,
+              "high": 1.0
+            },
             "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.879,
+              "high": 1.0
+            },
+            "ece": 0.348,
             "hot_capture_rate": 1.0,
             "route_accuracy": 0.988,
             "field_accuracy": {
@@ -22178,7 +22295,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.898,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.772,
+                "high": 1.0
+              },
+              "ece": 0.346,
               "hot_capture_rate": 1.0,
               "route_accuracy": 0.976,
               "field_accuracy": {
@@ -22287,7 +22413,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.906,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.796,
+                "high": 1.0
+              },
+              "ece": 0.351,
               "hot_capture_rate": 1.0,
               "route_accuracy": 1.0,
               "field_accuracy": {
@@ -26499,7 +26634,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.949,
+              "high": 1.0
+            },
             "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.879,
+              "high": 1.0
+            },
+            "ece": 0.348,
             "hot_capture_rate": 1.0,
             "route_accuracy": 0.988,
             "field_accuracy": {
@@ -26609,7 +26753,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.898,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.772,
+                "high": 1.0
+              },
+              "ece": 0.348,
               "hot_capture_rate": 1.0,
               "route_accuracy": 0.976,
               "field_accuracy": {
@@ -26718,7 +26871,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.906,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.796,
+                "high": 1.0
+              },
+              "ece": 0.348,
               "hot_capture_rate": 1.0,
               "route_accuracy": 1.0,
               "field_accuracy": {
@@ -31016,7 +31178,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.903,
+              "high": 0.992
+            },
             "hot_recall": 0.964,
+            "hot_recall_ci": {
+              "low": 0.823,
+              "high": 0.994
+            },
+            "ece": 0.303,
             "hot_capture_rate": 1.0,
             "route_accuracy": 0.988,
             "field_accuracy": {
@@ -31126,7 +31297,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.898,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.772,
+                "high": 1.0
+              },
+              "ece": 0.326,
               "hot_capture_rate": 1.0,
               "route_accuracy": 1.0,
               "field_accuracy": {
@@ -31235,7 +31415,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.823,
+                "high": 0.985
+              },
               "hot_recall": 0.933,
+              "hot_recall_ci": {
+                "low": 0.702,
+                "high": 0.988
+              },
+              "ece": 0.282,
               "hot_capture_rate": 1.0,
               "route_accuracy": 0.976,
               "field_accuracy": {
@@ -35447,7 +35636,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.903,
+              "high": 0.992
+            },
             "hot_recall": 0.964,
+            "hot_recall_ci": {
+              "low": 0.823,
+              "high": 0.994
+            },
+            "ece": 0.302,
             "hot_capture_rate": 1.0,
             "route_accuracy": 0.988,
             "field_accuracy": {
@@ -35557,7 +35755,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.898,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.772,
+                "high": 1.0
+              },
+              "ece": 0.326,
               "hot_capture_rate": 1.0,
               "route_accuracy": 1.0,
               "field_accuracy": {
@@ -35666,7 +35873,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.823,
+                "high": 0.985
+              },
               "hot_recall": 0.933,
+              "hot_recall_ci": {
+                "low": 0.702,
+                "high": 0.988
+              },
+              "ece": 0.279,
               "hot_capture_rate": 1.0,
               "route_accuracy": 0.976,
               "field_accuracy": {
@@ -39878,7 +40094,16 @@
                 "support": 22
               }
             },
+            "band_accuracy_ci": {
+              "low": 0.903,
+              "high": 0.992
+            },
             "hot_recall": 0.964,
+            "hot_recall_ci": {
+              "low": 0.823,
+              "high": 0.994
+            },
+            "ece": 0.305,
             "hot_capture_rate": 1.0,
             "route_accuracy": 0.988,
             "field_accuracy": {
@@ -39988,7 +40213,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.898,
+                "high": 1.0
+              },
               "hot_recall": 1.0,
+              "hot_recall_ci": {
+                "low": 0.772,
+                "high": 1.0
+              },
+              "ece": 0.326,
               "hot_capture_rate": 1.0,
               "route_accuracy": 1.0,
               "field_accuracy": {
@@ -40097,7 +40331,16 @@
                   "support": 11
                 }
               },
+              "band_accuracy_ci": {
+                "low": 0.823,
+                "high": 0.985
+              },
               "hot_recall": 0.933,
+              "hot_recall_ci": {
+                "low": 0.702,
+                "high": 0.988
+              },
+              "ece": 0.285,
               "hot_capture_rate": 1.0,
               "route_accuracy": 0.976,
               "field_accuracy": {

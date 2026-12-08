@@ -89,7 +89,9 @@ Wilson 95% intervals, expected calibration error (ECE) and fault-injected fallba
 (`fallback-jev-down`, `fallback-all-down`) were added. Results and interpretation are in the
 [README](../README.md#independent-batch-confidence-intervals-and-calibration). Short version: the batch is
 harder than the holdout (Jev 0.81 vs 1.0 band accuracy), ECE is about 0.2 so confidence is a ranking signal
-rather than a probability, and each fallback tier loses a measurable amount of accuracy.
+rather than a probability, and each fallback tier loses a measurable amount of accuracy
+(on the 82-case dataset: band accuracy 1.00 with Jev, 0.967 with Jev down, 0.93 with all models down; hot
+recall 1.00, 0.964, 0.893; see `eval/reports/fallback-d3`).
 `eval/multilingual_batch.json` (8 author-labelled cases) is development data for non-English and category-trap leads.
 
 ## Read this before quoting the numbers

@@ -231,6 +231,10 @@ The reports include a reliability table. A further 8-case multilingual batch
 shows why the fallback ladder matters: the heuristic floor gets band accuracy 0.5 and misses 2 of 3
 non-English hot leads, while Jev scores 0.875 and gpt-4o-mini 0.75.
 
+On the 82-case dataset (author-labelled, so optimistic) the same fault injection gives band accuracy
+and hot recall of 1.00 / 1.00 for Jev, 0.967 / 0.964 with Jev down (gpt-4o-mini takes over) and
+0.93 / 0.893 with every model down (heuristic floor). Reports: `eval/reports/fallback-d3`.
+
 ### Caveats
 
 - **Small n.** 15 hot leads in the holdout means one error is ~7 points of hot recall.
