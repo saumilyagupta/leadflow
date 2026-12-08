@@ -46,3 +46,14 @@ def test_jobs_endpoints(client):
     finalised = client.post("/jobs/finalize-unanswered").json()["data"]
     assert len(finalised) == 1
     assert client.post("/jobs/retry-deliveries").json()["data"] == {"sent": 0}
+
+
+def test_dashboard_and_summary(client):
+    client.post("/webhooks/website", json=samples.web_form("api-d1", "Founder, website, budget 2 lakh, ASAP", name="A", email="a@x.io"))
+
+    page = client.get("/dashboard")
+    summary = client.get("/summary").json()["data"]
+
+    assert page.status_code == 200 and "Leadflow" in page.text
+    assert summary["total_leads"] == 1 and summary["by_band"] == {"hot": 1}
+    assert summary["messages_sent"] == 1 and summary["recent_outbox"][0]["template"] == "book_meeting"

@@ -3,9 +3,12 @@
 Run: uvicorn leadflow.api:app --reload
 """
 import logging
+from collections import Counter
+from pathlib import Path
 from typing import Any, Dict
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
 from leadflow.delivery import retry_failed
 from leadflow.factory import build_pipeline
@@ -13,6 +16,7 @@ from leadflow.models import LeadStatus
 from leadflow.normalize import PayloadError
 
 logger = logging.getLogger("leadflow.api")
+DASHBOARD_HTML = Path(__file__).resolve().parent / "static" / "dashboard.html"
 app = FastAPI(title="Leadflow", version="0.1.0")
 pipeline = build_pipeline()
 
@@ -75,3 +79,30 @@ def finalize_unanswered() -> Dict[str, Any]:
 @app.post("/jobs/retry-deliveries")
 def retry_deliveries() -> Dict[str, Any]:
     return {"success": True, "data": {"sent": retry_failed(pipeline.repo, pipeline.deliverer)}, "error": None}
+
+
+@app.get("/summary")
+def summary() -> Dict[str, Any]:
+    """Aggregates for the dashboard: counts by status / band / route, queues, recent outbox."""
+    leads = pipeline.repo.list_leads()
+    outbox = pipeline.repo.outbox()
+    data = {
+        "total_leads": len(leads),
+        "by_status": dict(Counter(l.status.value for l in leads)),
+        "by_band": dict(Counter(l.band or "unscored" for l in leads)),
+        "human_queue": len([l for l in leads if l.status == LeadStatus.HANDED_OVER]),
+        "errors_open": len(pipeline.repo.errors()),
+        "messages_sent": len([m for m in outbox if m["status"] == "sent"]),
+        "messages_failed": len([m for m in outbox if m["status"] == "failed"]),
+        "extractor": getattr(pipeline.extractor, "name", "unknown"),
+        "recent_outbox": [
+            {k: m[k] for k in ("lead_id", "template", "channel", "status", "created_at", "body")}
+            for m in outbox[-10:][::-1]
+        ],
+    }
+    return {"success": True, "data": data, "error": None}
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard() -> HTMLResponse:
+    return HTMLResponse(DASHBOARD_HTML.read_text(encoding="utf-8"))

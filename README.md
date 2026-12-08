@@ -25,7 +25,7 @@ cp .env.example .env              # optional: add OPENAI_API_KEY
 pytest --cov                      # 173 tests, ~96% coverage, never calls a paid API
 python -m eval.run                # eval harness -> eval/reports/heuristic/report.md
 python scripts/replay_demo.py     # hot / warm / cold / adversarial / duplicate / opt-out end to end
-uvicorn leadflow.api:app --reload # webhooks on http://127.0.0.1:8000/docs
+uvicorn leadflow.api:app --reload # dashboard: http://127.0.0.1:8000/dashboard · API: /docs
 ```
 
 With `OPENAI_API_KEY` in `.env`, extraction uses gpt-4o-mini with prompt v3 and falls back
