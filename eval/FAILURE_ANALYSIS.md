@@ -99,3 +99,51 @@ from 0.87 to 1.0, while 4o-mini→4o on v2 moved it to 0.97.
 - **Calibration can't be judged yet.** Every confidence bucket is 100% accurate on `d1`, so
   whether confidence tracks error is unknown until a dataset produces errors.
 - **Costs use assumed list prices** (`eval/pricing.json`). Verify them before quoting.
+
+## Iteration 4: Jev experiment and an 80-case dataset with a held-out split
+
+**Dataset d2:** the 39 original cases became the `dev` split. 41 harder `holdout` cases were
+added, with labels written before any run and never used for tuning. See
+[README.md](README.md) for the protocol.
+
+**Leakage found and fixed first.** Jev question set `jq1` contained 19 phrases copied verbatim
+from the dataset, and prompt v3 had one near-copy, so their 100% dev scores
+(`reports/jev-experiment/`) are contaminated. They were replaced by `jq2` and `v3c`, and a
+test now blocks dataset phrases in the Jev questions.
+
+Report: [`reports/d2-holdout/report.md`](reports/d2-holdout/report.md) (3 runs per variant)
+
+**Holdout split (41 cases, 15 hot): the number to trust**
+
+| Variant | Band acc | Hot recall | Route acc | Field acc | p50 latency | USD/lead |
+|---|---|---|---|---|---|---|
+| heuristic | 0.892 | 0.867 | 0.805 | 0.75 | <1 ms | 0 |
+| gpt-4o-mini + v3c | 0.946 | 0.933 | 0.927 | 0.933 | 2.4 s | 0.00026 |
+| **Jev jq2** | **1.0** | **1.0** | **0.951** | **0.975** | **0.37 s** | **0.00005** |
+
+Every variant was stable across runs (stdev 0). On `dev`, gpt-4o-mini still scores 1.0 and
+Jev 0.974 routing. That gap is the tuning advantage the holdout exposes.
+
+### Holdout failures
+
+| Case | Variant(s) | Failure | Root cause |
+|---|---|---|---|
+| **HX3** Devanagari complaint + consumer-court threat | **all** | Sent a clarifying question to an angry customer | Prescreen regexes are English/Hinglish only. Both LLM and Jev correctly said intent `support`, but **the router has no rule for `support`**, so it fell through to clarify. |
+| **HX4** sarcastic complaint ("Great job guys, the site… down for 3 days") | **all** | Clarifying question (heuristic: **booked a meeting**) | Sarcasm defeats the regexes. Same missing `support` route. |
+| HA5 Devanagari Hindi, owner, ₹3 lakh app | gpt-4o-mini, heuristic | Hot → near-hot, so human review (4o-mini); Hot → clarify (heuristic) | 4o-mini missed the decision-maker in "अपने ब्रांड". The heuristic can't read Devanagari. |
+| HW5 "could a bot help? What's the process?" | gpt-4o-mini | Warm → Cold, nurture | 4o-mini still labels a process question `exploring` despite the v3 rule. Jev got it right. |
+| HC1/HC2/HC3/HC7, HW5, HN1, HN2 | heuristic | Various | Vocabulary limits (spam emoji pitch, MBA case study, iPhones, vendor phrasing, SMS-speak) |
+
+### What this means
+
+1. **Jev wins on this task.** Holdout band accuracy is 1.0 vs 0.946, it's 6.5× faster and
+   about 5× cheaper per lead. It also answered the Hindi decision-maker and the "process?"
+   intent correctly where 4o-mini didn't. With 15 hot leads, 1.0 vs 0.933 is one lead,
+   so this is a clear signal but not a large sample.
+2. **The biggest finding is a system gap, not a model gap.** Two existing customers
+   complaining (Hindi, sarcasm) got an automated reply under every extractor. The models had
+   already flagged `intent = support`; the router just ignored it. The fix is one routing
+   rule: `support` → human. **Not applied yet:** applying it would turn HX3/HX4 into tuned
+   cases, so they'd move to `dev` and new holdout complaints would be needed (README §5).
+3. **Not yet measured:** a Jev Noul "is this a complaint / legal threat?" check as a second
+   prescreen layer, which would cover non-English sensitive messages before extraction.

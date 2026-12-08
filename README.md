@@ -134,8 +134,14 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 
 ## Evaluation
 
-`eval/dataset.json`: 39 labelled synthetic leads (hot 6, warm 6, cold 6, ambiguous 6,
-duplicates/replays 5, adversarial/sensitive 6, noisy 4).
+`eval/dataset.json`: **80 labelled synthetic leads**. The `dev` split (39) was used for
+tuning; the `holdout` split (41, harder) never was. How the eval is built:
+[eval/README.md](eval/README.md).
+
+**Held-out results (the numbers to trust):** Jev (TypeSafe) band 1.0 / hot recall 1.0 /
+routing 0.951 at 0.37 s and $0.00005 per lead; gpt-4o-mini + v3c 0.946 / 0.933 / 0.927 at 2.4 s
+and $0.00026; heuristic 0.892 / 0.867 / 0.805. All extractors missed two non-English or
+sarcastic complaints because the router has no `support` → human rule (fix pending).
 
 Final comparison (`eval/reports/openai-final/report.md`, 3 runs each, mean ± stdev):
 

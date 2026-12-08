@@ -40,6 +40,8 @@ VARIANTS = {
     "openai-v3-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v3", "model": "gpt-4o-mini"},
     "openai-v3-4o": {"kind": "llm", "provider": "openai", "prompt": "v3", "model": "gpt-4o"},
     "jev-jq1": {"kind": "jev", "provider": "typesafe", "prompt": "jq1", "model": "jev-latest"},
+    "jev-jq2": {"kind": "jev", "provider": "typesafe", "prompt": "jq2", "model": "jev-latest"},
+    "openai-v3c-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v3c", "model": "gpt-4o-mini"},
     "anthropic-v1-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v1", "model": "claude-haiku-4-5-20251001"},
     "anthropic-v2-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v2", "model": "claude-haiku-4-5-20251001"},
 }
@@ -53,7 +55,8 @@ def make_extractor(variant: Dict[str, Any], settings: Settings):
     if variant["kind"] == "heuristic":
         return HeuristicExtractor()
     if variant["kind"] == "jev":
-        return JevExtractor(JevClient(provider_key(variant, settings), variant["model"], settings.llm_timeout_s))
+        return JevExtractor(JevClient(provider_key(variant, settings), variant["model"], settings.llm_timeout_s),
+                            question_set=variant["prompt"])
     client = make_client(variant["provider"], provider_key(variant, settings), variant["model"],
                          settings.llm_timeout_s)
     return LLMExtractor([client], prompt_version=variant["prompt"])
@@ -73,7 +76,8 @@ def run_once(cases: List[Dict[str, Any]], extractor, settings: Settings) -> List
         spec = specs[case.get("replay_of")] if case.get("replay_of") else case["spec"]
         results = pipe.process(samples.source_of(spec), samples.build(spec))
         result = results[0].model_dump()
-        records.append({"id": case["id"], "category": case["category"], "labels": case["labels"],
+        records.append({"id": case["id"], "category": case["category"], "split": case.get("split", "dev"),
+                        "labels": case["labels"],
                         "note": case.get("note"), "result": result})
     return records
 
@@ -86,9 +90,27 @@ def run_variant(name: str, runs: int, settings: Settings) -> Dict[str, Any]:
     all_runs = []
     for _ in range(runs):
         records = run_once(dataset["cases"], make_extractor(variant, settings), settings)
-        all_runs.append({"records": records, "summary": summarise(records, price)})
-    return {"variant": name, "config": variant, "dataset_version": dataset["version"],
-            "runs": all_runs, "aggregate": aggregate([r["summary"] for r in all_runs])}
+        all_runs.append(summarise_run(records, price))
+    return finish_variant({"variant": name, "config": variant, "dataset_version": dataset["version"]}, all_runs)
+
+
+SPLITS = ("dev", "holdout")
+
+
+def summarise_run(records: List[Dict[str, Any]], price) -> Dict[str, Any]:
+    """Summary over all cases plus one per split (holdout is the number to trust)."""
+    by_split = {}
+    for split in SPLITS:
+        subset = [r for r in records if r.get("split", "dev") == split]
+        if subset:
+            by_split[split] = summarise(subset, price)
+    return {"records": records, "summary": summarise(records, price), "by_split": by_split}
+
+
+def finish_variant(meta: Dict[str, Any], runs: List[Dict[str, Any]]) -> Dict[str, Any]:
+    splits = sorted({s for r in runs for s in r["by_split"]})
+    return dict(meta, runs=runs, aggregate=aggregate([r["summary"] for r in runs]),
+                aggregate_by_split={s: aggregate([r["by_split"][s] for r in runs]) for s in splits})
 
 
 def aggregate(summaries: List[Dict[str, Any]]) -> Dict[str, Any]:
@@ -142,8 +164,9 @@ def rebuild(results_path: Path, keep: Optional[List[str]]) -> Dict[str, Any]:
         if keep and v["variant"] not in keep:
             continue
         price = pricing.get(v["config"].get("model", ""), {}).get("usd_per_mtok")
-        runs = [{"records": r["records"], "summary": summarise(r["records"], price)} for r in v["runs"]]
-        variants.append(dict(v, runs=runs, aggregate=aggregate([r["summary"] for r in runs])))
+        runs = [summarise_run(r["records"], price) for r in v["runs"]]
+        meta = {k: v[k] for k in ("variant", "config", "dataset_version")}
+        variants.append(finish_variant(meta, runs))
     return dict(payload, variants=variants)
 
 

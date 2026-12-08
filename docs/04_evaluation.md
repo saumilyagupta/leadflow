@@ -4,8 +4,10 @@
 
 ## Dataset
 
-`eval/dataset.json` (version `d1`): 39 synthetic leads. Labels were written from business
-judgement **before** the first system run.
+`eval/dataset.json` (version `d2`): **80 synthetic leads** in two splits. `dev` has 39 cases;
+prompts and rules were tuned on them. `holdout` has 41 harder cases with labels written before any
+run and never used for tuning. Full protocol: [`eval/README.md`](../eval/README.md).
+The category table below describes the dev split.
 
 | Category | Cases | Examples |
 |---|---|---|
@@ -57,6 +59,18 @@ Final comparison ([`eval/reports/openai-final/report.md`](../eval/reports/openai
 
 **Takeaway:** going from prompt v2 to v3 helped more than going from gpt-4o-mini to gpt-4o.
 The cheap model with a precise prompt matched the expensive one.
+
+## Iteration 4: Jev vs gpt-4o-mini on the held-out split
+
+| Variant (holdout, 41 cases) | Band acc | Hot recall | Route acc | p50 latency | USD/lead |
+|---|---|---|---|---|---|
+| heuristic | 0.892 | 0.867 | 0.805 | <1 ms | 0 |
+| gpt-4o-mini + v3c | 0.946 | 0.933 | 0.927 | 2.4 s | 0.00026 |
+| **Jev (TypeSafe) jq2** | **1.0** | **1.0** | **0.951** | **0.37 s** | **0.00005** |
+
+Every extractor failed the same two holdout cases: a Devanagari complaint and a sarcastic one.
+The models flagged `intent = support`, but the router has no rule for it. See
+[`eval/FAILURE_ANALYSIS.md`](../eval/FAILURE_ANALYSIS.md), iteration 4.
 
 ## Read this before quoting the numbers
 

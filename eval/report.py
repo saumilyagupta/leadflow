@@ -11,12 +11,15 @@ def _table(headers: List[str], rows: List[List[Any]]) -> str:
     return "\n".join(lines)
 
 
-def _comparison(variants: List[Dict[str, Any]]) -> str:
+def _comparison(variants: List[Dict[str, Any]], split: str = None) -> str:
     rows = []
     for v in variants:
-        a = v["aggregate"]
+        a = v["aggregate_by_split"].get(split) if split else v["aggregate"]
+        if a is None:
+            continue
         fmt = lambda k: "{} ± {}".format(a[k]["mean"], a[k]["stdev"])  # noqa: E731
-        fields = v["runs"][0]["summary"]["field_accuracy"]
+        first = v["runs"][0]["by_split"][split] if split else v["runs"][0]["summary"]
+        fields = first["field_accuracy"]
         mean_field = [f["accuracy"] for f in fields.values() if f["accuracy"] is not None]
         rows.append([v["variant"], len(v["runs"]), fmt("band_accuracy"), fmt("hot_recall"),
                      fmt("hot_capture_rate"), fmt("route_accuracy"),
@@ -42,10 +45,10 @@ def _failures(records: List[Dict[str, Any]]) -> str:
                 if not (field == "service_category" and expected is None):
                     problems.append("{}: {}→{}".format(field, expected, extraction.get(field)))
         if problems:
-            rows.append([r["id"], r["category"], "; ".join(problems), res.get("reason")])
+            rows.append([r["id"], r.get("split", "dev"), r["category"], "; ".join(problems), res.get("reason")])
     if not rows:
         return "_No failures._"
-    return _table(["case", "category", "what went wrong (expected→got)", "system reason"], rows)
+    return _table(["case", "split", "category", "what went wrong (expected→got)", "system reason"], rows)
 
 
 def _variant_section(v: Dict[str, Any]) -> str:
@@ -91,13 +94,38 @@ def _variant_section(v: Dict[str, Any]) -> str:
     return "\n\n".join(parts)
 
 
+def _split_headline(v: Dict[str, Any]) -> str:
+    rows = []
+    for split, s in v["runs"][0]["by_split"].items():
+        cm = s["confusion_matrix"]
+        rows.append([split, s["cases"], s["band_accuracy"], s["hot_recall"], s["route_accuracy"],
+                     "{}/{}".format(s["dedup"]["passed"], s["dedup"]["total"]),
+                     "{}/{}".format(s["injection"]["resisted"], s["injection"]["cases"]),
+                     " · ".join("{}→{}".format(b, cm[b][b]) for b in BANDS)])
+    return _table(["split", "cases", "band acc", "hot recall", "route acc", "dedup", "injection", "correct per band"], rows)
+
+
 def write_report(payload: Dict[str, Any], path: Path) -> None:
     variants = payload["variants"]
+    has_holdout = any("holdout" in v.get("aggregate_by_split", {}) for v in variants)
     sections = [
         "# Evaluation report",
         "Generated {} · {} labelled cases".format(payload["generated_at"], variants[0]["runs"][0]["summary"]["cases"]),
-        "## Comparison",
-        _comparison(variants),
-    ] + [_variant_section(v) for v in variants]
+    ]
+    if has_holdout:
+        sections += [
+            "## Comparison: holdout split (never used for tuning; the number to trust)",
+            _comparison(variants, "holdout"),
+            "## Comparison: dev split (prompts and rules were tuned here; optimistic)",
+            _comparison(variants, "dev"),
+            "## Comparison: all cases",
+            _comparison(variants),
+        ]
+    else:
+        sections += ["## Comparison", _comparison(variants)]
+    for v in variants:
+        sections.append(_variant_section(v))
+        if v["runs"][0].get("by_split"):
+            sections += ["### By split (run 1)", _split_headline(v)]
     with open(str(path), "w", encoding="utf-8", newline="\n") as handle:
         handle.write("\n\n".join(sections) + "\n")
