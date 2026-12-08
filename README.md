@@ -42,8 +42,13 @@ Extraction provider is picked from the keys in `.env`:
 Force one with `LEADFLOW_LLM_PROVIDER=typesafe|openai|anthropic`. To reproduce the model
 comparison: `python -m eval.run --variants heuristic,jev-jq2,openai-v3c-4o-mini --runs 3`.
 
-Developed and tested on Python 3.7 (the only interpreter on the dev machine). The code uses
-no newer syntax, so it also runs on 3.8+.
+Developed and tested on Python 3.7.3 (pinned in `.python-version`; the only interpreter on the dev
+machine). The code uses no newer syntax, so it also runs on 3.8+.
+
+The local checkout folder is spelled `pairwise-assingmenst`; the repo is `leadflow`. To fix the
+spelling, close editors and stop the server, `mv pairwise-assingmenst pairwise-assignments`, then
+recreate the venv (`python -m venv .venv`, then install the requirements) because venvs
+hard-code absolute paths.
 
 ## Architecture
 
@@ -144,6 +149,21 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 | No invented facts in messages | `templates.py` slot whitelist | template + guardrail tests |
 | Sensitive → human immediately | `prescreen.py` + router priority | `test_prescreen.py`, guardrails |
 
+## Security
+
+| Control | Behaviour |
+|---|---|
+| Webhook signatures | HMAC-SHA256 (`X-Hub-Signature-256` for Instagram, `X-Leadflow-Signature` for the website form), constant-time compare on bytes |
+| Read and job endpoints | `X-API-Key` (`LEADFLOW_ADMIN_API_KEY`); `/simulate/*` needs it too |
+| Fail closed | If any webhook secret is set but the admin key is not, admin endpoints return 401 |
+| `LEADFLOW_REQUIRE_AUTH=1` | The app refuses to start unless every secret is set |
+| Local default | With **no** secrets set the API is open and logs a startup warning. This is deliberate for local development and the dashboard demo, and must not be deployed |
+| Rate limit | Per-IP, `LEADFLOW_RATE_LIMIT_PER_MINUTE` (off by default). Behind a proxy, run uvicorn with `--proxy-headers`, or every caller shares one bucket |
+| Secrets | Hidden from `repr`; SMTP uses a certificate-verifying STARTTLS context; Telegram errors drop the URL (it holds the bot token) |
+| Config | `.env` inline `# comments` are stripped; the quiet-hours spec is validated at boot |
+
+Details and limits: [docs/03_reliability_and_guardrails.md](docs/03_reliability_and_guardrails.md).
+
 ## Evaluation
 
 Every number below comes from running the **whole pipeline** (normalise → de-dup → prescreen →
@@ -186,6 +206,31 @@ optimism the holdout removes.
 | 4 | Jev questions leaked dataset phrases; built a held-out split. **Every extractor replied to a Hindi and a sarcastic complaint**, because models said `intent=support` but the router ignored it | Leakage guard, holdout split, `support` → human rule |
 | 5 | The fix generalised to two **fresh** holdout complaints (Marathi, polite escalation). Jev beat gpt-4o-mini on accuracy, speed and cost | **Jev became the default extractor**, gpt-4o-mini the fallback |
 
+### Independent batch, confidence intervals and calibration
+
+[`eval/independent_batch.json`](eval/independent_batch.json) holds 36 cases written by a separate
+agent playing a sales-ops reviewer with no access to the code or the dataset. It is more independent
+than the holdout, but it is **not a human salesperson**, and some labels are debatable.
+It was never used for tuning. Three runs per variant, 95% Wilson intervals:
+
+| Variant | Band acc | Hot recall (95% CI) | Route acc | ECE |
+|---|---|---|---|---|
+| heuristic | 0.697 | 0.90 [0.60, 0.98] | 0.611 | 0.21 |
+| **Jev (default)** | 0.808 ± 0.014 | 0.90 [0.60, 0.98] | 0.704 | 0.22 |
+| gpt-4o-mini + v3c | 0.848 | 1.00 [0.72, 1.00] | 0.694 | 0.23 |
+| Jev down -> gpt-4o-mini | 0.848 | 1.00 | 0.722 | 0.33 |
+| everything down (heuristic) | 0.697 | 0.90 | 0.611 | 0.25 |
+
+Read these honestly: the independent batch is harder than the author holdout, and here
+gpt-4o-mini edges Jev on band accuracy and hot recall (one lead; the intervals overlap
+almost completely). Jev keeps its latency and cost advantage (0.37 s vs 2.7 s p50, about a fifth of the
+cost). Expected calibration error is around 0.2, so **confidence is only a rough ordering,
+not a calibrated probability**; it is used for routing thresholds and is not presented as a probability.
+The reports include a reliability table. A further 8-case multilingual batch
+([`eval/multilingual_batch.json`](eval/multilingual_batch.json), author-labelled, development data)
+shows why the fallback ladder matters: the heuristic floor gets band accuracy 0.5 and misses 2 of 3
+non-English hot leads, while Jev scores 0.875 and gpt-4o-mini 0.75.
+
 ### Caveats
 
 - **Small n.** 15 hot leads in the holdout means one error is ~7 points of hot recall.
@@ -197,9 +242,19 @@ optimism the holdout removes.
 
 ## Status of this MVP
 
-Done: everything above.
-Not yet: an independent (non-author) held-out batch, Supabase adapter, real Telegram/email delivery, mini PRD,
-demo video, reflection, Langfuse tracing.
+Done: everything above, plus webhook/admin auth, rate limiting, quiet hours, persisted company,
+extraction reuse, Wilson CIs and ECE, a fault-injected fallback evaluation, SMTP email and Telegram
+handover alerts (unit-tested with fakes), structured JSON logs, the [PRD](docs/PRD.md),
+[reflection](docs/REFLECTION.md), [demo script](docs/DEMO.md) and the
+[Supabase schema and migration guide](docs/05_supabase_migration.md).
+
+Not done, and why:
+- **Supabase adapter:** the Postgres schema (with RLS) and migration plan exist, but the repository is
+  still SQLite. There was no project to test against, and an untested adapter would be worse than none.
+- **Live email/Telegram:** implemented against fakes, never exercised against a real SMTP server or bot.
+- **Demo video:** needs a human to record it; the script is in `docs/DEMO.md`.
+- **Langfuse:** replaced by PII-masked JSON trace logs (`LEADFLOW_LOG_JSON=1`) that any log shipper can ingest.
+- **Human-salesperson holdout:** the independent batch was written by a separate agent, not a salesperson.
 
 ## AI assistance disclosure
 

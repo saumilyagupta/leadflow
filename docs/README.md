@@ -8,6 +8,10 @@ Start here. Read in order for the full story, or jump to what you need.
 | 2 | [System flow](02_system_flow.md) | How a lead moves through the 9 steps, routing priorities, status lifecycle, de-dup, worked examples, API |
 | 3 | [Reliability and guardrails](03_reliability_and_guardrails.md) | What happens when Jev, the LLM fallback, the CRM or delivery fails; injection, opt-out, PII and fabrication guardrails; known limits |
 | 4 | [Evaluation](04_evaluation.md) | Dataset (dev + held-out splits), metrics, five improvement iterations, Jev vs gpt-4o-mini comparison, caveats |
+| 5 | [Supabase migration](05_supabase_migration.md) | Postgres schema with RLS, what is ported, what still needs doing |
+| – | [PRD](PRD.md) | One-page product requirements: users, goals, non-goals, success metrics |
+| – | [Reflection](REFLECTION.md) | What worked, what I would change, honest limits |
+| – | [Demo script](DEMO.md) | What to show and say in the walkthrough |
 | – | [Scoring rubric](scoring_rubric.md) | Signals, weights, bands, confidence formula, how hot-lead recall is protected |
 | – | [Failure analysis](../eval/FAILURE_ANALYSIS.md) | Every misclassification, its root cause and the fix |
 | – | [Prompt pack](../prompts/README.md) | Versioned LLM prompts v1–v3c (used by the gpt-4o-mini fallback) and design notes |

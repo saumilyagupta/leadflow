@@ -82,6 +82,16 @@ The models flagged `intent = support`, but the router had no rule for it.
 The new rule also handled two fresh complaints (Marathi, polite escalation) it was never tuned on.
 Details: [`eval/FAILURE_ANALYSIS.md`](../eval/FAILURE_ANALYSIS.md), iterations 4–5.
 
+## Independent batch, intervals and calibration (added after iteration 5)
+
+`eval/independent_batch.json` (36 cases, written by a separate agent without code access, never tuned on),
+Wilson 95% intervals, expected calibration error (ECE) and fault-injected fallback variants
+(`fallback-jev-down`, `fallback-all-down`) were added. Results and interpretation are in the
+[README](../README.md#independent-batch-confidence-intervals-and-calibration). Short version: the batch is
+harder than the holdout (Jev 0.81 vs 1.0 band accuracy), ECE is about 0.2 so confidence is a ranking signal
+rather than a probability, and each fallback tier loses a measurable amount of accuracy.
+`eval/multilingual_batch.json` (8 author-labelled cases) is development data for non-English and category-trap leads.
+
 ## Read this before quoting the numbers
 
 `d1` is now a **development set**. Prompts and rules were changed after looking at its

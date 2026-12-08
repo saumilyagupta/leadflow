@@ -44,4 +44,17 @@ was diagnosed during development.
 - **Prescreen regexes are English/Hinglish only.** Complaints in other languages, and sarcastic
   ones, are now caught one step later: the extractor labels them `intent = support`, and the
   router sends them to a human with no message (added after the held-out eval exposed it).
+- **Auth is opt-in for local use.** With no secrets configured the API is open (a startup warning is
+  logged). `LEADFLOW_REQUIRE_AUTH=1` makes a missing secret a boot failure. If only some secrets are set,
+  admin endpoints fail closed.
+- **Rate limiting is per client IP and in memory.** It is off by default, runs before signature checks
+  (so junk traffic can spend the budget of real senders from the same IP), does not cover admin endpoints,
+  resets on restart and is per process. Behind a proxy use `--proxy-headers`. A gateway is the real answer.
+- **Extraction cache has no TTL or purge.** Fallback-model answers are not cached, but a primary answer is
+  kept until the cache table is cleared; changing model or prompt without clearing it can replay old results,
+  and cached extraction JSON outlives an erasure request. Eval token and latency figures therefore undercount
+  repeated texts.
+- **Retry job is not concurrency-safe.** Two simultaneous `/jobs/retry-deliveries` calls can double-send a
+  message that is mid-delivery. Run it from one scheduler. Deferred messages are re-checked against the cap and
+  lead status before they go out.
 - **SQLite is single-node.** Production would use the same constraints on Supabase/Postgres.
