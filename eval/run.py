@@ -23,6 +23,7 @@ from leadflow import samples  # noqa: E402
 from leadflow.config import Settings  # noqa: E402
 from leadflow.extractor import HeuristicExtractor, LLMExtractor  # noqa: E402
 from leadflow.factory import make_client  # noqa: E402
+from leadflow.llm import LLMError, LLMFatalError  # noqa: E402
 from leadflow.pipeline import Pipeline  # noqa: E402
 from leadflow.repository import Repository  # noqa: E402
 
@@ -35,6 +36,8 @@ VARIANTS = {
     "openai-v1-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v1", "model": "gpt-4o-mini"},
     "openai-v2-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v2", "model": "gpt-4o-mini"},
     "openai-v2-4o": {"kind": "llm", "provider": "openai", "prompt": "v2", "model": "gpt-4o"},
+    "openai-v3-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v3", "model": "gpt-4o-mini"},
+    "openai-v3-4o": {"kind": "llm", "provider": "openai", "prompt": "v3", "model": "gpt-4o"},
     "anthropic-v1-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v1", "model": "claude-haiku-4-5-20251001"},
     "anthropic-v2-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v2", "model": "claude-haiku-4-5-20251001"},
 }
@@ -88,8 +91,10 @@ def aggregate(summaries: List[Dict[str, Any]]) -> Dict[str, Any]:
     out = {}
     for key in keys:
         values = [s[key] for s in summaries if s[key] is not None]
-        out[key] = {"mean": round(statistics.mean(values), 3) if values else None,
-                    "stdev": round(statistics.pstdev(values), 3) if len(values) > 1 else 0.0}
+        digits = 6 if key.startswith("cost") else 3
+        out[key] = {"mean": round(statistics.mean(values), digits) if values else None,
+                    "stdev": round(statistics.pstdev(values), digits) if len(values) > 1 else 0.0}
+    out["degraded_extractions"] = max(s.get("degraded_extractions", 0) for s in summaries)
     out["p50_latency_ms"] = round(statistics.mean(s["latency_ms"]["p50"] for s in summaries), 2)
     return out
 
@@ -98,25 +103,70 @@ def available_variants(settings: Settings) -> List[str]:
     return [n for n, v in VARIANTS.items() if v["kind"] == "heuristic" or provider_key(v, settings)]
 
 
+def preflight(names: List[str], settings: Settings) -> List[str]:
+    """Drop LLM variants whose key/model is rejected, so they cannot silently fall back to
+    the heuristic and masquerade as LLM results."""
+    usable = []
+    for name in names:
+        variant = VARIANTS[name]
+        if variant["kind"] != "llm":
+            usable.append(name)
+            continue
+        client = make_client(variant["provider"], provider_key(variant, settings), variant["model"], 20)
+        try:
+            client.complete('Reply with the JSON object {"ok": true}', [{"role": "user", "content": "ping"}])
+        except LLMFatalError as exc:
+            print("skipping {}: {}".format(name, exc))
+            continue
+        except LLMError as exc:
+            print("warning {}: preflight failed transiently ({}); running anyway".format(name, exc))
+        usable.append(name)
+    return usable
+
+
+def rebuild(results_path: Path, keep: Optional[List[str]]) -> Dict[str, Any]:
+    """Re-render a report from saved results (no API calls), optionally dropping variants."""
+    payload = json.loads(results_path.read_text(encoding="utf-8"))
+    pricing = json.loads(PRICING.read_text(encoding="utf-8")) if PRICING.exists() else {}
+    variants = []
+    for v in payload["variants"]:
+        if keep and v["variant"] not in keep:
+            continue
+        price = pricing.get(v["config"].get("model", ""), {}).get("usd_per_mtok")
+        runs = [{"records": r["records"], "summary": summarise(r["records"], price)} for r in v["runs"]]
+        variants.append(dict(v, runs=runs, aggregate=aggregate([r["summary"] for r in runs])))
+    return dict(payload, variants=variants)
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--variant", default="heuristic", choices=sorted(VARIANTS))
     parser.add_argument("--compare", action="store_true", help="run every available variant")
     parser.add_argument("--runs", type=int, default=1, help="repeat each variant (LLM variance)")
+    parser.add_argument("--variants", default=None, help="comma-separated variants to compare")
     parser.add_argument("--out", default=None, help="output directory (default eval/reports/<tag>)")
+    parser.add_argument("--from-results", default=None, help="re-render an existing results.json (no API calls)")
     args = parser.parse_args(argv)
+    selected = [n.strip() for n in args.variants.split(",")] if args.variants else None
+    unknown = [n for n in selected or [] if n not in VARIANTS]
+    if unknown:
+        parser.error("unknown variant(s): " + ", ".join(unknown))
 
-    settings = Settings.from_env()
-    names = available_variants(settings) if args.compare else [args.variant]
-    missing = [n for n in names if VARIANTS[n]["kind"] == "llm" and not provider_key(VARIANTS[n], settings)]
-    if missing:
-        parser.error("no API key for variant(s): " + ", ".join(missing))
-    results = [run_variant(n, args.runs, settings) for n in names]
-
-    tag = "compare" if args.compare else names[0]
-    out_dir = Path(args.out) if args.out else REPORTS / tag
+    if args.from_results:
+        payload = rebuild(Path(args.from_results), selected)
+        out_dir = Path(args.out) if args.out else Path(args.from_results).parent
+        results = payload["variants"]
+    else:
+        settings = Settings.from_env()
+        names = selected or (available_variants(settings) if args.compare else [args.variant])
+        missing = [n for n in names if VARIANTS[n]["kind"] == "llm" and not provider_key(VARIANTS[n], settings)]
+        if missing:
+            parser.error("no API key for variant(s): " + ", ".join(missing))
+        results = [run_variant(n, args.runs, settings) for n in preflight(names, settings)]
+        tag = "compare" if (args.compare or selected) else names[0]
+        out_dir = Path(args.out) if args.out else REPORTS / tag
+        payload = {"generated_at": datetime.now(timezone.utc).isoformat(), "variants": results}
     out_dir.mkdir(parents=True, exist_ok=True)
-    payload = {"generated_at": datetime.now(timezone.utc).isoformat(), "variants": results}
     with open(str(out_dir / "results.json"), "w", encoding="utf-8", newline="\n") as handle:
         json.dump(payload, handle, indent=2, ensure_ascii=False)
     write_report(payload, out_dir / "report.md")

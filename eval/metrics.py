@@ -145,6 +145,7 @@ def summarise(records: List[Dict[str, Any]], price_per_mtok: Optional[Sequence[f
     classes = per_class(matrix)
     return {
         "cases": len(records),
+        "degraded_extractions": sum(r["result"].get("extractor") == "heuristic:degraded" for r in records),
         "band_accuracy": band_accuracy(matrix),
         "confusion_matrix": matrix,
         "per_class": classes,

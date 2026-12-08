@@ -21,9 +21,9 @@ def _comparison(variants: List[Dict[str, Any]]) -> str:
         rows.append([v["variant"], len(v["runs"]), fmt("band_accuracy"), fmt("hot_recall"),
                      fmt("hot_capture_rate"), fmt("route_accuracy"),
                      round(sum(mean_field) / len(mean_field), 3) if mean_field else None,
-                     a["p50_latency_ms"], a["cost_usd_per_lead"]["mean"]])
+                     a["p50_latency_ms"], a["cost_usd_per_lead"]["mean"], a.get("degraded_extractions", 0)])
     return _table(["variant", "runs", "band acc", "hot recall", "hot capture", "route acc",
-                   "field acc (mean)", "p50 ms", "USD/lead"], rows)
+                   "field acc (mean)", "p50 ms", "USD/lead", "degraded"], rows)
 
 
 def _failures(records: List[Dict[str, Any]]) -> str:
@@ -67,6 +67,7 @@ def _variant_section(v: Dict[str, Any]) -> str:
             ["latency p50 / p95 (ms)", "{} / {}".format(s["latency_ms"]["p50"], s["latency_ms"]["p95"])],
             ["tokens in / out", "{} / {}".format(s["tokens"]["input"], s["tokens"]["output"])],
             ["cost per lead (USD)", s["cost_usd_per_lead"]],
+            ["degraded (LLM failed → heuristic)", s.get("degraded_extractions", 0)],
         ]),
         "### Confusion matrix (rows = expected, cols = predicted)",
         _table(["expected \\ predicted"] + BANDS + ["none"],
