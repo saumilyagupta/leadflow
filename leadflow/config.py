@@ -9,6 +9,7 @@ DEFAULT_ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 PROVIDER_DEFAULT_MODELS = {
     "openai": ("gpt-4o-mini", "gpt-4o"),
     "anthropic": ("claude-haiku-4-5-20251001", "claude-sonnet-5"),
+    "typesafe": ("jev-latest", ""),
 }
 
 
@@ -35,8 +36,9 @@ def _env_float(name: str, default: float) -> float:
 
 
 def resolve_provider(requested: str, openai_key: Optional[str], anthropic_key: Optional[str]) -> Optional[str]:
-    """'auto' prefers OpenAI, then Anthropic; None means no LLM (heuristic extractor)."""
-    if requested in ("openai", "anthropic"):
+    """'auto' prefers OpenAI, then Anthropic; None means no LLM (heuristic extractor).
+    'typesafe' (Jev) is opt-in only while it is an experiment."""
+    if requested in ("openai", "anthropic", "typesafe"):
         return requested
     if openai_key:
         return "openai"
@@ -47,9 +49,10 @@ def resolve_provider(requested: str, openai_key: Optional[str], anthropic_key: O
 
 @dataclass(frozen=True)
 class Settings:
-    llm_provider: Optional[str] = None  # "openai" | "anthropic" | None (offline heuristic)
+    llm_provider: Optional[str] = None  # "openai" | "anthropic" | "typesafe" | None (heuristic)
     openai_api_key: Optional[str] = None
     anthropic_api_key: Optional[str] = None
+    typesafe_api_key: Optional[str] = None
     primary_model: str = "gpt-4o-mini"
     fallback_model: str = "gpt-4o"
     prompt_version: str = "v3"
@@ -66,7 +69,9 @@ class Settings:
 
     @property
     def api_key(self) -> Optional[str]:
-        return {"openai": self.openai_api_key, "anthropic": self.anthropic_api_key}.get(self.llm_provider or "")
+        keys = {"openai": self.openai_api_key, "anthropic": self.anthropic_api_key,
+                "typesafe": self.typesafe_api_key}
+        return keys.get(self.llm_provider or "")
 
     @classmethod
     def from_env(cls, env_file: Path = DEFAULT_ENV_FILE) -> "Settings":
@@ -79,6 +84,7 @@ class Settings:
             llm_provider=provider,
             openai_api_key=openai_key,
             anthropic_api_key=anthropic_key,
+            typesafe_api_key=os.environ.get("TYPESAFE_API_KEY") or None,
             primary_model=os.environ.get("LEADFLOW_PRIMARY_MODEL") or primary,
             fallback_model=os.environ.get("LEADFLOW_FALLBACK_MODEL") or fallback,
             prompt_version=os.environ.get("LEADFLOW_PROMPT_VERSION", cls.prompt_version),

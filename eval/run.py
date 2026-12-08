@@ -23,6 +23,7 @@ from leadflow import samples  # noqa: E402
 from leadflow.config import Settings  # noqa: E402
 from leadflow.extractor import HeuristicExtractor, LLMExtractor  # noqa: E402
 from leadflow.factory import make_client  # noqa: E402
+from leadflow.jev import QUESTIONS, JevClient, JevExtractor  # noqa: E402
 from leadflow.llm import LLMError, LLMFatalError  # noqa: E402
 from leadflow.pipeline import Pipeline  # noqa: E402
 from leadflow.repository import Repository  # noqa: E402
@@ -38,6 +39,7 @@ VARIANTS = {
     "openai-v2-4o": {"kind": "llm", "provider": "openai", "prompt": "v2", "model": "gpt-4o"},
     "openai-v3-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v3", "model": "gpt-4o-mini"},
     "openai-v3-4o": {"kind": "llm", "provider": "openai", "prompt": "v3", "model": "gpt-4o"},
+    "jev-jq1": {"kind": "jev", "provider": "typesafe", "prompt": "jq1", "model": "jev-latest"},
     "anthropic-v1-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v1", "model": "claude-haiku-4-5-20251001"},
     "anthropic-v2-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v2", "model": "claude-haiku-4-5-20251001"},
 }
@@ -50,14 +52,17 @@ def load_dataset() -> Dict[str, Any]:
 def make_extractor(variant: Dict[str, Any], settings: Settings):
     if variant["kind"] == "heuristic":
         return HeuristicExtractor()
+    if variant["kind"] == "jev":
+        return JevExtractor(JevClient(provider_key(variant, settings), variant["model"], settings.llm_timeout_s))
     client = make_client(variant["provider"], provider_key(variant, settings), variant["model"],
                          settings.llm_timeout_s)
     return LLMExtractor([client], prompt_version=variant["prompt"])
 
 
 def provider_key(variant: Dict[str, Any], settings: Settings) -> Optional[str]:
-    return {"openai": settings.openai_api_key, "anthropic": settings.anthropic_api_key}.get(
-        variant.get("provider", ""))
+    keys = {"openai": settings.openai_api_key, "anthropic": settings.anthropic_api_key,
+            "typesafe": settings.typesafe_api_key}
+    return keys.get(variant.get("provider", ""))
 
 
 def run_once(cases: List[Dict[str, Any]], extractor, settings: Settings) -> List[Dict[str, Any]]:
@@ -109,12 +114,16 @@ def preflight(names: List[str], settings: Settings) -> List[str]:
     usable = []
     for name in names:
         variant = VARIANTS[name]
-        if variant["kind"] != "llm":
+        if variant["kind"] == "heuristic":
             usable.append(name)
             continue
-        client = make_client(variant["provider"], provider_key(variant, settings), variant["model"], 20)
         try:
-            client.complete('Reply with the JSON object {"ok": true}', [{"role": "user", "content": "ping"}])
+            if variant["kind"] == "jev":
+                JevClient(provider_key(variant, settings), variant["model"]).ask(
+                    "ping", {"intent": QUESTIONS["intent"]})
+            else:
+                client = make_client(variant["provider"], provider_key(variant, settings), variant["model"], 20)
+                client.complete('Reply with the JSON object {"ok": true}', [{"role": "user", "content": "ping"}])
         except LLMFatalError as exc:
             print("skipping {}: {}".format(name, exc))
             continue
@@ -159,7 +168,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         settings = Settings.from_env()
         names = selected or (available_variants(settings) if args.compare else [args.variant])
-        missing = [n for n in names if VARIANTS[n]["kind"] == "llm" and not provider_key(VARIANTS[n], settings)]
+        missing = [n for n in names if VARIANTS[n]["kind"] != "heuristic" and not provider_key(VARIANTS[n], settings)]
         if missing:
             parser.error("no API key for variant(s): " + ", ".join(missing))
         results = [run_variant(n, args.runs, settings) for n in preflight(names, settings)]

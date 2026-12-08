@@ -4,6 +4,7 @@ from typing import Optional
 from leadflow.config import Settings
 from leadflow.delivery import Deliverer, SimulatedDeliverer
 from leadflow.extractor import HeuristicExtractor, LLMExtractor
+from leadflow.jev import JevClient, JevExtractor
 from leadflow.llm import AnthropicClient, LLMClient, OpenAIClient
 from leadflow.pipeline import Pipeline
 from leadflow.repository import Repository
@@ -21,6 +22,8 @@ def build_extractor(settings: Settings, prompt_version: Optional[str] = None,
                     model: Optional[str] = None):
     if not settings.llm_provider or not settings.api_key:
         return HeuristicExtractor()
+    if settings.llm_provider == "typesafe":
+        return JevExtractor(JevClient(settings.api_key, model or settings.primary_model, settings.llm_timeout_s))
     primary = make_client(settings.llm_provider, settings.api_key, model or settings.primary_model,
                           settings.llm_timeout_s)
     clients = [primary]
