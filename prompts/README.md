@@ -5,6 +5,7 @@
 | `extract_v1.md` | v1 | Minimal extraction prompt: schema + security rules. Baseline. |
 | `extract_v2.md` | v2 | v1 + Indian-market normalisation guide (lakh/crore, Hinglish), intent definitions, 2 few-shot examples (one contains an injection). |
 | `extract_v3.md` | v3 | v2 + tight intent definitions (vague price/capability questions are `purchase`; `exploring` only when explicitly stated; greetings are `unclear`) and an explicit `other` = not-our-service rule. Added after the v2 eval showed gpt-4o-mini tagging warm leads as exploring. |
+| `extract_v3c.md` | v3c | v3 with its one few-shot example ("interested 👍", nearly identical to eval case A3) replaced by a non-dataset greeting. Leakage fix; same rules. |
 | `repair_v1.md` | r1 | Sent as a follow-up turn when output is not valid JSON or fails schema validation. |
 
 ## Design notes

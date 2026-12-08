@@ -84,7 +84,7 @@ class Settings:
             llm_provider=provider,
             openai_api_key=openai_key,
             anthropic_api_key=anthropic_key,
-            typesafe_api_key=os.environ.get("TYPESAFE_API_KEY") or None,
+            typesafe_api_key=os.environ.get("TYPESAFE_API_KEY") or os.environ.get("JEV_API_KEY") or None,
             primary_model=os.environ.get("LEADFLOW_PRIMARY_MODEL") or primary,
             fallback_model=os.environ.get("LEADFLOW_FALLBACK_MODEL") or fallback,
             prompt_version=os.environ.get("LEADFLOW_PROMPT_VERSION", cls.prompt_version),

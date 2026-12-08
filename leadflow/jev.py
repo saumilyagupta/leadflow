@@ -17,7 +17,7 @@ from leadflow.extractor import ExtractionError
 from leadflow.llm import LLMError, LLMFatalError, _post_json
 from leadflow.models import Extraction, ExtractionResult, Intent, ServiceCategory
 
-QUESTION_SET_VERSION = "jq1"
+QUESTION_SET_VERSION = "jq2"
 
 SERVICE_CRITERIA = {
     "website": "A website, landing page, online store / ecommerce site, Shopify or WordPress site",
@@ -75,6 +75,53 @@ QUESTIONS: Dict[str, Dict[str, Any]] = {
     "hinglish": {"type": "noul", "instructions": "The message mixes Hindi words written in Latin script with English"},
 }
 
+# jq2: same questions, but every example phrase is generic. jq1 accidentally reused phrases
+# from the eval dataset (test-set leakage), so its scores are not trustworthy.
+QUESTIONS_JQ2: Dict[str, Dict[str, Any]] = {
+    "service_category": {"type": "choice", "instructions": QUESTIONS["service_category"]["instructions"], "criteria": {
+        "website": "A website, landing page, online store / ecommerce site, Shopify or WordPress site",
+        "mobile_app": "An Android, iOS or cross-platform mobile app",
+        "digital_marketing": "SEO, paid ads, social media marketing, branding, lead generation",
+        "ai_automation": "Chatbots, messaging bots, AI agents, workflow or back-office process automation",
+        "cloud_devops": "Cloud platforms, migration, servers, hosting, DevOps",
+        "custom_software": "Custom business software such as ERP, CRM, dashboards, portals, internal tools",
+        "other": "A request for something a software/marketing agency does not sell (physical goods, "
+                 "repairs, printing, finance, events)",
+        "none": "No product or service request is stated",
+    }},
+    "intent": {"type": "choice", "instructions": QUESTIONS["intent"]["instructions"], "criteria": {
+        "purchase": "Wants, asks about, or asks the price of a service, even if vague "
+                    "(e.g. 'what do you charge for an app?', 'can you build an online store?', 'app banwana hai')",
+        "exploring": "ONLY when the sender explicitly says they are just browsing, curious or have no plans",
+        "student_or_job": "Student work, academic project, internship, or job seeking",
+        "spam": "A vendor pitching their own services, crypto, follower selling, link schemes",
+        "support": "An existing customer reporting a problem with work already delivered",
+        "unclear": "Greeting, a single word, emoji only, or no identifiable request",
+    }},
+    "budget": {"type": "choice", "instructions": QUESTIONS["budget"]["instructions"], "criteria": {
+        "high": "Stated budget of 1 lakh INR (100,000) or more. 1 lakh = 100,000; 1 crore = 10,000,000; "
+                "USD x85; EUR x90. e.g. '4.5 lakh', '$4,000'",
+        "mid": "Stated budget from 30,000 up to (not including) 1 lakh INR, e.g. '75k'",
+        "low": "Stated budget below 30,000 INR, e.g. '15k', '8000 rupees'",
+        "not_stated": "No budget amount is stated, or it is undecided / flexible",
+    }},
+    "timeline": {"type": "choice", "instructions": QUESTIONS["timeline"]["instructions"], "criteria": {
+        "within_30_days": "Start or launch within about a month, e.g. 'as soon as possible', 'right away', 'within 10 days'",
+        "within_90_days": "Within roughly 1 to 3 months, e.g. 'in 6 weeks', 'by the end of next month'",
+        "within_180_days": "Roughly 3 to 6 months away, e.g. 'in 5 months', 'later this half-year'",
+        "no_rush": "More than about 6 months away or explicitly no hurry, e.g. 'sometime next year', 'no hurry'",
+        "not_stated": "No timing is stated",
+    }},
+    "decision_maker": {"type": "choice", "instructions": QUESTIONS["decision_maker"]["instructions"], "criteria": {
+        "yes": "The sender owns, founded, runs or heads the business or institution "
+               "(e.g. owner, founder, CEO, head of the organisation, 'my salon', 'hamari company')",
+        "no": "The sender is clearly not the decision-maker (an employee gathering quotes for a boss, an intern)",
+        "unknown": "The sender's role is not stated or cannot be inferred",
+    }},
+    "hinglish": QUESTIONS["hinglish"],
+}
+QUESTION_SETS = {"jq1": QUESTIONS, "jq2": QUESTIONS_JQ2}
+
 # Representative values so the existing tier-based rubric can be reused unchanged.
 BUDGET_VALUE = {"high": 150000, "mid": 50000, "low": 10000, "not_stated": None}
 TIMELINE_VALUE = {"within_30_days": 14, "within_90_days": 60, "within_180_days": 135,
@@ -106,11 +153,13 @@ def _choice(answers: Dict[str, Any], key: str, min_conf: float, unknown: str) ->
 
 
 class JevExtractor:
-    name = "jev:" + QUESTION_SET_VERSION
-    prompt_version = QUESTION_SET_VERSION
-
     def __init__(self, client: JevClient, min_answer_confidence: float = 0.5, attempts: int = 3,
-                 sleeper: Callable[[float], None] = time.sleep):
+                 sleeper: Callable[[float], None] = time.sleep, question_set: str = QUESTION_SET_VERSION):
+        if question_set not in QUESTION_SETS:
+            raise ValueError("unknown Jev question set: " + question_set)
+        self._questions = QUESTION_SETS[question_set]
+        self.prompt_version = question_set
+        self.name = "jev:" + question_set
         self._client = client
         self._min_conf = min_answer_confidence
         self._attempts = attempts
@@ -120,7 +169,7 @@ class JevExtractor:
         last_error = "no attempt"
         for attempt in range(self._attempts):
             try:
-                return self._client.ask(text, QUESTIONS), attempt + 1
+                return self._client.ask(text, self._questions), attempt + 1
             except LLMFatalError as exc:
                 raise ExtractionError("jev fatal: {}".format(exc), attempt + 1)
             except LLMError as exc:

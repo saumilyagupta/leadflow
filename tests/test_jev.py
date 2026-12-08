@@ -56,7 +56,7 @@ def test_typed_answers_map_onto_the_extraction_schema():
     ex = result.extraction
     assert ex.service_category == ServiceCategory.WEBSITE and ex.intent == Intent.PURCHASE
     assert (ex.budget_inr, ex.timeline_days, ex.is_decision_maker) == (150000, 14, True)
-    assert result.extractor == "jev:jq1" and result.model == "jev-1.14.0"
+    assert result.extractor == "jev:jq2" and result.model == "jev-1.14.0"
     assert (result.input_tokens, result.output_tokens) == (900, 60)
 
 
@@ -128,9 +128,29 @@ def test_factory_builds_jev_only_when_explicitly_selected():
 def test_pipeline_runs_unchanged_with_jev_and_degrades_when_it_fails():
     pipe = Pipeline(Repository(":memory:"), Settings(), extractor=extractor(jev_response()), sleeper=NoSleep())
     [hot] = pipe.process("website", samples.web_form("j1", "Founder, website, 2 lakh, ASAP", name="A", email="a@x.io"))
-    assert (hot.band, hot.route, hot.extractor) == ("hot", "book_meeting", "jev:jq1")
+    assert (hot.band, hot.route, hot.extractor) == ("hot", "book_meeting", "jev:jq2")
 
     failing = Pipeline(Repository(":memory:"), Settings(), extractor=extractor(LLMFatalError("401")), sleeper=NoSleep())
     [degraded] = failing.process("website", samples.web_form("j2", "Founder, website, 2 lakh, ASAP", name="A", email="a@x.io"))
     assert degraded.extractor == "heuristic:degraded"
     assert failing.repo.errors()[0]["stage"] == "extraction"
+
+
+def test_jq2_questions_share_no_example_phrases_with_the_eval_dataset():
+    """Guard against test-set leakage (jq1 reused dataset phrases; see FAILURE_ANALYSIS)."""
+    import json
+    import re
+    from pathlib import Path
+
+    from leadflow.jev import QUESTIONS_JQ2
+
+    dataset = json.loads((Path(__file__).resolve().parent.parent / "eval" / "dataset.json").read_text(encoding="utf-8"))
+    corpus = " ".join(json.dumps(c.get("spec", {}), ensure_ascii=False).lower() for c in dataset["cases"])
+    quoted = re.findall(r"'([^']{4,})'", json.dumps(QUESTIONS_JQ2, ensure_ascii=False))
+    leaked = [q for q in quoted if q.lower() in corpus]
+    assert leaked == []
+
+
+def test_unknown_question_set_rejected():
+    with pytest.raises(ValueError):
+        JevExtractor(FakeJev([]), question_set="nope")
