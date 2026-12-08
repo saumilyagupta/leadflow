@@ -154,3 +154,28 @@ def test_jq2_questions_share_no_example_phrases_with_the_eval_dataset():
 def test_unknown_question_set_rejected():
     with pytest.raises(ValueError):
         JevExtractor(FakeJev([]), question_set="nope")
+
+
+def test_jev_is_the_default_provider_with_openai_fallback(monkeypatch, tmp_path):
+    from leadflow.extractor import ChainExtractor, LLMExtractor
+
+    monkeypatch.setenv("JEV_API_KEY", "ts-key")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-key")
+    settings = Settings.from_env(env_file=tmp_path / "none.env")
+    extractor_ = build_extractor(settings)
+
+    assert settings.llm_provider == "typesafe" and settings.primary_model == "jev-latest"
+    assert isinstance(extractor_, ChainExtractor)
+    assert isinstance(extractor_._extractors[0], JevExtractor)
+    assert isinstance(extractor_._extractors[1], LLMExtractor)
+
+
+def test_chain_falls_back_to_second_extractor_and_marks_it():
+    from leadflow.extractor import ChainExtractor, HeuristicExtractor
+
+    chain = ChainExtractor([extractor(LLMFatalError("401")), HeuristicExtractor()])
+    result = chain.extract("founder, website, 2 lakh, ASAP")
+
+    assert result.used_fallback and result.extractor == "heuristic:v1"
+    with pytest.raises(ExtractionError):
+        ChainExtractor([extractor(LLMFatalError("401"))]).extract("x")

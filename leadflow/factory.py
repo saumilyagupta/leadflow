@@ -3,7 +3,8 @@ from typing import Optional
 
 from leadflow.config import Settings
 from leadflow.delivery import Deliverer, SimulatedDeliverer
-from leadflow.extractor import HeuristicExtractor, LLMExtractor
+from leadflow.config import PROVIDER_DEFAULT_MODELS
+from leadflow.extractor import ChainExtractor, HeuristicExtractor, LLMExtractor
 from leadflow.jev import JevClient, JevExtractor
 from leadflow.llm import AnthropicClient, LLMClient, OpenAIClient
 from leadflow.pipeline import Pipeline
@@ -23,7 +24,14 @@ def build_extractor(settings: Settings, prompt_version: Optional[str] = None,
     if not settings.llm_provider or not settings.api_key:
         return HeuristicExtractor()
     if settings.llm_provider == "typesafe":
-        return JevExtractor(JevClient(settings.api_key, model or settings.primary_model, settings.llm_timeout_s))
+        jev = JevExtractor(JevClient(settings.api_key, model or settings.primary_model, settings.llm_timeout_s))
+        if not settings.openai_api_key:
+            return jev
+        # Jev first; if it is down or rejects the request, gpt-4o-mini (prompt v3c) takes over.
+        openai_model = PROVIDER_DEFAULT_MODELS["openai"][0]
+        backup = LLMExtractor([OpenAIClient(settings.openai_api_key, openai_model, settings.llm_timeout_s)],
+                              prompt_version=prompt_version or settings.prompt_version)
+        return ChainExtractor([jev, backup])
     primary = make_client(settings.llm_provider, settings.api_key, model or settings.primary_model,
                           settings.llm_timeout_s)
     clients = [primary]

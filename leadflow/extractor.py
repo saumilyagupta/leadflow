@@ -168,3 +168,33 @@ def degraded_extraction(text: str) -> ExtractionResult:
     """Used by the pipeline when every LLM attempt failed."""
     result = HeuristicExtractor().extract(text)
     return result.model_copy(update={"used_fallback": True, "extractor": "heuristic:degraded"})
+
+
+class ChainExtractor:
+    """Try extractors in order (e.g. Jev -> gpt-4o-mini); the first success wins.
+
+    Raises ExtractionError only if every extractor fails, so the pipeline can still fall
+    back to the deterministic heuristic (degraded mode) and queue the error.
+    """
+
+    def __init__(self, extractors: Sequence):
+        if not extractors:
+            raise ValueError("ChainExtractor needs at least one extractor")
+        self._extractors = list(extractors)
+        self.name = " > ".join(e.name for e in self._extractors)
+        self.prompt_version = self._extractors[0].prompt_version
+
+    def extract(self, text: str) -> ExtractionResult:
+        reasons: List[str] = []
+        attempts = 0
+        for index, extractor in enumerate(self._extractors):
+            try:
+                result = extractor.extract(text)
+            except ExtractionError as exc:
+                reasons.append("{}: {}".format(extractor.name, exc))
+                attempts += exc.attempts
+                continue
+            if index == 0:
+                return result
+            return result.model_copy(update={"used_fallback": True, "attempts": attempts + result.attempts})
+        raise ExtractionError("all extractors failed: " + "; ".join(reasons), attempts)

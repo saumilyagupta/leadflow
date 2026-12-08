@@ -119,3 +119,13 @@ def test_regression_exploring_leads_are_not_sent_clarifying_questions():
     """Eval cases C3/X2: 'just browsing' got a clarifying question before this fix."""
     browsing = Extraction(intent=Intent.EXPLORING)
     assert route_for(browsing, words=4).route == Route.NURTURE
+
+
+def test_support_intent_goes_to_a_human_without_any_message():
+    """Holdout cases HX3/HX4: complaints the regexes missed (Devanagari, sarcasm) were
+    classified intent=support by the models but got a clarifying question."""
+    complaint = Extraction(intent=Intent.SUPPORT, service_category=ServiceCategory.WEBSITE)
+    decision = route_for(complaint)
+    assert decision.route == Route.HUMAN_SENSITIVE
+    assert decision.target_status == LeadStatus.HANDED_OVER
+    assert decision.template is None

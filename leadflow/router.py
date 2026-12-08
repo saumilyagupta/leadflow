@@ -1,7 +1,8 @@
 """Routing policy: turns (prescreen, score, lead state) into one Decision.
 
 Order matters and encodes the safety priorities:
-opt-out > sensitive > disqualified > hot > near-hot > clarify > low confidence > warm > cold.
+opt-out > sensitive > support issue > disqualified > hot > near-hot > clarify > low confidence
+> warm > cold.
 """
 from dataclasses import dataclass
 
@@ -57,6 +58,15 @@ def decide(
             target_status=LeadStatus.HANDED_OVER,
             owner=settings.owner_review,
             reason="sensitive: " + ", ".join(pre.sensitive_reasons),
+        )
+    if ex is not None and ex.intent == Intent.SUPPORT:
+        # Existing customer with a problem (often a complaint the regexes missed: other
+        # languages, sarcasm). Never answer it with sales automation.
+        return Decision(
+            route=Route.HUMAN_SENSITIVE,
+            target_status=LeadStatus.HANDED_OVER,
+            owner=settings.owner_review,
+            reason="existing-customer support issue (intent=support)",
         )
     if score.disqualified:
         return Decision(
