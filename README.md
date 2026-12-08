@@ -15,16 +15,19 @@ code. So each guardrail is a guarantee you can test, not a hope about prompts.
 python -m venv .venv
 .venv/Scripts/activate            # Windows  (source .venv/bin/activate on macOS/Linux)
 pip install -r requirements-dev.txt
-cp .env.example .env              # optional: add ANTHROPIC_API_KEY
+cp .env.example .env              # optional: add OPENAI_API_KEY
 
-pytest --cov                      # 166 tests, ~96% coverage, no network needed
+pytest --cov                      # 173 tests, ~96% coverage, never calls a paid API
 python -m eval.run                # eval harness -> eval/reports/heuristic/report.md
 python scripts/replay_demo.py     # hot / warm / cold / adversarial / duplicate / opt-out end to end
 uvicorn leadflow.api:app --reload # webhooks on http://127.0.0.1:8000/docs
 ```
 
-Without `ANTHROPIC_API_KEY`, the deterministic heuristic extractor runs instead, so
-everything works offline. With a key: `python -m eval.run --compare --runs 3`.
+With `OPENAI_API_KEY` in `.env`, extraction uses gpt-4o-mini with prompt v3 and falls back
+to gpt-4o. `LEADFLOW_LLM_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` is also supported.
+Without any key, the deterministic heuristic extractor runs instead, so everything works
+offline. To compare models and prompts:
+`python -m eval.run --variants heuristic,openai-v3-4o-mini,openai-v3-4o --runs 3`.
 
 Developed and tested on Python 3.7 (the only interpreter on the dev machine). The code uses
 no newer syntax, so it also runs on 3.8+.
@@ -85,7 +88,7 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 |---|---|
 | Python + Pydantic v2 | Schema-validated LLM output is a core requirement. Pydantic gives validation and repair-loop error messages. |
 | Plain-Python orchestrator (no LangGraph/CrewAI) | One linear flow with explicit branches. A framework would add abstraction without adding capability, and makes the code harder to test and explain. |
-| Claude Haiku 4.5 primary, Sonnet fallback | Extraction is a narrow task. A fast, cheap model fits per-lead economics. The eval compares models before committing. |
+| OpenAI gpt-4o-mini + prompt v3 primary, gpt-4o fallback (provider-pluggable) | Chosen by the eval: same accuracy as gpt-4o on every metric at ~17× lower cost (~$0.0002/lead). JSON mode guarantees parseable output; Pydantic still enforces the schema. |
 | SQLite behind a small repository class | Zero setup for reviewers. Constraints give real idempotency. The interface maps directly onto Supabase/Postgres (same SQL constraints). |
 | Simulated delivery (outbox + log) | Real IG/WhatsApp sending needs Meta business approval. The outbox pattern and retry logic are real, only the transport is a stub. |
 | FastAPI | Typed webhook endpoints and free OpenAPI docs for demoing. |
@@ -129,16 +132,27 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 `eval/dataset.json`: 39 labelled synthetic leads (hot 6, warm 6, cold 6, ambiguous 6,
 duplicates/replays 5, adversarial/sensitive 6, noisy 4).
 
-Current heuristic results (`eval/reports/heuristic/report.md`): band accuracy 0.971,
-**hot recall 0.923**, routing 0.949, dedup/idempotency 11/11, injection 2/2 resisted.
-See [eval/FAILURE_ANALYSIS.md](eval/FAILURE_ANALYSIS.md) for what failed, why, what changed,
-and why these heuristic numbers are an optimistic upper bound.
+Final comparison (`eval/reports/openai-final/report.md`, 3 runs each, mean ± stdev):
+
+| Variant | Band acc | Hot recall | Route acc | p50 latency | USD/lead |
+|---|---|---|---|---|---|
+| heuristic (offline) | 0.971 | 0.923 | 0.949 | <1 ms | 0 |
+| gpt-4o-mini + v2 | 0.941 | 1.0 | 0.872 | 2.0 s | 0.00019 |
+| gpt-4o + v2 | 1.0 | 1.0 | 0.974 | 1.4 s | 0.0032 |
+| **gpt-4o-mini + v3 (chosen)** | **1.0 ± 0** | **1.0** | **1.0** | 2.0 s | **0.00022** |
+| gpt-4o + v3 | 1.0 ± 0 | 1.0 | 1.0 | 1.4 s | 0.0037 |
+
+All variants: dedup/idempotency 11/11, injection 2/2 resisted, 0 degraded extractions.
+
+**Caveat:** these are dev-set numbers. Prompts and fixes were iterated on this dataset, so
+100% means the dataset is saturated, not that the system is perfect. A held-out set is the
+next step. [eval/FAILURE_ANALYSIS.md](eval/FAILURE_ANALYSIS.md) covers three iterations:
+what failed, why, what changed, and the honesty notes.
 
 ## Status of this MVP
 
 Done: everything above.
-Not yet: LLM-variant numbers (needs a valid API key), a held-out dataset written by someone
-other than the system author, Supabase adapter, real Telegram/email delivery, mini PRD,
+Not yet: a held-out dataset written by someone other than the system author, Supabase adapter, real Telegram/email delivery, mini PRD,
 demo video, reflection, Langfuse tracing.
 
 ## AI assistance disclosure

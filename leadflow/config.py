@@ -52,7 +52,7 @@ class Settings:
     anthropic_api_key: Optional[str] = None
     primary_model: str = "gpt-4o-mini"
     fallback_model: str = "gpt-4o"
-    prompt_version: str = "v1"
+    prompt_version: str = "v3"
     llm_timeout_s: float = 20.0
     db_path: str = "data/leadflow.db"
     max_automated_messages: int = 3

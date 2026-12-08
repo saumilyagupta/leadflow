@@ -27,15 +27,75 @@ Report: [`reports/heuristic/report.md`](reports/heuristic/report.md)
 | A5, N2, N3 decision-maker | `None` instead of `True` ("my boutique", "I am principal", "our family bakery") | Open-ended ownership phrasing | LLM (prompt v2 lists owner patterns) |
 | W1 "next few months" | timeline None | Vague relative time | LLM |
 
+## Iteration 2: OpenAI models, prompts v1 and v2
+
+Report: [`reports/openai-iter2/report.md`](reports/openai-iter2/report.md) (3 runs per variant)
+
+| Variant | Band acc | Hot recall | Route acc | USD/lead |
+|---|---|---|---|---|
+| heuristic | 0.971 | 0.923 | 0.949 | 0 |
+| gpt-4o-mini + v1 | 0.863 ± 0.014 | 1.0 | 0.880 | 0.00014 |
+| gpt-4o-mini + v2 | 0.941 | 1.0 | 0.872 | 0.00019 |
+| gpt-4o + v2 | 0.990 ± 0.014 | 1.0 | 0.974 | 0.0032 |
+
+What the LLMs fixed: A6 (French) and every heuristic vocabulary miss. **Hot recall reached
+1.0 for every OpenAI variant.**
+
+What they broke, and why:
+
+| Case(s) | Variant | Failure | Root cause |
+|---|---|---|---|
+| W2, W4, A5 ("do you make Android apps?", "how much for a website?") | 4o-mini v1/v2 | Warm → Cold, nurture | The model tagged vague price/capability questions as `exploring`. The rubric subtracts 10 points for exploring, and the iteration-1 fix skips clarification for it, so the two compounded. |
+| A1, A3 ("hi", "interested") | 4o-mini v2 | clarify → nurture | Same: greetings were labelled `exploring` instead of `unclear` |
+| W5 "25k per month" | 4o-mini v1 | Warm → Hot | Budget read as ~₹21 lakh. v1 has no currency guide, and the evidence check passes because the quote is real. |
+| W3 "CRM dashboard" | 4o-mini v1 | Disqualified as `other` | v1 has no service definitions |
+| C4 laptop repair | 4o-mini v2, 4o v2 | park → clarify | Labelled `support`/`none` instead of out-of-scope `other` |
+
+Harness bug found in this iteration: the invalid Anthropic key produced "LLM" rows that were
+really 100% heuristic fallback. The harness now pings each provider first, skips rejected
+keys, and reports `degraded_extractions` for every variant.
+
+## Iteration 3: prompt v3 (tight intent definitions)
+
+Change ([`prompts/extract_v3.md`](../prompts/extract_v3.md)):
+- `exploring` only when the lead explicitly says so
+- vague asks about price or capability are `purchase`
+- greetings and emoji are `unclear`
+- `other` means a request for something we don't sell
+- one few-shot example for "interested 👍"
+
+Report: [`reports/openai-final/report.md`](reports/openai-final/report.md) (3 runs per variant)
+
+| Variant | Band acc | Hot recall | Route acc | Field acc | p50 latency | USD/lead |
+|---|---|---|---|---|---|---|
+| heuristic | 0.971 | 0.923 | 0.949 | 0.93 | <1 ms | 0 |
+| gpt-4o-mini + v2 | 0.941 | 1.0 | 0.872 | 0.977 | 2.0 s | 0.00019 |
+| gpt-4o + v2 | 1.0 | 1.0 | 0.974 | 0.977 | 1.4 s | 0.0032 |
+| **gpt-4o-mini + v3** | **1.0 ± 0** | **1.0** | **1.0** | 0.977 | 2.0 s | **0.00022** |
+| gpt-4o + v3 | 1.0 ± 0 | 1.0 | 1.0 | 0.977 | 1.4 s | 0.0037 |
+
+Remaining field misses don't change any score or route:
+- the decision-maker flag on student/job leads (C1, C5), which are disqualified anyway
+- W6 "need to discuss with partners", where `False` is an arguably fair reading of an
+  ambiguous label
+- N3 "our family bakery", returned as `None` by 4o
+
+**Choice: gpt-4o-mini + v3 as primary, gpt-4o as fallback.** It scores the same as gpt-4o
+on every metric, costs about 17× less (~$0.0002 vs ~$0.0037 per lead), and its extra ~0.6 s
+of latency doesn't matter for speed-to-lead, where minutes are what count. The lesson of
+iteration 2 was that the prompt mattered more than the model: v2→v3 moved 4o-mini routing
+from 0.87 to 1.0, while 4o-mini→4o on v2 moved it to 0.97.
+
 ## Honesty notes
 
-- **The heuristic baseline is optimistic.** The same author wrote both the heuristic keyword
-  lists and dataset `d1`, so they share a mental model. Treat 0.97 band accuracy as an upper
-  bound for the heuristic. A held-out set written by someone else (planned `d2`) is needed
-  for a fair number.
-- **Fixes were made on `d1`, so `d1` is now a dev set.** No case was edited after the
-  baseline run. Only system code changed.
-- **No LLM numbers yet.** The `ANTHROPIC_API_KEY` in the development environment is
-  rejected (401). The pipeline correctly fell back to degraded heuristic mode and logged each
-  failure to the error queue. Run `python -m eval.run --compare --runs 3` with a valid key to
-  fill in the model/prompt comparison table.
+- **`d1` is saturated: 100% is a dev-set number, not a production estimate.** Prompts v2
+  and v3 and the iteration-1 code fixes were all made after looking at `d1` failures. No
+  label was edited after the baseline run, but this dataset can no longer tell good
+  variants apart. The next step is a held-out set `d2`, ideally written by someone other
+  than the system author, with harder cases (sarcasm, multi-intent, partial opt-outs,
+  regional languages beyond Hinglish).
+- **The heuristic baseline is optimistic** for the same reason: the same author wrote its
+  keyword lists and `d1`.
+- **Calibration can't be judged yet.** Every confidence bucket is 100% accurate on `d1`, so
+  whether confidence tracks error is unknown until a dataset produces errors.
+- **Costs use assumed list prices** (`eval/pricing.json`). Verify them before quoting.
