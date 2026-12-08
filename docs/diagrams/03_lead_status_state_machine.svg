@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="610" viewBox="0 0 1060 610" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/></marker></defs>
+<rect x="0" y="0" width="1060" height="610" fill="#FFFFFF"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">Lead status flow (leadflow/state_machine.py): enforced in code, not prompts</text>
+<g transform="translate(0,20)">
+<rect x="30" y="200" width="110" height="46" rx="23" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="85.0" y="227.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">new</text>
+<rect x="200" y="200" width="140" height="46" rx="23" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="270.0" y="227.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">qualifying</text>
+<rect x="200" y="360" width="140" height="46" rx="23" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="270.0" y="387.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">awaiting_reply</text>
+<rect x="420" y="200" width="120" height="46" rx="23" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="480.0" y="227.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">scored</text>
+<rect x="640" y="60" width="170" height="46" rx="23" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="725.0" y="87.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">follow_up_sent</text>
+<rect x="640" y="160" width="170" height="46" rx="23" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="725.0" y="187.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">nurture</text>
+<rect x="640" y="260" width="170" height="46" rx="23" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="725.0" y="287.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">handed_over</text>
+<rect x="640" y="360" width="170" height="46" rx="23" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="725.0" y="387.6" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">closed</text>
+<rect x="420" y="500" width="170" height="46" rx="23" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="505.0" y="527.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">opted_out</text>
+<polyline points="140,223 200,223" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="340,223 420,223" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="255,246 255,360" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="204.5" y="296" width="55.1" height="17" rx="4" fill="#FFFFFF"/>
+<text x="232" y="308" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">clarify</text>
+<polyline points="290,360 290,246" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="290.9" y="278" width="42.2" height="17" rx="4" fill="#FFFFFF"/>
+<text x="312" y="290" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">reply</text>
+<polyline points="340,383 480,383 480,246" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="343.8" y="366" width="132.4" height="17" rx="4" fill="#FFFFFF"/>
+<text x="410" y="378" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no reply → finalise</text>
+<polyline points="540,223 600,223" fill="none" stroke="#4A5568" stroke-width="1.6"/>
+<polyline points="600,83 600,383" fill="none" stroke="#4A5568" stroke-width="1.6"/>
+<polyline points="600,83 640,83" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="600,183 640,183" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="600,283 640,283" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="600,383 640,383" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="725,306 725,360" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="726.4" y="326" width="87.3" height="17" rx="4" fill="#FFFFFF"/>
+<text x="770" y="338" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">human closes</text>
+<polyline points="270,200 270,48 880,48 880,283 810,283" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="470.2" y="41" width="209.6" height="17" rx="4" fill="#FFFFFF"/>
+<text x="575" y="53" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">sensitive → straight to a human</text>
+<polyline points="690,406 690,446 170,446 170,236 200,236" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="189.9" y="439" width="480.1" height="17" rx="4" fill="#FFFFFF"/>
+<text x="430" y="451" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">new inbound message → re-qualify (from follow_up_sent · nurture · closed)</text>
+<rect x="620" y="486" width="410" height="74" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="825.0" y="510.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Any status except opted_out → opted_out</text>
+<text x="825.0" y="527.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">when the lead opts out. opted_out is terminal:</text>
+<text x="825.0" y="543.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">the lead is never contacted again.</text>
+<polyline points="620,523 590,523" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="30" y="575" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Illegal moves (e.g. new → follow_up_sent, handed_over → follow_up_sent) raise InvalidTransition.</text>
+</g>
+</svg>

@@ -9,6 +9,11 @@ a person.
 scores, routing, message limits, opt-outs and the wording of every message are deterministic
 code. So each guardrail is a guarantee you can test, not a hope about prompts.
 
+**Write-ups and flowcharts:** [docs/README.md](docs/README.md) covers the project overview,
+system flow, reliability and guardrails, and evaluation, with 6 SVG diagrams.
+
+![End-to-end flow](docs/diagrams/01_end_to_end_flow.svg)
+
 ## Quick start
 
 ```bash

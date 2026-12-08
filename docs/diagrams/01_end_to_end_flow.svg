@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1110" viewBox="0 0 1120 1110" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/></marker></defs>
+<rect x="0" y="0" width="1120" height="1110" fill="#FFFFFF"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">End-to-end lead flow: capture → qualify → store → score → act</text>
+<rect x="250" y="56" width="280" height="56" rx="10" fill="#E6F0FD" stroke="#3D6FC2" stroke-width="1.6"/>
+<text x="390.0" y="80.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Instagram webhook</text>
+<text x="390.0" y="97.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">DM · comment · lead form</text>
+<rect x="590" y="56" width="280" height="56" rx="10" fill="#E6F0FD" stroke="#3D6FC2" stroke-width="1.6"/>
+<text x="730.0" y="80.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Website form webhook</text>
+<text x="730.0" y="97.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">POST /webhooks/website</text>
+<polyline points="390,112 390,132 520,132 520,150" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="730,112 730,132 600,132 600,150" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="360" y="150" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="175.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">1 · Normalise</text>
+<text x="560.0" y="192.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">every source → one NormalizedLead schema</text>
+<rect x="360" y="242" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="267.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">2 · Idempotency gate</text>
+<text x="560.0" y="284.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">claim the webhook event key (DB primary key)</text>
+<rect x="360" y="334" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="359.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">3 · Resolve lead (de-duplication)</text>
+<text x="560.0" y="376.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">match email · phone (E.164) · IG id → one lead</text>
+<rect x="360" y="426" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="451.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">4 · Prescreen rules (before any LLM)</text>
+<text x="560.0" y="468.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">opt-out · sensitive · injection markers</text>
+<rect x="360" y="518" width="400" height="58" rx="10" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.6"/>
+<text x="560.0" y="543.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">5 · LLM extraction</text>
+<text x="560.0" y="560.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">gpt-4o-mini · prompt v3 · schema-validated JSON</text>
+<rect x="360" y="610" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="635.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">6 · Evidence check</text>
+<text x="560.0" y="652.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">drop any fact without a verbatim quote</text>
+<rect x="360" y="702" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="727.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">7 · Rubric scorer (pure function)</text>
+<text x="560.0" y="744.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">band · points · confidence · reason</text>
+<rect x="360" y="794" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="560.0" y="819.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">8 · Router + policy</text>
+<text x="560.0" y="836.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">priority rules · state machine · message cap</text>
+<polyline points="560,208 560,242" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="560,300 560,334" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="560,392 560,426" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="560,484 560,518" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="560,576 560,610" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="560,668 560,702" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="560,760 560,794" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="800" y="242" width="290" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="945.0" y="267.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Event already seen</text>
+<text x="945.0" y="284.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">→ no action, nothing re-sent</text>
+<polyline points="760,271 800,271" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="800" y="384" width="290" height="48" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="945.0" y="404.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Opt-out → opted_out</text>
+<text x="945.0" y="421.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">never contacted again</text>
+<rect x="800" y="452" width="290" height="48" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="945.0" y="472.2" font-size="12" font-weight="700" fill="#1F2933" text-anchor="middle">Complaint · legal · abuse · asks for human</text>
+<text x="945.0" y="488.2" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">→ human queue, no auto message</text>
+<polyline points="760,446 780,446 780,408 800,408" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="760,464 780,464 780,476 800,476" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="800" y="518" width="290" height="58" rx="10" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.6"/>
+<text x="945.0" y="543.2" font-size="12" font-weight="700" fill="#1F2933" text-anchor="middle">All LLM attempts failed</text>
+<text x="945.0" y="559.2" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">→ heuristic degraded mode + error queue</text>
+<polyline points="760,547 800,547" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="945,576 945,731 760,731" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="859.5" y="632" width="171.0" height="17" rx="4" fill="#FFFFFF"/>
+<text x="945" y="644" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">score anyway (conf. −0.1)</text>
+<rect x="30" y="334" width="280" height="210" rx="10" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.6"/>
+<text x="170.0" y="401.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">SQLite CRM</text>
+<text x="170.0" y="418.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">leads · identities</text>
+<text x="170.0" y="435.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">messages · activity history</text>
+<text x="170.0" y="452.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">audit log (PII masked)</text>
+<text x="170.0" y="469.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">outbox · error queue</text>
+<text x="170.0" y="486.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">status + owner per lead</text>
+<polyline points="360,363 310,363" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<polyline points="360,731 170,731 170,544" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="168.1" y="714" width="183.9" height="17" rx="4" fill="#FFFFFF"/>
+<text x="260" y="726" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">save score · status · audit</text>
+<polyline points="560,852 560,882" fill="none" stroke="#4A5568" stroke-width="1.6"/>
+<polyline points="105,882 1015,882" fill="none" stroke="#4A5568" stroke-width="1.6"/>
+<rect x="20" y="908" width="170" height="62" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="105.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Hot</text>
+<text x="105.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">Google Meet booking link</text>
+<polyline points="105,882 105,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="202" y="908" width="170" height="62" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="287.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Warm</text>
+<text x="287.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">personalised template</text>
+<polyline points="287,882 287,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="384" y="908" width="170" height="62" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="469.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Missing info</text>
+<text x="469.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">one clarifying question</text>
+<polyline points="469,882 469,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="566" y="908" width="170" height="62" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="651.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Near-hot · low confidence</text>
+<text x="651.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">sales / review queue</text>
+<polyline points="651,882 651,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="748" y="908" width="170" height="62" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="833.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Cold</text>
+<text x="833.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">nurture, no message</text>
+<polyline points="833,882 833,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="930" y="908" width="170" height="62" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="1015.0" y="935.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Disqualified</text>
+<text x="1015.0" y="951.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">park (closed)</text>
+<polyline points="1015,882 1015,908" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="20" y="1004" width="534" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="287.0" y="1029.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">9 · Outbox → delivery (3 retries)</text>
+<text x="287.0" y="1046.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">each template sent once per lead · failures → error queue</text>
+<polyline points="105,970 105,1004" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="287,970 287,1004" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="469,970 469,1004" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="600" y="1012" width="16" height="12" rx="3" fill="#E6F0FD" stroke="#3D6FC2" stroke-width="1.4"/>
+<text x="622" y="1023" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Inbound source</text>
+<rect x="770" y="1012" width="16" height="12" rx="3" fill="#EEF2F7" stroke="#52637A" stroke-width="1.4"/>
+<text x="792" y="1023" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Deterministic code</text>
+<rect x="940" y="1012" width="16" height="12" rx="3" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.4"/>
+<text x="962" y="1023" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">LLM step</text>
+<rect x="600" y="1036" width="16" height="12" rx="3" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.4"/>
+<text x="622" y="1047" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Storage / queue</text>
+<rect x="770" y="1036" width="16" height="12" rx="3" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.4"/>
+<text x="792" y="1047" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Human takes over</text>
+<rect x="940" y="1036" width="16" height="12" rx="3" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.4"/>
+<text x="962" y="1047" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Automated message</text>
+<rect x="600" y="1060" width="16" height="12" rx="3" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.4"/>
+<text x="622" y="1071" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">No message / closed</text>
+</svg>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/></marker></defs>
+<rect x="0" y="0" width="1060" height="420" fill="#FFFFFF"/>
+<text x="24" y="34" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">Evaluation loop: measure → explain → change one thing → lock it with a test</text>
+<rect x="30" y="64" width="250" height="70" rx="10" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.6"/>
+<text x="155.0" y="86.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Labelled dataset d1</text>
+<text x="155.0" y="103.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">39 leads · 7 categories</text>
+<text x="155.0" y="119.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">labels written before run 1</text>
+<rect x="330" y="64" width="240" height="70" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="450.0" y="86.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Run the full pipeline</text>
+<text x="450.0" y="103.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">fresh DB · per variant</text>
+<text x="450.0" y="119.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">× 3 runs (LLM variance)</text>
+<rect x="620" y="64" width="410" height="70" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="825.0" y="86.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Metrics + report</text>
+<text x="825.0" y="103.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">confusion matrix · P/R · hot recall · routing</text>
+<text x="825.0" y="119.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">fields · dedup · injection · latency · cost</text>
+<rect x="760" y="234" width="270" height="70" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="895.0" y="256.9" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Failure analysis</text>
+<text x="895.0" y="273.4" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">which case · expected vs got</text>
+<text x="895.0" y="289.9" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">root cause</text>
+<rect x="440" y="234" width="270" height="70" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="575.0" y="265.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Change one thing</text>
+<text x="575.0" y="281.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">a code rule or a prompt version</text>
+<rect x="120" y="234" width="270" height="70" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="255.0" y="265.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Regression test</text>
+<text x="255.0" y="281.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">named after the eval case</text>
+<polyline points="280,99 330,99" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="570,99 620,99" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="895,134 895,234" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="760,269 710,269" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="440,269 390,269" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polyline points="255,234 255,184 450,184 450,134" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="327.7" y="167" width="48.6" height="17" rx="4" fill="#FFFFFF"/>
+<text x="352" y="179" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">re-run</text>
+<text x="30" y="352" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Variants compared: heuristic (offline) · gpt-4o-mini + prompt v1 / v2 / v3 · gpt-4o + prompt v2 / v3.</text>
+<text x="30" y="372" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Chosen: gpt-4o-mini + v3 (same accuracy as gpt-4o, ~17× cheaper). d1 is now saturated → next: held-out set d2.</text>
+</svg>
