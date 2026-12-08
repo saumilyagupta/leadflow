@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="900" viewBox="0 0 980 900" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="986" viewBox="0 0 980 986" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5568"/></marker></defs>
-<rect x="0" y="0" width="980" height="900" fill="#FFFFFF"/>
+<rect x="0" y="0" width="980" height="986" fill="#FFFFFF"/>
 <text x="24" y="34" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">Routing priority (leadflow/router.py): the first rule that matches wins</text>
 <rect x="40" y="64" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
 <text x="275.0" y="97.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Lead asked to opt out?</text>
@@ -27,11 +27,11 @@
 <rect x="284.6" y="214" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="226" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
 <rect x="40" y="236" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
-<text x="275.0" y="261.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Disqualified?</text>
-<text x="275.0" y="278.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">spam · student / job seeker · out-of-scope request</text>
-<rect x="600" y="236" width="340" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
-<text x="770.0" y="261.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Park</text>
-<text x="770.0" y="278.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">status closed</text>
+<text x="275.0" y="261.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Existing-customer issue?</text>
+<text x="275.0" y="278.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">extractor says intent = support (any language, sarcasm)</text>
+<rect x="600" y="236" width="340" height="58" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="770.0" y="261.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Human queue immediately</text>
+<text x="770.0" y="278.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">no automated message</text>
 <polyline points="510,265 600,265" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="540.3" y="248" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
 <text x="555" y="260" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
@@ -39,11 +39,11 @@
 <rect x="284.6" y="300" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="312" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
 <rect x="40" y="322" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
-<text x="275.0" y="347.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Band = Hot?</text>
-<text x="275.0" y="364.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">≥ 65 points, or urgent-buyer floor</text>
-<rect x="600" y="322" width="340" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
-<text x="770.0" y="347.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Send Google Meet booking link</text>
-<text x="770.0" y="364.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">if confidence &lt; 0.5 → sales reviews first</text>
+<text x="275.0" y="347.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Disqualified?</text>
+<text x="275.0" y="364.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">spam · student / job seeker · out-of-scope request</text>
+<rect x="600" y="322" width="340" height="58" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="770.0" y="347.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Park</text>
+<text x="770.0" y="364.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">status closed</text>
 <polyline points="510,351 600,351" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="540.3" y="334" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
 <text x="555" y="346" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
@@ -51,11 +51,11 @@
 <rect x="284.6" y="386" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="398" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
 <rect x="40" y="408" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
-<text x="275.0" y="433.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Near-hot?</text>
-<text x="275.0" y="450.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">Warm with 55–64 points</text>
-<rect x="600" y="408" width="340" height="58" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
-<text x="770.0" y="433.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Sales review</text>
-<text x="770.0" y="450.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">protects hot-lead recall</text>
+<text x="275.0" y="433.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Band = Hot?</text>
+<text x="275.0" y="450.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">≥ 65 points, or urgent-buyer floor</text>
+<rect x="600" y="408" width="340" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="770.0" y="433.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Send Google Meet booking link</text>
+<text x="770.0" y="450.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">if confidence &lt; 0.5 → sales reviews first</text>
 <polyline points="510,437 600,437" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="540.3" y="420" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
 <text x="555" y="432" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
@@ -63,11 +63,11 @@
 <rect x="284.6" y="472" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="484" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
 <rect x="40" y="494" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
-<text x="275.0" y="519.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Missing need, or budget + timeline?</text>
-<text x="275.0" y="536.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">not 'exploring' · reachable · max 1 round</text>
-<rect x="600" y="494" width="340" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
-<text x="770.0" y="519.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">One clarifying question</text>
-<text x="770.0" y="536.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">status awaiting_reply</text>
+<text x="275.0" y="519.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Near-hot?</text>
+<text x="275.0" y="536.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">Warm with 55–64 points</text>
+<rect x="600" y="494" width="340" height="58" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="770.0" y="519.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Sales review</text>
+<text x="770.0" y="536.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">protects hot-lead recall</text>
 <polyline points="510,523 600,523" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="540.3" y="506" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
 <text x="555" y="518" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
@@ -75,9 +75,11 @@
 <rect x="284.6" y="558" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="570" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
 <rect x="40" y="580" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
-<text x="275.0" y="613.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Confidence &lt; 0.5?</text>
-<rect x="600" y="580" width="340" height="58" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
-<text x="770.0" y="613.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Human review queue</text>
+<text x="275.0" y="605.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Missing need, or budget + timeline?</text>
+<text x="275.0" y="622.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">not 'exploring' · reachable · max 1 round</text>
+<rect x="600" y="580" width="340" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="770.0" y="605.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">One clarifying question</text>
+<text x="770.0" y="622.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">status awaiting_reply</text>
 <polyline points="510,609 600,609" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="540.3" y="592" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
 <text x="555" y="604" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
@@ -85,24 +87,34 @@
 <rect x="284.6" y="644" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="656" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
 <rect x="40" y="666" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
-<text x="275.0" y="699.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Band = Warm?</text>
-<rect x="600" y="666" width="340" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
-<text x="770.0" y="699.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Personalised warm follow-up</text>
+<text x="275.0" y="699.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Confidence &lt; 0.5?</text>
+<rect x="600" y="666" width="340" height="58" rx="10" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.6"/>
+<text x="770.0" y="699.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Human review queue</text>
 <polyline points="510,695 600,695" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="540.3" y="678" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
 <text x="555" y="690" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
 <polyline points="275,724 275,752" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="284.6" y="730" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
 <text x="296" y="742" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
-<rect x="40" y="752" width="470" height="50" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
-<text x="275.0" y="773.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Otherwise (Cold)</text>
-<text x="275.0" y="790.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">nurture list · no message</text>
-<text x="40" y="838" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Before any message is queued, policy.py blocks it if the lead opted out, is owned by a human,</text>
-<text x="40" y="856" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">already received 3 automated messages, or already got this template. A blocked Hot lead goes to sales.</text>
-<rect x="600" y="760" width="16" height="12" rx="3" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.4"/>
-<text x="622" y="771" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Human takes over</text>
-<rect x="770" y="760" width="16" height="12" rx="3" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.4"/>
-<text x="792" y="771" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Automated message</text>
-<rect x="600" y="784" width="16" height="12" rx="3" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.4"/>
-<text x="622" y="795" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">No message / closed</text>
+<rect x="40" y="752" width="470" height="58" rx="10" fill="#FFFFFF" stroke="#B7841A" stroke-width="1.6"/>
+<text x="275.0" y="785.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Band = Warm?</text>
+<rect x="600" y="752" width="340" height="58" rx="10" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.6"/>
+<text x="770.0" y="785.5" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Personalised warm follow-up</text>
+<polyline points="510,781 600,781" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="540.3" y="764" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
+<text x="555" y="776" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
+<polyline points="275,810 275,838" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="284.6" y="816" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
+<text x="296" y="828" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no</text>
+<rect x="40" y="838" width="470" height="50" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
+<text x="275.0" y="859.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Otherwise (Cold)</text>
+<text x="275.0" y="876.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">nurture list · no message</text>
+<text x="40" y="924" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Before any message is queued, policy.py blocks it if the lead opted out, is owned by a human,</text>
+<text x="40" y="942" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">already received 3 automated messages, or already got this template. A blocked Hot lead goes to sales.</text>
+<rect x="600" y="846" width="16" height="12" rx="3" fill="#FDE8E5" stroke="#C2483A" stroke-width="1.4"/>
+<text x="622" y="857" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Human takes over</text>
+<rect x="770" y="846" width="16" height="12" rx="3" fill="#E5F4EA" stroke="#2E8049" stroke-width="1.4"/>
+<text x="792" y="857" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Automated message</text>
+<rect x="600" y="870" width="16" height="12" rx="3" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.4"/>
+<text x="622" y="881" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">No message / closed</text>
 </svg>

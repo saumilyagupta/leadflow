@@ -24,8 +24,8 @@
 <text x="560.0" y="451.1" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">4 · Prescreen rules (before any LLM)</text>
 <text x="560.0" y="468.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">opt-out · sensitive · injection markers</text>
 <rect x="360" y="518" width="400" height="58" rx="10" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.6"/>
-<text x="560.0" y="543.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">5 · LLM extraction</text>
-<text x="560.0" y="560.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">gpt-4o-mini · prompt v3 · schema-validated JSON</text>
+<text x="560.0" y="543.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">5 · Structured extraction</text>
+<text x="560.0" y="560.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">Jev typed questions · gpt-4o-mini fallback</text>
 <rect x="360" y="610" width="400" height="58" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
 <text x="560.0" y="635.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">6 · Evidence check</text>
 <text x="560.0" y="652.0" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">drop any fact without a verbatim quote</text>
@@ -55,7 +55,7 @@
 <polyline points="760,446 780,446 780,408 800,408" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <polyline points="760,464 780,464 780,476 800,476" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="800" y="518" width="290" height="58" rx="10" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.6"/>
-<text x="945.0" y="543.2" font-size="12" font-weight="700" fill="#1F2933" text-anchor="middle">All LLM attempts failed</text>
+<text x="945.0" y="543.2" font-size="12" font-weight="700" fill="#1F2933" text-anchor="middle">Jev and gpt-4o-mini both failed</text>
 <text x="945.0" y="559.2" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">→ heuristic degraded mode + error queue</text>
 <polyline points="760,547 800,547" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <polyline points="945,576 945,731 760,731" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>

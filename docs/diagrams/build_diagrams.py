@@ -126,7 +126,7 @@ def end_to_end() -> Svg:
         ("code", ["2 · Idempotency gate", "claim the webhook event key (DB primary key)"]),
         ("code", ["3 · Resolve lead (de-duplication)", "match email · phone (E.164) · IG id → one lead"]),
         ("code", ["4 · Prescreen rules (before any LLM)", "opt-out · sensitive · injection markers"]),
-        ("llm", ["5 · LLM extraction", "gpt-4o-mini · prompt v3 · schema-validated JSON"]),
+        ("llm", ["5 · Structured extraction", "Jev typed questions · gpt-4o-mini fallback"]),
         ("code", ["6 · Evidence check", "drop any fact without a verbatim quote"]),
         ("code", ["7 · Rubric scorer (pure function)", "band · points · confidence · reason"]),
         ("code", ["8 · Router + policy", "priority rules · state machine · message cap"]),
@@ -143,7 +143,7 @@ def end_to_end() -> Svg:
     s.box(800, ys[3] + 26, 290, 48, "human", ["Complaint · legal · abuse · asks for human", "→ human queue, no auto message"], size=12)
     s.arrow([(760, ys[3] + 20), (780, ys[3] + 20), (780, ys[3] - 18), (800, ys[3] - 18)])
     s.arrow([(760, ys[3] + 38), (780, ys[3] + 38), (780, ys[3] + 50), (800, ys[3] + 50)])
-    s.box(800, ys[4], 290, 58, "store", ["All LLM attempts failed", "→ heuristic degraded mode + error queue"], size=12)
+    s.box(800, ys[4], 290, 58, "store", ["Jev and gpt-4o-mini both failed", "→ heuristic degraded mode + error queue"], size=12)
     s.arrow([(760, ys[4] + 29), (800, ys[4] + 29)])
     s.arrow([(945, ys[4] + 58), (945, ys[6] + 29), (760, ys[6] + 29)], label="score anyway (conf. −0.1)",
             label_at=(945, ys[5] + 34))
@@ -181,10 +181,12 @@ def end_to_end() -> Svg:
 
 
 def routing() -> Svg:
-    s = Svg("02_routing_decision", 980, 900, "Routing priority (leadflow/router.py): the first rule that matches wins")
+    s = Svg("02_routing_decision", 980, 986, "Routing priority (leadflow/router.py): the first rule that matches wins")
     rows = [
         (["Lead asked to opt out?"], "terminal", ["Opt out", "status opted_out · no message"]),
         (["Sensitive?", "complaint · legal threat · abuse · asks for a human"], "human",
+         ["Human queue immediately", "no automated message"]),
+        (["Existing-customer issue?", "extractor says intent = support (any language, sarcasm)"], "human",
          ["Human queue immediately", "no automated message"]),
         (["Disqualified?", "spam · student / job seeker · out-of-scope request"], "terminal",
          ["Park", "status closed"]),
@@ -252,23 +254,23 @@ def state_machine() -> Svg:
 
 def reliability() -> Svg:
     s = Svg("04_reliability_failure_paths", 1120, 650, "Failure paths: nothing is lost, nothing is sent twice")
-    s.band(20, 52, 1080, 228, "LLM extraction")
-    s.box(200, 100, 170, 56, "llm", ["Primary model", "gpt-4o-mini"])
-    s.box(420, 100, 170, 56, "code", ["Valid JSON + schema?", "Pydantic validation"], size=12.5)
-    s.box(640, 100, 180, 56, "code", ["Evidence check", "→ scoring"])
-    s.box(420, 196, 170, 56, "code", ["Repair turn", "send the validation error"], size=12.5)
+    s.band(20, 52, 1080, 228, "Extraction (Jev → gpt-4o-mini → heuristic)")
+    s.box(200, 100, 170, 56, "llm", ["Jev (TypeSafe)", "typed Choice answers"])
+    s.box(420, 100, 170, 56, "code", ["Answers usable?", "known option per field"], size=12.5)
+    s.box(640, 100, 180, 56, "code", ["Confidence < 0.5", "→ field = unknown"], size=12.5)
     s.box(200, 196, 170, 56, "terminal", ["Timeout · 5xx · 429", "backoff 0.5 s × 2ⁿ"], size=12.5)
-    s.box(870, 100, 210, 56, "llm", ["Fallback model", "gpt-4o · same ladder"])
+    s.box(420, 196, 400, 56, "llm", ["Fallback: gpt-4o-mini (prompt v3c)",
+                                    "JSON → Pydantic → repair turn → evidence check"], size=12.5)
+    s.box(870, 100, 210, 56, "code", ["Rubric scorer", "same for every extractor"])
     s.box(870, 196, 210, 56, "store", ["Heuristic degraded mode", "+ error queue · conf. −0.1"], size=12.5)
     s.arrow([(370, 128), (420, 128)])
-    s.arrow([(590, 128), (640, 128)], label="valid", label_at=(615, 122))
-    s.arrow([(505, 156), (505, 196)], label="invalid", label_at=(535, 180))
-    s.arrow([(420, 224), (395, 224), (395, 142), (370, 142)])
+    s.arrow([(590, 128), (640, 128)], label="yes", label_at=(615, 122))
+    s.arrow([(820, 128), (870, 128)])
     s.arrow([(250, 156), (250, 196)], head=False, dashed=True, label="error", label_at=(226, 180))
     s.arrow([(320, 196), (320, 156)], label="retry", label_at=(344, 180))
-    s.arrow([(285, 100), (285, 82), (975, 82), (975, 100)],
-            label="3 attempts used, or 401 / 403 / 404 (fatal: no retry)", label_at=(630, 87))
-    s.arrow([(975, 156), (975, 196)], label="fails too", label_at=(1015, 180))
+    s.arrow([(505, 156), (505, 196)], label="no / 3 attempts / 401", label_at=(505, 182))
+    s.arrow([(820, 210), (845, 210), (845, 142), (870, 142)], label="ok", label_at=(845, 176))
+    s.arrow([(820, 238), (870, 238)], label="fails", label_at=(845, 232))
 
     s.band(20, 296, 1080, 120, "CRM writes")
     s.box(200, 336, 260, 56, "code", ["Write", "resolve lead · save score · set status"], size=12.5)
@@ -323,7 +325,7 @@ def dedup() -> Svg:
 
 def eval_loop() -> Svg:
     s = Svg("06_evaluation_loop", 1060, 420, "Evaluation loop: measure → explain → change one thing → lock it with a test")
-    s.box(30, 64, 250, 70, "store", ["Labelled dataset d1", "39 leads · 7 categories", "labels written before run 1"], size=12.5)
+    s.box(30, 64, 250, 70, "store", ["Labelled dataset (82 leads)", "dev 41 (tuned) · holdout 41", "labels written before runs"], size=12.5)
     s.box(330, 64, 240, 70, "code", ["Run the full pipeline", "fresh DB · per variant", "× 3 runs (LLM variance)"], size=12.5)
     s.box(620, 64, 410, 70, "code", ["Metrics + report", "confusion matrix · P/R · hot recall · routing",
                                       "fields · dedup · injection · latency · cost"], size=12.5)
@@ -336,9 +338,9 @@ def eval_loop() -> Svg:
     s.arrow([(760, 269), (710, 269)])
     s.arrow([(440, 269), (390, 269)])
     s.arrow([(255, 234), (255, 184), (450, 184), (450, 134)], label="re-run", label_at=(352, 179))
-    s.text(30, 352, "Variants compared: heuristic (offline) · gpt-4o-mini + prompt v1 / v2 / v3 · gpt-4o + prompt v2 / v3.",
+    s.text(30, 352, "Variants compared: heuristic · gpt-4o-mini + prompts v1–v3c · gpt-4o + v2/v3 · Jev (TypeSafe) jq1/jq2.",
            size=12.5, color=MUTED)
-    s.text(30, 372, "Chosen: gpt-4o-mini + v3 (same accuracy as gpt-4o, ~17× cheaper). d1 is now saturated → next: held-out set d2.",
+    s.text(30, 372, "Chosen: Jev jq2 (best on the 41-case holdout, ~6× faster, ~5× cheaper), gpt-4o-mini as fallback.",
            size=12.5, color=MUTED)
     return s
 

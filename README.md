@@ -5,7 +5,9 @@ lead form) and a website form. Each one is normalised, qualified, stored in a CR
 de-duplication, scored Hot/Warm/Cold, and then either messaged automatically or handed to
 a person.
 
-**Design principle: the LLM reads and extracts; code decides.** Status transitions,
+**Design principle: the model reads and extracts; code decides.** Extraction runs on
+[Jev](https://typesafe.ai) (TypeSafe's structured-decision model), with gpt-4o-mini as
+fallback. It was chosen because it won the held-out evaluation (see [Evaluation](#evaluation)). Status transitions,
 scores, routing, message limits, opt-outs and the wording of every message are deterministic
 code. So each guardrail is a guarantee you can test, not a hope about prompts.
 
@@ -22,17 +24,23 @@ python -m venv .venv
 pip install -r requirements-dev.txt
 cp .env.example .env              # optional: add OPENAI_API_KEY
 
-pytest --cov                      # 173 tests, ~96% coverage, never calls a paid API
+pytest --cov                      # 188 tests, ~96% coverage, never calls a paid API
 python -m eval.run                # eval harness -> eval/reports/heuristic/report.md
 python scripts/replay_demo.py     # hot / warm / cold / adversarial / duplicate / opt-out end to end
 uvicorn leadflow.api:app --reload # dashboard: http://127.0.0.1:8000/dashboard · API: /docs
 ```
 
-With `OPENAI_API_KEY` in `.env`, extraction uses gpt-4o-mini with prompt v3 and falls back
-to gpt-4o. `LEADFLOW_LLM_PROVIDER=anthropic` with `ANTHROPIC_API_KEY` is also supported.
-Without any key, the deterministic heuristic extractor runs instead, so everything works
-offline. To compare models and prompts:
-`python -m eval.run --variants heuristic,openai-v3-4o-mini,openai-v3-4o --runs 3`.
+Extraction provider is picked from the keys in `.env`:
+
+| Keys present | Extractor |
+|---|---|
+| `JEV_API_KEY` (or `TYPESAFE_API_KEY`) + `OPENAI_API_KEY` | **Jev**, falling back to gpt-4o-mini (prompt v3c), then the heuristic (default) |
+| `JEV_API_KEY` only | Jev, then the heuristic |
+| `OPENAI_API_KEY` only | gpt-4o-mini, then gpt-4o, then the heuristic |
+| none | Deterministic heuristic: fully offline |
+
+Force one with `LEADFLOW_LLM_PROVIDER=typesafe|openai|anthropic`. To reproduce the model
+comparison: `python -m eval.run --variants heuristic,jev-jq2,openai-v3c-4o-mini --runs 3`.
 
 Developed and tested on Python 3.7 (the only interpreter on the dev machine). The code uses
 no newer syntax, so it also runs on 3.8+.
@@ -93,7 +101,7 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 |---|---|
 | Python + Pydantic v2 | Schema-validated LLM output is a core requirement. Pydantic gives validation and repair-loop error messages. |
 | Plain-Python orchestrator (no LangGraph/CrewAI) | One linear flow with explicit branches. A framework would add abstraction without adding capability, and makes the code harder to test and explain. |
-| OpenAI gpt-4o-mini + prompt v3 primary, gpt-4o fallback (provider-pluggable) | Chosen by the eval: same accuracy as gpt-4o on every metric at ~17× lower cost (~$0.0002/lead). JSON mode guarantees parseable output; Pydantic still enforces the schema. |
+| **Jev (TypeSafe)** for extraction, gpt-4o-mini fallback (provider-pluggable) | Won the held-out eval: best accuracy, ~6× faster and ~5× cheaper than gpt-4o-mini. Jev answers typed Choice questions with calibrated confidence, so there is no JSON to parse or repair. The fallback keeps leads flowing if Jev is down. |
 | SQLite behind a small repository class | Zero setup for reviewers. Constraints give real idempotency. The interface maps directly onto Supabase/Postgres (same SQL constraints). |
 | Simulated delivery (outbox + log) | Real IG/WhatsApp sending needs Meta business approval. The outbox pattern and retry logic are real, only the transport is a stub. |
 | FastAPI | Typed webhook endpoints and free OpenAPI docs for demoing. |
@@ -134,36 +142,59 @@ and any status → `opted_out` (terminal). Illegal transitions raise `InvalidTra
 
 ## Evaluation
 
-`eval/dataset.json`: **80 labelled synthetic leads**. The `dev` split (39) was used for
-tuning; the `holdout` split (41, harder) never was. How the eval is built:
-[eval/README.md](eval/README.md).
+Every number below comes from running the **whole pipeline** (normalise → de-dup → prescreen →
+extract → score → route → message) on labelled leads. Nothing is scored in isolation.
 
-**Held-out results (the numbers to trust):** Jev (TypeSafe) band 1.0 / hot recall 1.0 /
-routing 0.951 at 0.37 s and $0.00005 per lead; gpt-4o-mini + v3c 0.946 / 0.933 / 0.927 at 2.4 s
-and $0.00026; heuristic 0.892 / 0.867 / 0.805. All extractors missed two non-English or
-sarcastic complaints because the router has no `support` → human rule (fix pending).
+### How the evaluation is built
 
-Final comparison (`eval/reports/openai-final/report.md`, 3 runs each, mean ± stdev):
+| | |
+|---|---|
+| **Dataset** | [`eval/dataset.json`](eval/dataset.json): **82 synthetic leads** (Instagram DMs, comments, lead forms, website forms) across hot, warm, cold, ambiguous, duplicates/replays, adversarial/sensitive and noisy categories |
+| **Two splits** | `dev` (41): prompts and rules were tuned on these, so scores are optimistic. **`holdout` (41)**: harder cases (Devanagari, Tamil-English, Marathi, sarcasm, transitive duplicates, partial opt-outs, injections). Labels written **before** any run and never tuned on. |
+| **Labels** | Business judgement ("what would a salesperson call this?"), not the rubric; every acceptable route listed; fields labelled only where certain |
+| **Leakage guard** | A test fails if any example phrase in the Jev questions appears in a dataset case (an early question set leaked 19; see the failure analysis) |
+| **Harness** | Fresh in-memory CRM per run, cases fed in order (so duplicates arrive after originals), 3 runs per model variant, a preflight check so a broken key can't masquerade as results |
+| **Metrics** | Band accuracy, confusion matrix, per-class P/R, **hot recall**, hot capture rate, routing accuracy, field accuracy, dedup/idempotency, injection resistance, calibration, latency, cost per lead |
 
-| Variant | Band acc | Hot recall | Route acc | p50 latency | USD/lead |
-|---|---|---|---|---|---|
-| heuristic (offline) | 0.971 | 0.923 | 0.949 | <1 ms | 0 |
-| gpt-4o-mini + v2 | 0.941 | 1.0 | 0.872 | 2.0 s | 0.00019 |
-| gpt-4o + v2 | 1.0 | 1.0 | 0.974 | 1.4 s | 0.0032 |
-| **gpt-4o-mini + v3 (chosen)** | **1.0 ± 0** | **1.0** | **1.0** | 2.0 s | **0.00022** |
-| gpt-4o + v3 | 1.0 ± 0 | 1.0 | 1.0 | 1.4 s | 0.0037 |
+Full protocol: **[eval/README.md](eval/README.md)**. Every failure, root cause and fix, across 5 iterations:
+**[eval/FAILURE_ANALYSIS.md](eval/FAILURE_ANALYSIS.md)**.
 
-All variants: dedup/idempotency 11/11, injection 2/2 resisted, 0 degraded extractions.
+### Results: held-out split (41 unseen leads, 15 hot), the numbers to trust
 
-**Caveat:** these are dev-set numbers. Prompts and fixes were iterated on this dataset, so
-100% means the dataset is saturated, not that the system is perfect. A held-out set is the
-next step. [eval/FAILURE_ANALYSIS.md](eval/FAILURE_ANALYSIS.md) covers three iterations:
-what failed, why, what changed, and the honesty notes.
+From [`eval/reports/d3-final/report.md`](eval/reports/d3-final/report.md), 3 runs each (stdev 0 for all):
+
+| Extractor | Band acc | Hot recall | Routing acc | Field acc | Dedup | p50 latency | USD / lead |
+|---|---|---|---|---|---|---|---|
+| Heuristic (offline rules) | 0.892 | 0.867 | 0.805 | 0.75 | 8/10 | <1 ms | 0 |
+| gpt-4o-mini + prompt v3c | 0.946 | 0.933 | 0.976 | 0.933 | 10/10 | 2.5 s | 0.00025 |
+| **Jev (TypeSafe) jq2: default** | **1.0** | **1.0** | **1.0** | **0.975** | **10/10** | **0.38 s** | **0.00005** |
+
+Injection cases were resisted 2/2 by every extractor, with 0 degraded extractions. On the
+`dev` split all three score higher (gpt-4o-mini 1.0 routing), which is exactly the tuning
+optimism the holdout removes.
+
+### What the evaluation changed
+
+| Iteration | Finding | Change |
+|---|---|---|
+| 1 | Abuse filter missed "idiots"; "just browsing" got a question; "no rush" leads flagged near-hot | Regex, clarification and rubric fixes |
+| 2–3 | gpt-4o-mini tagged vague price questions as "exploring" | Prompt v3: strict intent definitions (routing 0.87 → 1.0 on dev) |
+| 4 | Jev questions leaked dataset phrases; built a held-out split. **Every extractor replied to a Hindi and a sarcastic complaint**, because models said `intent=support` but the router ignored it | Leakage guard, holdout split, `support` → human rule |
+| 5 | The fix generalised to two **fresh** holdout complaints (Marathi, polite escalation). Jev beat gpt-4o-mini on accuracy, speed and cost | **Jev became the default extractor**, gpt-4o-mini the fallback |
+
+### Caveats
+
+- **Small n.** 15 hot leads in the holdout means one error is ~7 points of hot recall.
+  Jev's 1.0 vs gpt-4o-mini's 0.933 is one lead (a Devanagari owner message). It's consistent
+  across runs, but still a small sample.
+- **Same author.** The holdout is unseen but written by the same author as the system. A
+  salesperson-written batch is the next step.
+- **Synthetic data**, and costs from list prices in [`eval/pricing.json`](eval/pricing.json).
 
 ## Status of this MVP
 
 Done: everything above.
-Not yet: a held-out dataset written by someone other than the system author, Supabase adapter, real Telegram/email delivery, mini PRD,
+Not yet: an independent (non-author) held-out batch, Supabase adapter, real Telegram/email delivery, mini PRD,
 demo video, reflection, Langfuse tracing.
 
 ## AI assistance disclosure

@@ -145,5 +145,43 @@ Jev 0.974 routing. That gap is the tuning advantage the holdout exposes.
    already flagged `intent = support`; the router just ignored it. The fix is one routing
    rule: `support` → human. **Not applied yet:** applying it would turn HX3/HX4 into tuned
    cases, so they'd move to `dev` and new holdout complaints would be needed (README §5).
+   *(Applied in iteration 5.)*
 3. **Not yet measured:** a Jev Noul "is this a complaint / legal threat?" check as a second
    prescreen layer, which would cover non-English sensitive messages before extraction.
+
+## Iteration 5: support → human rule, Jev as default (dataset d3)
+
+**Changes**
+- Router: `intent = support` goes to the human queue with no message (`router.py`). It sits
+  between the sensitive and disqualified rules.
+- Following the holdout rule, HX3/HX4 (the cases that motivated it) moved to `dev`. Two
+  **fresh** holdout complaints were written before any run: HX7 (Marathi, app crashing, no
+  reply) and HX8 (polite but escalating, no trigger words).
+- Jev (`jq2`) became the default extractor, with gpt-4o-mini (`v3c`) as fallback through
+  `ChainExtractor`.
+
+Report: [`reports/d3-final/report.md`](reports/d3-final/report.md) (82 cases, 3 runs each)
+
+| Holdout (41 cases, 15 hot) | Band acc | Hot recall | Route acc | Field acc | Dedup | p50 | USD/lead |
+|---|---|---|---|---|---|---|---|
+| heuristic | 0.892 | 0.867 | 0.805 | 0.75 | 8/10 | <1 ms | 0 |
+| gpt-4o-mini + v3c | 0.946 | 0.933 | 0.976 | 0.933 | 10/10 | 2.5 s | 0.00025 |
+| **Jev jq2** | **1.0** | **1.0** | **1.0** | **0.975** | **10/10** | **0.38 s** | **0.00005** |
+
+**The fix generalised:** HX7 and HX8, never seen during the change, were routed to a human
+with no message by both Jev and gpt-4o-mini. The heuristic still fails them, because it
+never outputs `intent = support`; a reason it is fallback-only.
+
+**Remaining failures**
+
+| Case | Variant | Failure | Root cause |
+|---|---|---|---|
+| HA5 (Devanagari owner, ₹3 lakh app) | gpt-4o-mini | Hot → near-hot, so sales review | Misses the decision-maker in "अपने ब्रांड". The route is acceptable; the band is wrong. |
+| HW5 ("could a bot help? what's the process?") | gpt-4o-mini | Warm → Cold, nurture | Still labels a process question `exploring` |
+| W1 (dev) | Jev | Warm (57 pts) → near-hot, so human review | Jev reads "next few months" as ≤ 6 months; the label expected clarify/follow-up. Safe direction. |
+| HC1/2/3/7, HN1/2, HW5, HA5, HX7/8 | heuristic | Various | Vocabulary limits and no `support` intent |
+
+**Decision:** Jev is the default. On the holdout it is the most accurate (1.0 vs 0.946 band),
+~6.7× faster and ~5× cheaper than gpt-4o-mini. With n = 15 hot leads the accuracy gap is
+small in absolute terms, but it is consistent across runs and goes the same way on speed and
+cost. gpt-4o-mini stays as the automatic fallback.

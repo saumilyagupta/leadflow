@@ -20,7 +20,7 @@ Leadflow automates that loop end to end and hands over to a person at clearly de
 | Stage | What happens | Output |
 |---|---|---|
 | **Capture** | Instagram and website webhooks arrive. Each is mapped to one schema. | `NormalizedLead` |
-| **Qualify** | An LLM extracts need, budget, timeline, decision-maker, company, location and intent. | Validated `Extraction` |
+| **Qualify** | Jev (a structured-decision model) answers typed questions about need, budget, timeline, decision-maker and intent. gpt-4o-mini is the fallback. | Validated `Extraction` |
 | **Store** | The lead is saved in a CRM. The same person on two channels becomes one record, with full history. | CRM row + activity log |
 | **Score** | A fixed rubric gives Hot / Warm / Cold, a reason, a confidence and the signals used. | `ScoreResult` |
 | **Act** | Hot: booking link. Warm: follow-up. Missing info: one question. Unsure or sensitive: a human. Cold: nurture. | Outbox message or handover |
@@ -46,7 +46,7 @@ Why this split:
 - **Guarantees can be tested.** Status rules, caps and routing are ordinary code with unit
   tests. They don't depend on a prompt behaving.
 - **Cheap and replaceable.** The LLM does one narrow job, so a small model is enough
-  (gpt-4o-mini at ~$0.0002 per lead), and the provider can be swapped (OpenAI or Anthropic).
+  (Jev at ~$0.00005 per lead), and the provider can be swapped (Jev, OpenAI or Anthropic).
 
 ## Automated vs handed to humans
 
@@ -66,7 +66,7 @@ Why this split:
 | Layer | Choice | Reason |
 |---|---|---|
 | Language | Python + Pydantic v2 | Schema-validated LLM output, plus clear validation errors to feed the repair loop |
-| LLM | OpenAI gpt-4o-mini (prompt v3), gpt-4o fallback | Chosen by the eval: same accuracy as gpt-4o at ~17× lower cost |
+| Extraction model | TypeSafe **Jev** (typed Choice questions), gpt-4o-mini (prompt v3c) as fallback | Won the held-out eval: best accuracy, ~6× faster and ~5× cheaper than gpt-4o-mini. Returns typed values with calibrated confidence, so there is no JSON to parse. |
 | Orchestration | Plain Python pipeline | The flow is linear. A graph framework would add abstraction, not capability. |
 | CRM | SQLite behind a repository class | Zero setup. Constraints give real idempotency. Maps 1:1 to Supabase/Postgres. |
 | API | FastAPI | Typed webhooks and free OpenAPI docs for the demo |

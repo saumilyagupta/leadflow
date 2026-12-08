@@ -4,48 +4,48 @@
 <rect x="0" y="0" width="1120" height="650" fill="#FFFFFF"/>
 <text x="24" y="34" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">Failure paths: nothing is lost, nothing is sent twice</text>
 <rect x="20" y="52" width="1080" height="228" rx="12" fill="#FAFBFC" stroke="#E1E5EA"/>
-<text x="36" y="78" font-size="13" font-weight="700" fill="#52606D" text-anchor="start">LLM extraction</text>
+<text x="36" y="78" font-size="13" font-weight="700" fill="#52606D" text-anchor="start">Extraction (Jev → gpt-4o-mini → heuristic)</text>
 <rect x="200" y="100" width="170" height="56" rx="10" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.6"/>
-<text x="285.0" y="124.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Primary model</text>
-<text x="285.0" y="141.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">gpt-4o-mini</text>
+<text x="285.0" y="124.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Jev (TypeSafe)</text>
+<text x="285.0" y="141.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">typed Choice answers</text>
 <rect x="420" y="100" width="170" height="56" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
-<text x="505.0" y="124.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Valid JSON + schema?</text>
-<text x="505.0" y="140.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">Pydantic validation</text>
+<text x="505.0" y="124.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Answers usable?</text>
+<text x="505.0" y="140.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">known option per field</text>
 <rect x="640" y="100" width="180" height="56" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
-<text x="730.0" y="124.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Evidence check</text>
-<text x="730.0" y="141.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">→ scoring</text>
-<rect x="420" y="196" width="170" height="56" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
-<text x="505.0" y="220.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Repair turn</text>
-<text x="505.0" y="236.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">send the validation error</text>
+<text x="730.0" y="124.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Confidence &lt; 0.5</text>
+<text x="730.0" y="140.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">→ field = unknown</text>
 <rect x="200" y="196" width="170" height="56" rx="10" fill="#F2F2F2" stroke="#8A8A8A" stroke-width="1.6"/>
 <text x="285.0" y="220.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Timeout · 5xx · 429</text>
 <text x="285.0" y="236.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">backoff 0.5 s × 2ⁿ</text>
-<rect x="870" y="100" width="210" height="56" rx="10" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.6"/>
-<text x="975.0" y="124.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Fallback model</text>
-<text x="975.0" y="141.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">gpt-4o · same ladder</text>
+<rect x="420" y="196" width="400" height="56" rx="10" fill="#F1EAFB" stroke="#7448C2" stroke-width="1.6"/>
+<text x="620.0" y="220.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Fallback: gpt-4o-mini (prompt v3c)</text>
+<text x="620.0" y="236.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">JSON → Pydantic → repair turn → evidence check</text>
+<rect x="870" y="100" width="210" height="56" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>
+<text x="975.0" y="124.0" font-size="13" font-weight="700" fill="#1F2933" text-anchor="middle">Rubric scorer</text>
+<text x="975.0" y="141.1" font-size="13" font-weight="400" fill="#52606D" text-anchor="middle">same for every extractor</text>
 <rect x="870" y="196" width="210" height="56" rx="10" fill="#FFF4DB" stroke="#B7841A" stroke-width="1.6"/>
 <text x="975.0" y="220.1" font-size="12.5" font-weight="700" fill="#1F2933" text-anchor="middle">Heuristic degraded mode</text>
 <text x="975.0" y="236.6" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="middle">+ error queue · conf. −0.1</text>
 <polyline points="370,128 420,128" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <polyline points="590,128 640,128" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
-<rect x="593.9" y="110" width="42.2" height="17" rx="4" fill="#FFFFFF"/>
-<text x="615" y="122" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">valid</text>
-<polyline points="505,156 505,196" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
-<rect x="507.5" y="168" width="55.1" height="17" rx="4" fill="#FFFFFF"/>
-<text x="535" y="180" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">invalid</text>
-<polyline points="420,224 395,224 395,142 370,142" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="600.3" y="110" width="29.3" height="17" rx="4" fill="#FFFFFF"/>
+<text x="615" y="122" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">yes</text>
+<polyline points="820,128 870,128" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <polyline points="250,156 250,196" fill="none" stroke="#4A5568" stroke-width="1.6" stroke-dasharray="5 4"/>
 <rect x="204.9" y="168" width="42.2" height="17" rx="4" fill="#FFFFFF"/>
 <text x="226" y="180" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">error</text>
 <polyline points="320,196 320,156" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
 <rect x="322.9" y="168" width="42.2" height="17" rx="4" fill="#FFFFFF"/>
 <text x="344" y="180" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">retry</text>
-<polyline points="285,100 285,82 975,82 975,100" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
-<rect x="454.3" y="75" width="351.3" height="17" rx="4" fill="#FFFFFF"/>
-<text x="630" y="87" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">3 attempts used, or 401 / 403 / 404 (fatal: no retry)</text>
-<polyline points="975,156 975,196" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
-<rect x="981.0" y="168" width="68.0" height="17" rx="4" fill="#FFFFFF"/>
-<text x="1015" y="180" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">fails too</text>
+<polyline points="505,156 505,196" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="432.4" y="170" width="145.2" height="17" rx="4" fill="#FFFFFF"/>
+<text x="505" y="182" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">no / 3 attempts / 401</text>
+<polyline points="820,210 845,210 845,142 870,142" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="833.6" y="164" width="22.9" height="17" rx="4" fill="#FFFFFF"/>
+<text x="845" y="176" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">ok</text>
+<polyline points="820,238 870,238" fill="none" stroke="#4A5568" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="823.9" y="220" width="42.2" height="17" rx="4" fill="#FFFFFF"/>
+<text x="845" y="232" font-size="11.5" font-weight="400" fill="#52606D" text-anchor="middle">fails</text>
 <rect x="20" y="296" width="1080" height="120" rx="12" fill="#FAFBFC" stroke="#E1E5EA"/>
 <text x="36" y="322" font-size="13" font-weight="700" fill="#52606D" text-anchor="start">CRM writes</text>
 <rect x="200" y="336" width="260" height="56" rx="10" fill="#EEF2F7" stroke="#52637A" stroke-width="1.6"/>

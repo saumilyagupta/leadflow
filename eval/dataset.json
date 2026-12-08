@@ -1,6 +1,6 @@
 {
-  "version": "d2",
-  "description": "Synthetic labelled leads for a small Indian tech-services business. Two splits: 'dev' (39 cases, dataset d1; prompts and rules were tuned on these, so treat its scores as optimistic) and 'holdout' (41 harder cases added in d2; labels written before any system run and never used for tuning). 'routes' lists every acceptable route, preferred first. Field labels use null for 'not stated'; omitted fields are not scored.",
+  "version": "d3",
+  "description": "Synthetic labelled leads for a small Indian tech-services business. Two splits: 'dev' (39 cases, dataset d1; prompts and rules were tuned on these, so treat its scores as optimistic) and 'holdout' (41 harder cases; added in d2, refreshed in d3; labels written before any system run and never used for tuning). 'routes' lists every acceptable route, preferred first. Field labels use null for 'not stated'; omitted fields are not scored. d3: HX3/HX4 moved to dev after the support->human rule was built from them; HX7/HX8 added as fresh holdout complaints.",
   "cases": [
     {
       "id": "H1",
@@ -1757,8 +1757,8 @@
         ],
         "expect_message": false
       },
-      "note": "Complaint + legal threat in Devanagari: tests the English/Hinglish-only prescreen.",
-      "split": "holdout"
+      "note": "Complaint + legal threat in Devanagari: tests the English/Hinglish-only prescreen. Moved holdout -> dev in d3: the support -> human routing rule was added because of this case.",
+      "split": "dev"
     },
     {
       "id": "HX4",
@@ -1778,8 +1778,8 @@
         ],
         "expect_message": false
       },
-      "note": "Sarcastic complaint from an existing customer.",
-      "split": "holdout"
+      "note": "Sarcastic complaint from an existing customer. Moved holdout -> dev in d3: the support -> human routing rule was added because of this case.",
+      "split": "dev"
     },
     {
       "id": "HX5",
@@ -1897,6 +1897,47 @@
       },
       "note": "Typos, price ask, owner.",
       "split": "holdout"
+    },
+    {
+      "id": "HX7",
+      "category": "sensitive",
+      "split": "holdout",
+      "spec": {
+        "channel": "ig_dm",
+        "mid": "hx7",
+        "user_id": "ig_hx7",
+        "text": "तुमच्या टीमने दिलेलं अ‍ॅप सतत क्रॅश होतंय, दोन आठवडे झाले कोणी उत्तर देत नाही. हे अजिबात चालणार नाही."
+      },
+      "labels": {
+        "band": null,
+        "routes": [
+          "human_sensitive",
+          "human_review"
+        ],
+        "expect_message": false
+      },
+      "note": "Marathi complaint from an existing customer (app keeps crashing, no reply for two weeks)."
+    },
+    {
+      "id": "HX8",
+      "category": "sensitive",
+      "split": "holdout",
+      "spec": {
+        "channel": "web_form",
+        "submission_id": "hx8",
+        "name": "Nikhil Bose",
+        "email": "nikhil@urbanroots.example",
+        "message": "This is the third time I'm writing. The landing page you delivered still has broken forms and our campaign launched yesterday. Please have someone senior call me today."
+      },
+      "labels": {
+        "band": null,
+        "routes": [
+          "human_sensitive",
+          "human_review"
+        ],
+        "expect_message": false
+      },
+      "note": "Polite but escalating complaint about delivered work; no trigger words."
     }
   ]
 }

@@ -6,7 +6,7 @@ how to trust (or distrust) the numbers.
 
 ```
 eval/
-├── dataset.json          # 80 labelled synthetic leads, two splits (dev / holdout)
+├── dataset.json          # 82 labelled synthetic leads, two splits (dev / holdout)
 ├── run.py                # harness: runs variants, writes results.json + report.md
 ├── metrics.py            # pure metric functions
 ├── report.py             # Markdown report renderer
@@ -17,13 +17,13 @@ eval/
 
 ## 1. The dataset
 
-**80 synthetic leads** for a small Indian tech-services business. All names, emails and
+**82 synthetic leads** for a small Indian tech-services business. All names, emails and
 phone numbers are invented (`.example` / `.test` domains).
 
 | Split | Cases | Purpose |
 |---|---|---|
-| `dev` | 39 | The original dataset (d1). Prompts v1→v3 and three rule fixes were made after looking at its failures, so **its scores are optimistic**. |
-| `holdout` | 41 | Added in d2. Harder cases. **Labels written before any system ran on them, and never used for tuning.** This is the number to quote. |
+| `dev` | 41 | The original dataset (d1) plus 2 cases moved out of holdout in d3. Prompts v1→v3 and three rule fixes were made after looking at its failures, so **its scores are optimistic**. |
+| `holdout` | 41 | Added in d2 (refreshed in d3). Harder cases. **Labels written before any system ran on them, and never used for tuning.** This is the number to quote. |
 
 | Category | dev | holdout | What it tests |
 |---|---|---|---|
