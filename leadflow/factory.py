@@ -1,24 +1,32 @@
-"""Wire a Pipeline from Settings: LLM extractor when an API key exists, heuristic otherwise."""
+"""Wire a Pipeline from Settings: LLM extractor when a provider key exists, heuristic otherwise."""
 from typing import Optional
 
 from leadflow.config import Settings
 from leadflow.delivery import Deliverer, SimulatedDeliverer
 from leadflow.extractor import HeuristicExtractor, LLMExtractor
-from leadflow.llm import AnthropicClient
+from leadflow.llm import AnthropicClient, LLMClient, OpenAIClient
 from leadflow.pipeline import Pipeline
 from leadflow.repository import Repository
+
+CLIENTS = {"openai": OpenAIClient, "anthropic": AnthropicClient}
+
+
+def make_client(provider: str, api_key: str, model: str, timeout_s: float) -> LLMClient:
+    if provider not in CLIENTS:
+        raise ValueError("unknown LLM provider: " + str(provider))
+    return CLIENTS[provider](api_key, model, timeout_s)
 
 
 def build_extractor(settings: Settings, prompt_version: Optional[str] = None,
                     model: Optional[str] = None):
-    if not settings.anthropic_api_key:
+    if not settings.llm_provider or not settings.api_key:
         return HeuristicExtractor()
-    primary = AnthropicClient(settings.anthropic_api_key, model or settings.primary_model,
-                              settings.llm_timeout_s)
+    primary = make_client(settings.llm_provider, settings.api_key, model or settings.primary_model,
+                          settings.llm_timeout_s)
     clients = [primary]
     if settings.fallback_model and settings.fallback_model != primary.model:
-        clients.append(AnthropicClient(settings.anthropic_api_key, settings.fallback_model,
-                                       settings.llm_timeout_s))
+        clients.append(make_client(settings.llm_provider, settings.api_key, settings.fallback_model,
+                                   settings.llm_timeout_s))
     return LLMExtractor(clients, prompt_version=prompt_version or settings.prompt_version)
 
 

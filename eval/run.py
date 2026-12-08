@@ -2,7 +2,7 @@
 
 Usage:
   python -m eval.run                         # heuristic extractor (offline, free)
-  python -m eval.run --variant llm-v2-haiku  # needs ANTHROPIC_API_KEY
+  python -m eval.run --variant openai-v2-4o-mini  # needs OPENAI_API_KEY (.env)
   python -m eval.run --compare --runs 3      # every available variant, side by side
 """
 import argparse
@@ -22,7 +22,7 @@ from eval.report import write_report  # noqa: E402
 from leadflow import samples  # noqa: E402
 from leadflow.config import Settings  # noqa: E402
 from leadflow.extractor import HeuristicExtractor, LLMExtractor  # noqa: E402
-from leadflow.llm import AnthropicClient  # noqa: E402
+from leadflow.factory import make_client  # noqa: E402
 from leadflow.pipeline import Pipeline  # noqa: E402
 from leadflow.repository import Repository  # noqa: E402
 
@@ -32,9 +32,11 @@ REPORTS = ROOT / "eval" / "reports"
 
 VARIANTS = {
     "heuristic": {"kind": "heuristic"},
-    "llm-v1-haiku": {"kind": "llm", "prompt": "v1", "model": "claude-haiku-4-5-20251001"},
-    "llm-v2-haiku": {"kind": "llm", "prompt": "v2", "model": "claude-haiku-4-5-20251001"},
-    "llm-v2-sonnet": {"kind": "llm", "prompt": "v2", "model": "claude-sonnet-5"},
+    "openai-v1-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v1", "model": "gpt-4o-mini"},
+    "openai-v2-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v2", "model": "gpt-4o-mini"},
+    "openai-v2-4o": {"kind": "llm", "provider": "openai", "prompt": "v2", "model": "gpt-4o"},
+    "anthropic-v1-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v1", "model": "claude-haiku-4-5-20251001"},
+    "anthropic-v2-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v2", "model": "claude-haiku-4-5-20251001"},
 }
 
 
@@ -45,8 +47,14 @@ def load_dataset() -> Dict[str, Any]:
 def make_extractor(variant: Dict[str, Any], settings: Settings):
     if variant["kind"] == "heuristic":
         return HeuristicExtractor()
-    client = AnthropicClient(settings.anthropic_api_key, variant["model"], settings.llm_timeout_s)
+    client = make_client(variant["provider"], provider_key(variant, settings), variant["model"],
+                         settings.llm_timeout_s)
     return LLMExtractor([client], prompt_version=variant["prompt"])
+
+
+def provider_key(variant: Dict[str, Any], settings: Settings) -> Optional[str]:
+    return {"openai": settings.openai_api_key, "anthropic": settings.anthropic_api_key}.get(
+        variant.get("provider", ""))
 
 
 def run_once(cases: List[Dict[str, Any]], extractor, settings: Settings) -> List[Dict[str, Any]]:
@@ -87,7 +95,7 @@ def aggregate(summaries: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def available_variants(settings: Settings) -> List[str]:
-    return [n for n, v in VARIANTS.items() if v["kind"] == "heuristic" or settings.anthropic_api_key]
+    return [n for n, v in VARIANTS.items() if v["kind"] == "heuristic" or provider_key(v, settings)]
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -100,8 +108,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     settings = Settings.from_env()
     names = available_variants(settings) if args.compare else [args.variant]
-    if not settings.anthropic_api_key and any(VARIANTS[n]["kind"] == "llm" for n in names):
-        parser.error("ANTHROPIC_API_KEY is required for LLM variants")
+    missing = [n for n in names if VARIANTS[n]["kind"] == "llm" and not provider_key(VARIANTS[n], settings)]
+    if missing:
+        parser.error("no API key for variant(s): " + ", ".join(missing))
     results = [run_variant(n, args.runs, settings) for n in names]
 
     tag = "compare" if args.compare else names[0]

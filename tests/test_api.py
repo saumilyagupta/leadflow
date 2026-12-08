@@ -9,7 +9,6 @@ from leadflow import samples
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("LEADFLOW_DB_PATH", str(tmp_path / "api.db"))
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
     import leadflow.api as api
 
     importlib.reload(api)

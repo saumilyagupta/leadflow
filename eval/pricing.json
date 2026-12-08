@@ -1,5 +1,7 @@
 {
-  "_note": "Assumed list prices in USD per million tokens [input, output]. Verify against current Anthropic pricing before quoting costs.",
+  "_note": "Assumed list prices in USD per million tokens [input, output]. Verify against current provider pricing before quoting costs.",
+  "gpt-4o-mini": {"usd_per_mtok": [0.15, 0.6]},
+  "gpt-4o": {"usd_per_mtok": [2.5, 10.0]},
   "claude-haiku-4-5-20251001": {"usd_per_mtok": [1.0, 5.0]},
   "claude-sonnet-5": {"usd_per_mtok": [3.0, 15.0]}
 }
