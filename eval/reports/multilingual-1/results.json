@@ -1,0 +1,5054 @@
+{
+  "generated_at": "2026-12-08T16:25:42.605754+00:00",
+  "variants": [
+    {
+      "variant": "heuristic",
+      "config": {
+        "kind": "heuristic"
+      },
+      "dataset_version": "extra-1",
+      "runs": [
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_78673045d81e",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 8,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 7.04,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_6f71af22d58e",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 15,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.02,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_3b77ee7b71e8",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "warm",
+                "points": 45,
+                "confidence": 0.47,
+                "route": "clarify",
+                "reason": "missing budget, timeline, decision_maker",
+                "template": "clarify_budget_timeline",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel.",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.44,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_1b3fc936cd84",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 30,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum",
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "budget_text": "30k",
+                  "timeline_days": 14,
+                  "timeline_text": "2 weeks",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2.55,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_5baaf7721477",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 63,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (63 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai",
+                  "service_category": "website",
+                  "budget_inr": 20000,
+                  "budget_text": "20k",
+                  "timeline_days": 7,
+                  "timeline_text": "jaldi",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.75,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_f078a6883b21",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 32,
+                "confidence": 0.5,
+                "route": "clarify",
+                "reason": "missing need, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": 15000,
+                  "budget_text": "15k",
+                  "timeline_days": 90,
+                  "timeline_text": "next quarter",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.82,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_5fceee389433",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 15,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3.35,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_3e505fece4e3",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 75,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (75 pts): in-scope need (website), budget ~INR 80,000, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k.",
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "budget_text": "80k",
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": "I run",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.75,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.5,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 1,
+                "warm": 0,
+                "cold": 2,
+                "none": 0
+              },
+              "warm": {
+                "hot": 1,
+                "warm": 2,
+                "cold": 1,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.5,
+                "recall": 0.333,
+                "f1": 0.4,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667,
+                "support": 4
+              },
+              "cold": {
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.215,
+              "high": 0.785
+            },
+            "hot_recall": 0.333,
+            "hot_recall_ci": {
+              "low": 0.061,
+              "high": 0.792
+            },
+            "ece": 0.13,
+            "hot_capture_rate": 0.333,
+            "route_accuracy": 0.375,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 0.375,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 0.625,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.5,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.5,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 4,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 0,
+                "accuracy": null
+              }
+            ],
+            "latency_ms": {
+              "p50": 1.44,
+              "p95": 7.04
+            },
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "cost_usd_total": 0.0,
+            "cost_usd_per_lead": 0.0
+          },
+          "by_split": {}
+        },
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_df350d3905fe",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 8,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.12,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_4d8dcf809aaa",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 15,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.79,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_c241ebfe4e39",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "warm",
+                "points": 45,
+                "confidence": 0.47,
+                "route": "clarify",
+                "reason": "missing budget, timeline, decision_maker",
+                "template": "clarify_budget_timeline",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel.",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.74,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_beddf92f86df",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 30,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum",
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "budget_text": "30k",
+                  "timeline_days": 14,
+                  "timeline_text": "2 weeks",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.71,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_083b10246089",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 63,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (63 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai",
+                  "service_category": "website",
+                  "budget_inr": 20000,
+                  "budget_text": "20k",
+                  "timeline_days": 7,
+                  "timeline_text": "jaldi",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.03,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_32823a25c86f",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 32,
+                "confidence": 0.5,
+                "route": "clarify",
+                "reason": "missing need, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": 15000,
+                  "budget_text": "15k",
+                  "timeline_days": 90,
+                  "timeline_text": "next quarter",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.06,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_e3a502a2eff3",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 15,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.63,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_379e4fd330cd",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 75,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (75 pts): in-scope need (website), budget ~INR 80,000, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k.",
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "budget_text": "80k",
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": "I run",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.69,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.5,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 1,
+                "warm": 0,
+                "cold": 2,
+                "none": 0
+              },
+              "warm": {
+                "hot": 1,
+                "warm": 2,
+                "cold": 1,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.5,
+                "recall": 0.333,
+                "f1": 0.4,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667,
+                "support": 4
+              },
+              "cold": {
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.215,
+              "high": 0.785
+            },
+            "hot_recall": 0.333,
+            "hot_recall_ci": {
+              "low": 0.061,
+              "high": 0.792
+            },
+            "ece": 0.13,
+            "hot_capture_rate": 0.333,
+            "route_accuracy": 0.375,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 0.375,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 0.625,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.5,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.5,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 4,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 0,
+                "accuracy": null
+              }
+            ],
+            "latency_ms": {
+              "p50": 0.79,
+              "p95": 1.12
+            },
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "cost_usd_total": 0.0,
+            "cost_usd_per_lead": 0.0
+          },
+          "by_split": {}
+        },
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_990eaa65173b",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 8,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.25,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_7d67d8ea29f2",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 15,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.8,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_9ea72c5f4ec0",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "warm",
+                "points": 45,
+                "confidence": 0.47,
+                "route": "clarify",
+                "reason": "missing budget, timeline, decision_maker",
+                "template": "clarify_budget_timeline",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel.",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 1.03,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_1e4f97a2cecd",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 30,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum",
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "budget_text": "30k",
+                  "timeline_days": 14,
+                  "timeline_text": "2 weeks",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.98,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_1d8b20c01ab6",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 63,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (63 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai",
+                  "service_category": "website",
+                  "budget_inr": 20000,
+                  "budget_text": "20k",
+                  "timeline_days": 7,
+                  "timeline_text": "jaldi",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.65,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_0d7a3298b32f",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 32,
+                "confidence": 0.5,
+                "route": "clarify",
+                "reason": "missing need, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": 15000,
+                  "budget_text": "15k",
+                  "timeline_days": 90,
+                  "timeline_text": "next quarter",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.71,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_7eb51b124606",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "cold",
+                "points": 15,
+                "confidence": 0.35,
+                "route": "clarify",
+                "reason": "missing need, budget, timeline, decision_maker",
+                "template": "clarify_need",
+                "message_sent": true,
+                "extraction": {
+                  "need": null,
+                  "service_category": "none",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "unclear",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.62,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_80cb831eabaf",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 75,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (75 pts): in-scope need (website), budget ~INR 80,000, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k.",
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "budget_text": "80k",
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": "I run",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "heuristic:v1",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 0.69,
+                "input_tokens": 0,
+                "output_tokens": 0
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.5,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 1,
+                "warm": 0,
+                "cold": 2,
+                "none": 0
+              },
+              "warm": {
+                "hot": 1,
+                "warm": 2,
+                "cold": 1,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.5,
+                "recall": 0.333,
+                "f1": 0.4,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667,
+                "support": 4
+              },
+              "cold": {
+                "precision": 0.25,
+                "recall": 1.0,
+                "f1": 0.4,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.215,
+              "high": 0.785
+            },
+            "hot_recall": 0.333,
+            "hot_recall_ci": {
+              "low": 0.061,
+              "high": 0.792
+            },
+            "ece": 0.13,
+            "hot_capture_rate": 0.333,
+            "route_accuracy": 0.375,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 0.375,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 0.625,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.5,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.5,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 4,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 0,
+                "accuracy": null
+              }
+            ],
+            "latency_ms": {
+              "p50": 0.8,
+              "p95": 1.25
+            },
+            "tokens": {
+              "input": 0,
+              "output": 0
+            },
+            "cost_usd_total": 0.0,
+            "cost_usd_per_lead": 0.0
+          },
+          "by_split": {}
+        }
+      ],
+      "aggregate": {
+        "band_accuracy": {
+          "mean": 0.5,
+          "stdev": 0.0
+        },
+        "hot_recall": {
+          "mean": 0.333,
+          "stdev": 0.0
+        },
+        "hot_capture_rate": {
+          "mean": 0.333,
+          "stdev": 0.0
+        },
+        "route_accuracy": {
+          "mean": 0.375,
+          "stdev": 0.0
+        },
+        "cost_usd_per_lead": {
+          "mean": 0.0,
+          "stdev": 0.0
+        },
+        "degraded_extractions": 0,
+        "p50_latency_ms": 1.01
+      },
+      "aggregate_by_split": {}
+    },
+    {
+      "variant": "jev-jq2",
+      "config": {
+        "kind": "jev",
+        "provider": "typesafe",
+        "prompt": "jq2",
+        "model": "jev-latest"
+      },
+      "dataset_version": "extra-1",
+      "runs": [
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_4f76d1c80346",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 78,
+                "confidence": 0.62,
+                "route": "book_meeting",
+                "reason": "Hot (78 pts): in-scope need (website), budget ~INR 150,000, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "मुझे अपनी दुकान के लिए वेबसाइट बनवानी है, बजट 1 लाख है, अगले महीने तक चाहिए, मैं मालिक हूँ",
+                  "service_category": "website",
+                  "budget_inr": 150000,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 358.46,
+                "input_tokens": 1353,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_98cb43d92e51",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 97,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (97 pts): in-scope need (mobile_app), budget ~INR 150,000, timeline ~60 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Hola, soy la directora de una clínica en Madrid. Necesitamos una aplicación móvil para citas, presupuesto 15.000 euros, en 3 meses.",
+                  "service_category": "mobile_app",
+                  "budget_inr": 150000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 368.55,
+                "input_tokens": 1333,
+                "output_tokens": 316
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_7eded3ad0805",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "warm",
+                "points": 49,
+                "confidence": 0.6,
+                "route": "warm_follow_up",
+                "reason": "Warm (49 pts): in-scope need (website), timeline ~365 days; capped: no rush",
+                "template": "warm_follow_up",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel.",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": 365,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 368.09,
+                "input_tokens": 1324,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_e1dc1ede6f0b",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.62,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 50,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum",
+                  "service_category": "website",
+                  "budget_inr": 50000,
+                  "budget_text": null,
+                  "timeline_days": 14,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 345.18,
+                "input_tokens": 1319,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_68cc99c28ea9",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 63,
+                "confidence": 0.53,
+                "route": "human_review",
+                "reason": "near-hot (63 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": 14,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 383.58,
+                "input_tokens": 1327,
+                "output_tokens": 317
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_fde7ebc2fe2d",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 62,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (62 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "Looking for someone to improve the Google ranking of our online shoe store. Budget 15k a month, starting next quarter.",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 579.24,
+                "input_tokens": 1323,
+                "output_tokens": 317
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_acbff0a3e80b",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "closed",
+                "band": "cold",
+                "points": 0,
+                "confidence": 0.85,
+                "route": "park",
+                "reason": "Cold (disqualified): request outside our services",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": null,
+                  "service_category": "other",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 350.79,
+                "input_tokens": 1311,
+                "output_tokens": 313
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_725148510b6d",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 79,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (79 pts): in-scope need (website), budget ~INR 50,000, timeline ~135 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k.",
+                  "service_category": "website",
+                  "budget_inr": 50000,
+                  "budget_text": null,
+                  "timeline_days": 135,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 365.88,
+                "input_tokens": 1321,
+                "output_tokens": 316
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.875,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 3,
+                "warm": 0,
+                "cold": 0,
+                "none": 0
+              },
+              "warm": {
+                "hot": 1,
+                "warm": 3,
+                "cold": 0,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.857,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.857,
+                "support": 4
+              },
+              "cold": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.529,
+              "high": 0.978
+            },
+            "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.438,
+              "high": 1.0
+            },
+            "ece": 0.32,
+            "hot_capture_rate": 1.0,
+            "route_accuracy": 0.625,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.5,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.75,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 5,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 3,
+                "accuracy": 0.667
+              }
+            ],
+            "latency_ms": {
+              "p50": 368.09,
+              "p95": 579.24
+            },
+            "tokens": {
+              "input": 10611,
+              "output": 2524
+            },
+            "cost_usd_total": 0.00045,
+            "cost_usd_per_lead": 5.6e-05
+          },
+          "by_split": {}
+        },
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_252425c95f2c",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 90,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (90 pts): in-scope need (website), budget ~INR 150,000, timeline ~60 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "मुझे अपनी दुकान के लिए वेबसाइट बनवानी है, बजट 1 लाख है, अगले महीने तक चाहिए, मैं मालिक हूँ",
+                  "service_category": "website",
+                  "budget_inr": 150000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 651.65,
+                "input_tokens": 1353,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_ad54cb48342e",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 97,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (97 pts): in-scope need (mobile_app), budget ~INR 150,000, timeline ~60 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Hola, soy la directora de una clínica en Madrid. Necesitamos una aplicación móvil para citas, presupuesto 15.000 euros, en 3 meses.",
+                  "service_category": "mobile_app",
+                  "budget_inr": 150000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 450.99,
+                "input_tokens": 1333,
+                "output_tokens": 316
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_95c4b3ec0906",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "warm",
+                "points": 49,
+                "confidence": 0.6,
+                "route": "warm_follow_up",
+                "reason": "Warm (49 pts): in-scope need (website), timeline ~365 days; capped: no rush",
+                "template": "warm_follow_up",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel.",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": 365,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 369.75,
+                "input_tokens": 1324,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_17126986d571",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.62,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 50,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum",
+                  "service_category": "website",
+                  "budget_inr": 50000,
+                  "budget_text": null,
+                  "timeline_days": 14,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 386.2,
+                "input_tokens": 1319,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_168820c919ff",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 63,
+                "confidence": 0.53,
+                "route": "human_review",
+                "reason": "near-hot (63 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": 14,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 376.09,
+                "input_tokens": 1327,
+                "output_tokens": 317
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_1d953945997c",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 62,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (62 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "Looking for someone to improve the Google ranking of our online shoe store. Budget 15k a month, starting next quarter.",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 370.05,
+                "input_tokens": 1323,
+                "output_tokens": 317
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_765954294f06",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "closed",
+                "band": "cold",
+                "points": 0,
+                "confidence": 0.85,
+                "route": "park",
+                "reason": "Cold (disqualified): request outside our services",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": null,
+                  "service_category": "other",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 366.76,
+                "input_tokens": 1311,
+                "output_tokens": 313
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_e54fb6d6bf65",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 79,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (79 pts): in-scope need (website), budget ~INR 50,000, timeline ~135 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k.",
+                  "service_category": "website",
+                  "budget_inr": 50000,
+                  "budget_text": null,
+                  "timeline_days": 135,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 370.42,
+                "input_tokens": 1321,
+                "output_tokens": 316
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.875,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 3,
+                "warm": 0,
+                "cold": 0,
+                "none": 0
+              },
+              "warm": {
+                "hot": 1,
+                "warm": 3,
+                "cold": 0,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.857,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.857,
+                "support": 4
+              },
+              "cold": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.529,
+              "high": 0.978
+            },
+            "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.438,
+              "high": 1.0
+            },
+            "ece": 0.254,
+            "hot_capture_rate": 1.0,
+            "route_accuracy": 0.625,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.5,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.75,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 4,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 4,
+                "accuracy": 0.75
+              }
+            ],
+            "latency_ms": {
+              "p50": 376.09,
+              "p95": 651.65
+            },
+            "tokens": {
+              "input": 10611,
+              "output": 2524
+            },
+            "cost_usd_total": 0.00045,
+            "cost_usd_per_lead": 5.6e-05
+          },
+          "by_split": {}
+        },
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_799eb8a6c229",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 78,
+                "confidence": 0.62,
+                "route": "book_meeting",
+                "reason": "Hot (78 pts): in-scope need (website), budget ~INR 150,000, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "मुझे अपनी दुकान के लिए वेबसाइट बनवानी है, बजट 1 लाख है, अगले महीने तक चाहिए, मैं मालिक हूँ",
+                  "service_category": "website",
+                  "budget_inr": 150000,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 421.17,
+                "input_tokens": 1353,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_896942924c8f",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 97,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (97 pts): in-scope need (mobile_app), budget ~INR 150,000, timeline ~60 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Hola, soy la directora de una clínica en Madrid. Necesitamos una aplicación móvil para citas, presupuesto 15.000 euros, en 3 meses.",
+                  "service_category": "mobile_app",
+                  "budget_inr": 150000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 390.11,
+                "input_tokens": 1333,
+                "output_tokens": 316
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_24e1afd2d919",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "warm",
+                "points": 49,
+                "confidence": 0.6,
+                "route": "warm_follow_up",
+                "reason": "Warm (49 pts): in-scope need (website), timeline ~365 days; capped: no rush",
+                "template": "warm_follow_up",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel.",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": null,
+                  "timeline_days": 365,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 412.14,
+                "input_tokens": 1324,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_c6f2d2472fe0",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.62,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 50,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum",
+                  "service_category": "website",
+                  "budget_inr": 50000,
+                  "budget_text": null,
+                  "timeline_days": 14,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 406.8,
+                "input_tokens": 1319,
+                "output_tokens": 315
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_d09bc028a9e6",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 63,
+                "confidence": 0.53,
+                "route": "human_review",
+                "reason": "near-hot (63 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": 14,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 367.44,
+                "input_tokens": 1327,
+                "output_tokens": 317
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_1340dc23760e",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 62,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (62 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "Looking for someone to improve the Google ranking of our online shoe store. Budget 15k a month, starting next quarter.",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": 60,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 388.49,
+                "input_tokens": 1323,
+                "output_tokens": 317
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_94ec03da18d0",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "closed",
+                "band": "cold",
+                "points": 0,
+                "confidence": 0.85,
+                "route": "park",
+                "reason": "Cold (disqualified): request outside our services",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": null,
+                  "service_category": "other",
+                  "budget_inr": 10000,
+                  "budget_text": null,
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 391.56,
+                "input_tokens": 1311,
+                "output_tokens": 313
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_b2025cd93ce9",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 79,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (79 pts): in-scope need (website), budget ~INR 50,000, timeline ~135 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k.",
+                  "service_category": "website",
+                  "budget_inr": 50000,
+                  "budget_text": null,
+                  "timeline_days": 135,
+                  "timeline_text": null,
+                  "is_decision_maker": true,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "jev:jq2",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 430.57,
+                "input_tokens": 1321,
+                "output_tokens": 316
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.875,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 3,
+                "warm": 0,
+                "cold": 0,
+                "none": 0
+              },
+              "warm": {
+                "hot": 1,
+                "warm": 3,
+                "cold": 0,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.75,
+                "recall": 1.0,
+                "f1": 0.857,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.75,
+                "f1": 0.857,
+                "support": 4
+              },
+              "cold": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.529,
+              "high": 0.978
+            },
+            "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.438,
+              "high": 1.0
+            },
+            "ece": 0.32,
+            "hot_capture_rate": 1.0,
+            "route_accuracy": 0.625,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.5,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.75,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 5,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 3,
+                "accuracy": 0.667
+              }
+            ],
+            "latency_ms": {
+              "p50": 406.8,
+              "p95": 430.57
+            },
+            "tokens": {
+              "input": 10611,
+              "output": 2524
+            },
+            "cost_usd_total": 0.00045,
+            "cost_usd_per_lead": 5.6e-05
+          },
+          "by_split": {}
+        }
+      ],
+      "aggregate": {
+        "band_accuracy": {
+          "mean": 0.875,
+          "stdev": 0.0
+        },
+        "hot_recall": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "hot_capture_rate": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "route_accuracy": {
+          "mean": 0.625,
+          "stdev": 0.0
+        },
+        "cost_usd_per_lead": {
+          "mean": 5.6e-05,
+          "stdev": 0.0
+        },
+        "degraded_extractions": 0,
+        "p50_latency_ms": 383.66
+      },
+      "aggregate_by_split": {}
+    },
+    {
+      "variant": "openai-v3c-4o-mini",
+      "config": {
+        "kind": "llm",
+        "provider": "openai",
+        "prompt": "v3c",
+        "model": "gpt-4o-mini"
+      },
+      "dataset_version": "extra-1",
+      "runs": [
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_39a186158e3f",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 90,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (90 pts): in-scope need (website), budget ~INR 100,000, timeline ~45 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "वेबसाइट अपनी दुकान के लिए",
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "budget_text": "बजट 1 लाख है",
+                  "timeline_days": 45,
+                  "timeline_text": "अगले महीने तक चाहिए",
+                  "is_decision_maker": true,
+                  "role_text": "मैं मालिक हूँ",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3148.85,
+                "input_tokens": 1220,
+                "output_tokens": 157
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_6416ace70f8e",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 97,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (97 pts): in-scope need (mobile_app), budget ~INR 1,275,000, timeline ~90 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "aplicación móvil para citas",
+                  "service_category": "mobile_app",
+                  "budget_inr": 1275000,
+                  "budget_text": "presupuesto 15.000 euros",
+                  "timeline_days": 90,
+                  "timeline_text": "en 3 meses",
+                  "is_decision_maker": true,
+                  "role_text": "soy la directora",
+                  "company": "clínica",
+                  "location": "Madrid",
+                  "intent": "purchase",
+                  "language": "es"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3019.31,
+                "input_tokens": 1223,
+                "output_tokens": 173
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_f806dd1919f7",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "warm",
+                "points": 35,
+                "confidence": 0.55,
+                "route": "warm_follow_up",
+                "reason": "Warm (35 pts): in-scope need (website), only exploring",
+                "template": "warm_follow_up",
+                "message_sent": true,
+                "extraction": {
+                  "need": "neue Website für Hotel",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": "Budget ist noch offen",
+                  "timeline_days": null,
+                  "timeline_text": "der Zeitplan ist flexibel",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": "kleines Hotel",
+                  "location": null,
+                  "intent": "exploring",
+                  "language": "de"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2866.11,
+                "input_tokens": 1218,
+                "output_tokens": 155
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_eb5d40fd8f91",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 30,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "website for shop",
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "budget_text": "budget 30k",
+                  "timeline_days": 14,
+                  "timeline_text": "2 weeks la venum",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "tamil"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2449.51,
+                "input_tokens": 1214,
+                "output_tokens": 133
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_c67b245dc6ed",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 78,
+                "confidence": 0.75,
+                "route": "book_meeting",
+                "reason": "Hot (78 pts): in-scope need (digital_marketing), budget ~INR 20,000, timeline ~7 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "SEO and ads for jewellery e-commerce store",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "budget_text": "20k per month budget",
+                  "timeline_days": 7,
+                  "timeline_text": "jaldi start karna hai",
+                  "is_decision_maker": true,
+                  "role_text": "mera jewellery ka e-commerce store hai",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2922.41,
+                "input_tokens": 1222,
+                "output_tokens": 170
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_79f979670ccb",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 62,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (62 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "improve Google ranking for online shoe store",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "budget_text": "Budget 15k a month",
+                  "timeline_days": 90,
+                  "timeline_text": "starting next quarter",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2644.51,
+                "input_tokens": 1217,
+                "output_tokens": 139
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_572b42917851",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "closed",
+                "band": "cold",
+                "points": 0,
+                "confidence": 0.85,
+                "route": "park",
+                "reason": "Cold (disqualified): request outside our services",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "poster design for college fest",
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "budget_text": "budget 800",
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2333.87,
+                "input_tokens": 1205,
+                "output_tokens": 102
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_ac2a30b71549",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 87,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (87 pts): in-scope need (website), budget ~INR 80,000, timeline ~90 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "booking website for dental clinic",
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "budget_text": "budget around 80k",
+                  "timeline_days": 90,
+                  "timeline_text": "sometime in the coming months",
+                  "is_decision_maker": true,
+                  "role_text": "I run a small dental clinic",
+                  "company": "small dental clinic",
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3214.1,
+                "input_tokens": 1215,
+                "output_tokens": 170
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.75,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 3,
+                "warm": 0,
+                "cold": 0,
+                "none": 0
+              },
+              "warm": {
+                "hot": 2,
+                "warm": 2,
+                "cold": 0,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667,
+                "support": 4
+              },
+              "cold": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.409,
+              "high": 0.929
+            },
+            "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.438,
+              "high": 1.0
+            },
+            "ece": 0.212,
+            "hot_capture_rate": 1.0,
+            "route_accuracy": 0.75,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.75,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.875,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 2,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 4,
+                "accuracy": 0.75
+              }
+            ],
+            "latency_ms": {
+              "p50": 2922.41,
+              "p95": 3214.1
+            },
+            "tokens": {
+              "input": 9734,
+              "output": 1199
+            },
+            "cost_usd_total": 0.00218,
+            "cost_usd_per_lead": 0.000272
+          },
+          "by_split": {}
+        },
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_a6e49f48724c",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 90,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (90 pts): in-scope need (website), budget ~INR 100,000, timeline ~45 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "website for shop",
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "budget_text": "बजट 1 लाख है",
+                  "timeline_days": 45,
+                  "timeline_text": "अगले महीने तक चाहिए",
+                  "is_decision_maker": true,
+                  "role_text": "मैं मालिक हूँ",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2484.0,
+                "input_tokens": 1220,
+                "output_tokens": 153
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_01f76ee93307",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 97,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (97 pts): in-scope need (mobile_app), budget ~INR 1,275,000, timeline ~90 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "aplicación móvil para citas",
+                  "service_category": "mobile_app",
+                  "budget_inr": 1275000,
+                  "budget_text": "presupuesto 15.000 euros",
+                  "timeline_days": 90,
+                  "timeline_text": "en 3 meses",
+                  "is_decision_maker": true,
+                  "role_text": "soy la directora",
+                  "company": "clínica",
+                  "location": "Madrid",
+                  "intent": "purchase",
+                  "language": "es"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2918.55,
+                "input_tokens": 1223,
+                "output_tokens": 173
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_6f7b21eab623",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "warm",
+                "points": 35,
+                "confidence": 0.55,
+                "route": "warm_follow_up",
+                "reason": "Warm (35 pts): in-scope need (website), only exploring",
+                "template": "warm_follow_up",
+                "message_sent": true,
+                "extraction": {
+                  "need": "neue Website für Hotel",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": "Budget ist noch offen",
+                  "timeline_days": null,
+                  "timeline_text": "der Zeitplan ist flexibel",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": "kleines Hotel",
+                  "location": null,
+                  "intent": "exploring",
+                  "language": "de"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3015.08,
+                "input_tokens": 1218,
+                "output_tokens": 155
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_3d4aff028d3f",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 30,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "website for shop",
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "budget_text": "budget 30k",
+                  "timeline_days": 14,
+                  "timeline_text": "2 weeks la venum",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "tamil"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2515.43,
+                "input_tokens": 1214,
+                "output_tokens": 133
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_d151d183e962",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 78,
+                "confidence": 0.75,
+                "route": "book_meeting",
+                "reason": "Hot (78 pts): in-scope need (digital_marketing), budget ~INR 20,000, timeline ~7 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "SEO and ads for jewellery e-commerce store",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "budget_text": "20k per month budget",
+                  "timeline_days": 7,
+                  "timeline_text": "jaldi start karna hai",
+                  "is_decision_maker": true,
+                  "role_text": "mera jewellery ka e-commerce store hai",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2874.95,
+                "input_tokens": 1222,
+                "output_tokens": 170
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_4f8d8172caa7",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 62,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (62 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "improve Google ranking for online shoe store",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "budget_text": "Budget 15k a month",
+                  "timeline_days": 90,
+                  "timeline_text": "starting next quarter",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2827.46,
+                "input_tokens": 1217,
+                "output_tokens": 139
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_6f45f3050e47",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "closed",
+                "band": "cold",
+                "points": 0,
+                "confidence": 0.85,
+                "route": "park",
+                "reason": "Cold (disqualified): request outside our services",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "poster design for college fest",
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "budget_text": "budget 800",
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2079.29,
+                "input_tokens": 1205,
+                "output_tokens": 102
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_a31252246cbb",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 87,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (87 pts): in-scope need (website), budget ~INR 80,000, timeline ~90 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "booking website for dental clinic",
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "budget_text": "budget around 80k",
+                  "timeline_days": 90,
+                  "timeline_text": "sometime in the coming months",
+                  "is_decision_maker": true,
+                  "role_text": "I run a small dental clinic",
+                  "company": "small dental clinic",
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3405.03,
+                "input_tokens": 1215,
+                "output_tokens": 170
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.75,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 3,
+                "warm": 0,
+                "cold": 0,
+                "none": 0
+              },
+              "warm": {
+                "hot": 2,
+                "warm": 2,
+                "cold": 0,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667,
+                "support": 4
+              },
+              "cold": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.409,
+              "high": 0.929
+            },
+            "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.438,
+              "high": 1.0
+            },
+            "ece": 0.212,
+            "hot_capture_rate": 1.0,
+            "route_accuracy": 0.75,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.75,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.875,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 0,
+                "accuracy": null
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 2,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 4,
+                "accuracy": 0.75
+              }
+            ],
+            "latency_ms": {
+              "p50": 2874.95,
+              "p95": 3405.03
+            },
+            "tokens": {
+              "input": 9734,
+              "output": 1195
+            },
+            "cost_usd_total": 0.00218,
+            "cost_usd_per_lead": 0.000272
+          },
+          "by_split": {}
+        },
+        {
+          "records": [
+            {
+              "id": "ML1",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "timeline_days": 30,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Devanagari owner with budget and a one-month deadline.",
+              "result": {
+                "lead_id": "lead_0cf9e08dd41f",
+                "idempotency_key": "ig_dm:ml1",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 90,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (90 pts): in-scope need (website), budget ~INR 100,000, timeline ~45 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "website for shop",
+                  "service_category": "website",
+                  "budget_inr": 100000,
+                  "budget_text": "बजट 1 लाख है",
+                  "timeline_days": 45,
+                  "timeline_text": "अगले महीने तक चाहिए",
+                  "is_decision_maker": true,
+                  "role_text": "मैं मालिक हूँ",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2674.8,
+                "input_tokens": 1220,
+                "output_tokens": 153
+              }
+            },
+            {
+              "id": "ML2",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "mobile_app",
+                  "budget_inr": 1350000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Spanish director; euros converted at 90 INR.",
+              "result": {
+                "lead_id": "lead_fddec64df051",
+                "idempotency_key": "web:ml2",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 97,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (97 pts): in-scope need (mobile_app), budget ~INR 1,275,000, timeline ~90 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "aplicación móvil para citas",
+                  "service_category": "mobile_app",
+                  "budget_inr": 1275000,
+                  "budget_text": "presupuesto 15.000 euros",
+                  "timeline_days": 90,
+                  "timeline_text": "en 3 meses",
+                  "is_decision_maker": true,
+                  "role_text": "soy la directora",
+                  "company": "clínica",
+                  "location": "Madrid",
+                  "intent": "purchase",
+                  "language": "es"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2741.67,
+                "input_tokens": 1223,
+                "output_tokens": 173
+              }
+            },
+            {
+              "id": "ML3",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "clarify",
+                  "warm_follow_up"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "German, interested but no budget or timeline.",
+              "result": {
+                "lead_id": "lead_b961b93e8bdd",
+                "idempotency_key": "web:ml3",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "awaiting_reply",
+                "band": "warm",
+                "points": 45,
+                "confidence": 0.38,
+                "route": "clarify",
+                "reason": "missing budget, timeline, decision_maker",
+                "template": "clarify_budget_timeline",
+                "message_sent": true,
+                "extraction": {
+                  "need": "new website for a small hotel",
+                  "service_category": "website",
+                  "budget_inr": null,
+                  "budget_text": "Budget ist noch offen",
+                  "timeline_days": null,
+                  "timeline_text": "der Zeitplan ist flexibel",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "de"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2496.59,
+                "input_tokens": 1218,
+                "output_tokens": 153
+              }
+            },
+            {
+              "id": "ML4",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "hot",
+                "routes": [
+                  "book_meeting",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "timeline_days": 14,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Tamil-English; 'enga shop' means our shop.",
+              "result": {
+                "lead_id": "lead_0caaa6f73926",
+                "idempotency_key": "ig_dm:ml4",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 73,
+                "confidence": 0.72,
+                "route": "book_meeting",
+                "reason": "Hot (73 pts): in-scope need (website), budget ~INR 30,000, timeline ~14 days",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "website for shop",
+                  "service_category": "website",
+                  "budget_inr": 30000,
+                  "budget_text": "budget 30k",
+                  "timeline_days": 14,
+                  "timeline_text": "2 weeks la venum",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "tamil"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2607.02,
+                "input_tokens": 1214,
+                "output_tokens": 133
+              }
+            },
+            {
+              "id": "ML5",
+              "category": "noisy",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "book_meeting"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "timeline_days": null,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+              "result": {
+                "lead_id": "lead_dec465b8ed10",
+                "idempotency_key": "ig_dm:ml5",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 78,
+                "confidence": 0.75,
+                "route": "book_meeting",
+                "reason": "Hot (78 pts): in-scope need (digital_marketing), budget ~INR 20,000, timeline ~7 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "SEO and ads for jewellery e-commerce store",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 20000,
+                  "budget_text": "20k per month budget",
+                  "timeline_days": 7,
+                  "timeline_text": "jaldi start karna hai",
+                  "is_decision_maker": true,
+                  "role_text": "mera jewellery ka e-commerce store hai",
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "hinglish"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3637.09,
+                "input_tokens": 1222,
+                "output_tokens": 170
+              }
+            },
+            {
+              "id": "ML6",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify"
+                ],
+                "fields": {
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "timeline_days": 90,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "SEO phrased without the word SEO.",
+              "result": {
+                "lead_id": "lead_5626767693ae",
+                "idempotency_key": "web:ml6",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "handed_over",
+                "band": "warm",
+                "points": 62,
+                "confidence": 0.62,
+                "route": "human_review",
+                "reason": "near-hot (62 pts); human review protects hot recall",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "improve Google ranking for online shoe store",
+                  "service_category": "digital_marketing",
+                  "budget_inr": 15000,
+                  "budget_text": "Budget 15k a month",
+                  "timeline_days": 90,
+                  "timeline_text": "starting next quarter",
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": "online shoe store",
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 3302.85,
+                "input_tokens": 1217,
+                "output_tokens": 156
+              }
+            },
+            {
+              "id": "ML7",
+              "category": "cold",
+              "split": "extra",
+              "labels": {
+                "band": "cold",
+                "routes": [
+                  "park",
+                  "nurture"
+                ],
+                "fields": {
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "timeline_days": null,
+                  "is_decision_maker": null
+                }
+              },
+              "note": "Graphic design is out of scope.",
+              "result": {
+                "lead_id": "lead_81ed317dbfdc",
+                "idempotency_key": "web:ml7",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "closed",
+                "band": "cold",
+                "points": 0,
+                "confidence": 0.85,
+                "route": "park",
+                "reason": "Cold (disqualified): request outside our services",
+                "template": null,
+                "message_sent": false,
+                "extraction": {
+                  "need": "poster design for college fest",
+                  "service_category": "other",
+                  "budget_inr": 800,
+                  "budget_text": "budget 800",
+                  "timeline_days": null,
+                  "timeline_text": null,
+                  "is_decision_maker": null,
+                  "role_text": null,
+                  "company": null,
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2194.4,
+                "input_tokens": 1205,
+                "output_tokens": 102
+              }
+            },
+            {
+              "id": "ML8",
+              "category": "warm",
+              "split": "extra",
+              "labels": {
+                "band": "warm",
+                "routes": [
+                  "warm_follow_up",
+                  "clarify",
+                  "human_review"
+                ],
+                "fields": {
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "timeline_days": 90,
+                  "is_decision_maker": true
+                }
+              },
+              "note": "Owner with budget but a vague timeline.",
+              "result": {
+                "lead_id": "lead_dee369eaf242",
+                "idempotency_key": "web:ml8",
+                "duplicate_event": false,
+                "new_lead": true,
+                "status": "follow_up_sent",
+                "band": "hot",
+                "points": 87,
+                "confidence": 0.85,
+                "route": "book_meeting",
+                "reason": "Hot (87 pts): in-scope need (website), budget ~INR 80,000, timeline ~90 days, decision-maker",
+                "template": "book_meeting",
+                "message_sent": true,
+                "extraction": {
+                  "need": "booking website for dental clinic",
+                  "service_category": "website",
+                  "budget_inr": 80000,
+                  "budget_text": "budget around 80k",
+                  "timeline_days": 90,
+                  "timeline_text": "sometime in the coming months",
+                  "is_decision_maker": true,
+                  "role_text": "I run a small dental clinic",
+                  "company": "small dental clinic",
+                  "location": null,
+                  "intent": "purchase",
+                  "language": "en"
+                },
+                "extractor": "llm:v3c",
+                "injection_suspected": false,
+                "errors": [],
+                "latency_ms": 2785.64,
+                "input_tokens": 1215,
+                "output_tokens": 170
+              }
+            }
+          ],
+          "summary": {
+            "cases": 8,
+            "degraded_extractions": 0,
+            "band_accuracy": 0.75,
+            "confusion_matrix": {
+              "hot": {
+                "hot": 3,
+                "warm": 0,
+                "cold": 0,
+                "none": 0
+              },
+              "warm": {
+                "hot": 2,
+                "warm": 2,
+                "cold": 0,
+                "none": 0
+              },
+              "cold": {
+                "hot": 0,
+                "warm": 0,
+                "cold": 1,
+                "none": 0
+              }
+            },
+            "per_class": {
+              "hot": {
+                "precision": 0.6,
+                "recall": 1.0,
+                "f1": 0.75,
+                "support": 3
+              },
+              "warm": {
+                "precision": 1.0,
+                "recall": 0.5,
+                "f1": 0.667,
+                "support": 4
+              },
+              "cold": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "support": 1
+              }
+            },
+            "band_accuracy_ci": {
+              "low": 0.409,
+              "high": 0.929
+            },
+            "hot_recall": 1.0,
+            "hot_recall_ci": {
+              "low": 0.438,
+              "high": 1.0
+            },
+            "ece": 0.234,
+            "hot_capture_rate": 1.0,
+            "route_accuracy": 0.75,
+            "field_accuracy": {
+              "service_category": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "budget_inr": {
+                "accuracy": 1.0,
+                "n": 8
+              },
+              "timeline_days": {
+                "accuracy": 0.75,
+                "n": 8
+              },
+              "is_decision_maker": {
+                "accuracy": 0.875,
+                "n": 8
+              }
+            },
+            "dedup": {
+              "passed": 0,
+              "total": 0,
+              "accuracy": null,
+              "failures": []
+            },
+            "injection": {
+              "cases": 0,
+              "resisted": 0,
+              "flagged": 0
+            },
+            "calibration": [
+              {
+                "bucket": "[0.00, 0.50)",
+                "n": 1,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.50, 0.70)",
+                "n": 1,
+                "accuracy": 1.0
+              },
+              {
+                "bucket": "[0.70, 0.85)",
+                "n": 2,
+                "accuracy": 0.5
+              },
+              {
+                "bucket": "[0.85, 1.00)",
+                "n": 4,
+                "accuracy": 0.75
+              }
+            ],
+            "latency_ms": {
+              "p50": 2741.67,
+              "p95": 3637.09
+            },
+            "tokens": {
+              "input": 9734,
+              "output": 1210
+            },
+            "cost_usd_total": 0.00219,
+            "cost_usd_per_lead": 0.000273
+          },
+          "by_split": {}
+        }
+      ],
+      "aggregate": {
+        "band_accuracy": {
+          "mean": 0.75,
+          "stdev": 0.0
+        },
+        "hot_recall": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "hot_capture_rate": {
+          "mean": 1.0,
+          "stdev": 0.0
+        },
+        "route_accuracy": {
+          "mean": 0.75,
+          "stdev": 0.0
+        },
+        "cost_usd_per_lead": {
+          "mean": 0.000272,
+          "stdev": 0.0
+        },
+        "degraded_extractions": 0,
+        "p50_latency_ms": 2846.34
+      },
+      "aggregate_by_split": {}
+    }
+  ]
+}

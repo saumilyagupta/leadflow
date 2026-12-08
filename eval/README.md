@@ -146,7 +146,17 @@ Variants (`VARIANTS` in `run.py`):
 4. If you change prompts or rules because of a holdout failure, that case is no longer
    held out. Move it to `dev` and write new holdout cases.
 
-## 6. Limitations
+## 6. Extra batches
+
+| File | Cases | Who wrote it | Use |
+|---|---|---|---|
+| `independent_batch.json` | 36 | A separate agent role-playing sales ops, no code access | Fairer test than the holdout; not tuned on; still not a human salesperson |
+| `multilingual_batch.json` | 8 | Repository author | Development data for non-English and category-trap leads; kept apart so the committed `d3` reports stay valid |
+
+Run with `--dataset eval/<file>`. Reports show 95% Wilson intervals, ECE and a reliability table, and the
+`fallback-jev-down` / `fallback-all-down` variants inject outages (see `eval/faults.py`).
+
+## 7. Limitations
 
 - **Same author.** The holdout was written by the same person or model that built the
   system. It is unseen, but not independent. Ideally a salesperson writes the next batch.

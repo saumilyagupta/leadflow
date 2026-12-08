@@ -21,7 +21,9 @@ from eval.metrics import summarise  # noqa: E402
 from eval.report import write_report  # noqa: E402
 from leadflow import samples  # noqa: E402
 from leadflow.config import Settings  # noqa: E402
-from leadflow.extractor import HeuristicExtractor, LLMExtractor  # noqa: E402
+from eval.faults import OutageExtractor  # noqa: E402
+from leadflow.extractor import ChainExtractor, HeuristicExtractor, LLMExtractor  # noqa: E402
+from leadflow.models import Band, Route  # noqa: E402
 from leadflow.factory import make_client  # noqa: E402
 from leadflow.jev import QUESTIONS, JevClient, JevExtractor  # noqa: E402
 from leadflow.llm import LLMError, LLMFatalError  # noqa: E402
@@ -29,6 +31,7 @@ from leadflow.pipeline import Pipeline  # noqa: E402
 from leadflow.repository import Repository  # noqa: E402
 
 DATASET = ROOT / "eval" / "dataset.json"
+INDEPENDENT = ROOT / "eval" / "independent_batch.json"
 PRICING = ROOT / "eval" / "pricing.json"
 REPORTS = ROOT / "eval" / "reports"
 
@@ -42,24 +45,41 @@ VARIANTS = {
     "jev-jq1": {"kind": "jev", "provider": "typesafe", "prompt": "jq1", "model": "jev-latest"},
     "jev-jq2": {"kind": "jev", "provider": "typesafe", "prompt": "jq2", "model": "jev-latest"},
     "openai-v3c-4o-mini": {"kind": "llm", "provider": "openai", "prompt": "v3c", "model": "gpt-4o-mini"},
+    # Fault injection: primary (Jev) down -> gpt-4o-mini; and both down -> deterministic heuristic.
+    "fallback-jev-down": {"kind": "fallback", "provider": "openai", "prompt": "v3c", "model": "gpt-4o-mini",
+                          "outage": ["primary"]},
+    "fallback-all-down": {"kind": "fallback", "outage": ["primary", "backup"]},
     "anthropic-v1-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v1", "model": "claude-haiku-4-5-20251001"},
     "anthropic-v2-haiku": {"kind": "llm", "provider": "anthropic", "prompt": "v2", "model": "claude-haiku-4-5-20251001"},
 }
 
 
-def load_dataset() -> Dict[str, Any]:
-    return json.loads(DATASET.read_text(encoding="utf-8"))
+def load_dataset(path: Path = DATASET) -> Dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def make_extractor(variant: Dict[str, Any], settings: Settings):
     if variant["kind"] == "heuristic":
         return HeuristicExtractor()
+    if variant["kind"] == "fallback":
+        primary = OutageExtractor("jev")
+        if "backup" in variant["outage"]:
+            return ChainExtractor([primary, OutageExtractor("openai")])
+        client = make_client(variant["provider"], provider_key(variant, settings), variant["model"],
+                             settings.llm_timeout_s)
+        return ChainExtractor([primary, LLMExtractor([client], prompt_version=variant["prompt"])])
     if variant["kind"] == "jev":
         return JevExtractor(JevClient(provider_key(variant, settings), variant["model"], settings.llm_timeout_s),
                             question_set=variant["prompt"])
     client = make_client(variant["provider"], provider_key(variant, settings), variant["model"],
                          settings.llm_timeout_s)
     return LLMExtractor([client], prompt_version=variant["prompt"])
+
+
+def needs_key(variant: Dict[str, Any]) -> bool:
+    if variant["kind"] == "heuristic":
+        return False
+    return not (variant["kind"] == "fallback" and "backup" in variant["outage"])
 
 
 def provider_key(variant: Dict[str, Any], settings: Settings) -> Optional[str]:
@@ -82,8 +102,8 @@ def run_once(cases: List[Dict[str, Any]], extractor, settings: Settings) -> List
     return records
 
 
-def run_variant(name: str, runs: int, settings: Settings) -> Dict[str, Any]:
-    dataset = load_dataset()
+def run_variant(name: str, runs: int, settings: Settings, dataset_path: Path = DATASET) -> Dict[str, Any]:
+    dataset = load_dataset(dataset_path)
     variant = VARIANTS[name]
     pricing = json.loads(PRICING.read_text(encoding="utf-8")) if PRICING.exists() else {}
     price = pricing.get(variant.get("model", ""), {}).get("usd_per_mtok")
@@ -94,7 +114,9 @@ def run_variant(name: str, runs: int, settings: Settings) -> Dict[str, Any]:
     return finish_variant({"variant": name, "config": variant, "dataset_version": dataset["version"]}, all_runs)
 
 
-SPLITS = ("dev", "holdout")
+SPLITS = ("dev", "holdout", "independent")
+VALID_BANDS = frozenset(b.value for b in Band)
+VALID_ROUTES = frozenset(r.value for r in Route)
 
 
 def summarise_run(records: List[Dict[str, Any]], price) -> Dict[str, Any]:
@@ -127,7 +149,7 @@ def aggregate(summaries: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 
 def available_variants(settings: Settings) -> List[str]:
-    return [n for n, v in VARIANTS.items() if v["kind"] == "heuristic" or provider_key(v, settings)]
+    return [n for n, v in VARIANTS.items() if not needs_key(v) or provider_key(v, settings)]
 
 
 def preflight(names: List[str], settings: Settings) -> List[str]:
@@ -136,7 +158,7 @@ def preflight(names: List[str], settings: Settings) -> List[str]:
     usable = []
     for name in names:
         variant = VARIANTS[name]
-        if variant["kind"] == "heuristic":
+        if not needs_key(variant):
             usable.append(name)
             continue
         try:
@@ -176,6 +198,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--compare", action="store_true", help="run every available variant")
     parser.add_argument("--runs", type=int, default=1, help="repeat each variant (LLM variance)")
     parser.add_argument("--variants", default=None, help="comma-separated variants to compare")
+    parser.add_argument("--dataset", default=str(DATASET), help="labelled cases file (default eval/dataset.json)")
     parser.add_argument("--out", default=None, help="output directory (default eval/reports/<tag>)")
     parser.add_argument("--from-results", default=None, help="re-render an existing results.json (no API calls)")
     args = parser.parse_args(argv)
@@ -191,10 +214,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         settings = Settings.from_env()
         names = selected or (available_variants(settings) if args.compare else [args.variant])
-        missing = [n for n in names if VARIANTS[n]["kind"] != "heuristic" and not provider_key(VARIANTS[n], settings)]
+        missing = [n for n in names if needs_key(VARIANTS[n]) and not provider_key(VARIANTS[n], settings)]
         if missing:
             parser.error("no API key for variant(s): " + ", ".join(missing))
-        results = [run_variant(n, args.runs, settings) for n in preflight(names, settings)]
+        results = [run_variant(n, args.runs, settings, Path(args.dataset)) for n in preflight(names, settings)]
         tag = "compare" if (args.compare or selected) else names[0]
         out_dir = Path(args.out) if args.out else REPORTS / tag
         payload = {"generated_at": datetime.now(timezone.utc).isoformat(), "variants": results}

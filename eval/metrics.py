@@ -1,5 +1,6 @@
 """Pure metric functions over per-case eval records."""
-from typing import Any, Dict, List, Optional, Sequence
+import math
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 BANDS = ["hot", "warm", "cold"]
 CONF_BUCKETS = [(0.0, 0.5), (0.5, 0.7), (0.7, 0.85), (0.85, 1.01)]
@@ -126,6 +127,47 @@ def calibration(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return rows
 
 
+def wilson_interval(successes: int, total: int, z: float = 1.96) -> Tuple[float, float]:
+    """95% Wilson score interval for a proportion; honest about small samples (unlike +/- stdev)."""
+    if total <= 0:
+        return 0.0, 1.0
+    p = successes / total
+    denom = 1 + z * z / total
+    centre = (p + z * z / (2 * total)) / denom
+    half = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / denom
+    return round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3)
+
+
+def expected_calibration_error(records: List[Dict[str, Any]]) -> Optional[float]:
+    """Weighted mean gap between stated confidence and observed band accuracy per confidence bucket."""
+    scored = [r for r in records if r["labels"].get("band") and r["result"].get("confidence") is not None]
+    if not scored:
+        return None
+    gap = 0.0
+    for low, high in CONF_BUCKETS:
+        bucket = [r for r in scored if low <= r["result"]["confidence"] < high]
+        if not bucket:
+            continue
+        accuracy = sum(r["result"].get("band") == r["labels"]["band"] for r in bucket) / len(bucket)
+        mean_confidence = sum(r["result"]["confidence"] for r in bucket) / len(bucket)
+        gap += len(bucket) / len(scored) * abs(accuracy - mean_confidence)
+    return round(gap, 3)
+
+
+def _ci(bounds: Tuple[float, float]) -> Dict[str, float]:
+    return {"low": bounds[0], "high": bounds[1]}
+
+
+def band_accuracy_interval(matrix: Dict[str, Dict[str, int]]) -> Tuple[float, float]:
+    total = sum(sum(row.values()) for row in matrix.values())
+    return wilson_interval(sum(matrix[b][b] for b in BANDS), total)
+
+
+def hot_recall_interval(records: List[Dict[str, Any]]) -> Tuple[float, float]:
+    hot = [r for r in records if r["labels"].get("band") == "hot"]
+    return wilson_interval(sum(r["result"].get("band") == "hot" for r in hot), len(hot))
+
+
 def percentile(values: List[float], pct: float) -> float:
     if not values:
         return 0.0
@@ -149,7 +191,10 @@ def summarise(records: List[Dict[str, Any]], price_per_mtok: Optional[Sequence[f
         "band_accuracy": band_accuracy(matrix),
         "confusion_matrix": matrix,
         "per_class": classes,
+        "band_accuracy_ci": _ci(band_accuracy_interval(matrix)),
         "hot_recall": classes["hot"]["recall"],
+        "hot_recall_ci": _ci(hot_recall_interval(records)),
+        "ece": expected_calibration_error(records),
         "hot_capture_rate": hot_capture_rate(records),
         "route_accuracy": route_accuracy(records),
         "field_accuracy": field_accuracy(records),

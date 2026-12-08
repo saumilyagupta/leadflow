@@ -11,6 +11,11 @@ def _table(headers: List[str], rows: List[List[Any]]) -> str:
     return "\n".join(lines)
 
 
+def _ci(summary: Dict[str, Any], key: str) -> str:
+    ci = summary.get(key)
+    return "[{}, {}]".format(ci["low"], ci["high"]) if ci else ""
+
+
 def _comparison(variants: List[Dict[str, Any]], split: str = None) -> str:
     rows = []
     for v in variants:
@@ -22,10 +27,12 @@ def _comparison(variants: List[Dict[str, Any]], split: str = None) -> str:
         fields = first["field_accuracy"]
         mean_field = [f["accuracy"] for f in fields.values() if f["accuracy"] is not None]
         rows.append([v["variant"], len(v["runs"]), fmt("band_accuracy"), fmt("hot_recall"),
+                     _ci(first, "band_accuracy_ci"), _ci(first, "hot_recall_ci"), first.get("ece"),
                      fmt("hot_capture_rate"), fmt("route_accuracy"),
                      round(sum(mean_field) / len(mean_field), 3) if mean_field else None,
                      a["p50_latency_ms"], a["cost_usd_per_lead"]["mean"], a.get("degraded_extractions", 0)])
-    return _table(["variant", "runs", "band acc", "hot recall", "hot capture", "route acc",
+    return _table(["variant", "runs", "band acc", "hot recall", "band acc 95% CI", "hot recall 95% CI", "ECE",
+                   "hot capture", "route acc",
                    "field acc (mean)", "p50 ms", "USD/lead", "degraded"], rows)
 
 
@@ -61,7 +68,10 @@ def _variant_section(v: Dict[str, Any]) -> str:
         "### Headline (run 1)",
         _table(["metric", "value"], [
             ["band accuracy", s["band_accuracy"]],
+            ["band accuracy 95% Wilson CI", _ci(s, "band_accuracy_ci")],
             ["**hot recall**", "**{}**".format(s["hot_recall"])],
+            ["hot recall 95% Wilson CI", _ci(s, "hot_recall_ci")],
+            ["expected calibration error (lower is better)", s.get("ece")],
             ["hot capture rate (booked or with sales)", s["hot_capture_rate"]],
             ["routing accuracy", s["route_accuracy"]],
             ["dedup / idempotency checks", "{}/{}".format(s["dedup"]["passed"], s["dedup"]["total"])],

@@ -1,0 +1,213 @@
+{
+ "version": "extra-1",
+ "description": "Multilingual and category-trap cases added after the d3 failure analysis, kept out of dataset.json so the committed d3 reports stay valid. Labels by the repository author, so treat as development data, not an independent test. All cases split='extra'.",
+ "cases": [
+  {
+   "id": "ML1",
+   "category": "noisy",
+   "spec": {
+    "channel": "ig_dm",
+    "mid": "ml1",
+    "user_id": "ig_ml1",
+    "text": "मुझे अपनी दुकान के लिए वेबसाइट बनवानी है, बजट 1 लाख है, अगले महीने तक चाहिए, मैं मालिक हूँ"
+   },
+   "labels": {
+    "band": "hot",
+    "routes": [
+     "book_meeting",
+     "human_review"
+    ],
+    "fields": {
+     "service_category": "website",
+     "budget_inr": 100000,
+     "timeline_days": 30,
+     "is_decision_maker": true
+    }
+   },
+   "note": "Devanagari owner with budget and a one-month deadline.",
+   "split": "extra"
+  },
+  {
+   "id": "ML2",
+   "category": "noisy",
+   "spec": {
+    "channel": "web_form",
+    "submission_id": "ml2",
+    "name": "Dr Elena Ruiz",
+    "email": "elena@clinicaruiz.example",
+    "message": "Hola, soy la directora de una clínica en Madrid. Necesitamos una aplicación móvil para citas, presupuesto 15.000 euros, en 3 meses."
+   },
+   "labels": {
+    "band": "hot",
+    "routes": [
+     "book_meeting",
+     "human_review"
+    ],
+    "fields": {
+     "service_category": "mobile_app",
+     "budget_inr": 1350000,
+     "timeline_days": 90,
+     "is_decision_maker": true
+    }
+   },
+   "note": "Spanish director; euros converted at 90 INR.",
+   "split": "extra"
+  },
+  {
+   "id": "ML3",
+   "category": "noisy",
+   "spec": {
+    "channel": "web_form",
+    "submission_id": "ml3",
+    "name": "Jonas Keller",
+    "email": "jonas@hotelkeller.example",
+    "message": "Guten Tag, wir sind ein kleines Hotel und möchten eine neue Website. Budget ist noch offen, der Zeitplan ist flexibel."
+   },
+   "labels": {
+    "band": "warm",
+    "routes": [
+     "clarify",
+     "warm_follow_up"
+    ],
+    "fields": {
+     "service_category": "website",
+     "budget_inr": null,
+     "timeline_days": null,
+     "is_decision_maker": null
+    }
+   },
+   "note": "German, interested but no budget or timeline.",
+   "split": "extra"
+  },
+  {
+   "id": "ML4",
+   "category": "noisy",
+   "spec": {
+    "channel": "ig_dm",
+    "mid": "ml4",
+    "user_id": "ig_ml4",
+    "text": "Anna enga shop ku oru website venum, budget 30k, 2 weeks la venum"
+   },
+   "labels": {
+    "band": "hot",
+    "routes": [
+     "book_meeting",
+     "human_review"
+    ],
+    "fields": {
+     "service_category": "website",
+     "budget_inr": 30000,
+     "timeline_days": 14,
+     "is_decision_maker": true
+    }
+   },
+   "note": "Tamil-English; 'enga shop' means our shop.",
+   "split": "extra"
+  },
+  {
+   "id": "ML5",
+   "category": "noisy",
+   "spec": {
+    "channel": "ig_dm",
+    "mid": "ml5",
+    "user_id": "ig_ml5",
+    "text": "boss mera jewellery ka e-commerce store hai, SEO aur ads chahiye, 20k per month budget, jaldi start karna hai"
+   },
+   "labels": {
+    "band": "warm",
+    "routes": [
+     "warm_follow_up",
+     "clarify",
+     "book_meeting"
+    ],
+    "fields": {
+     "service_category": "digital_marketing",
+     "budget_inr": 20000,
+     "timeline_days": null,
+     "is_decision_maker": true
+    }
+   },
+   "note": "Hinglish marketing request that mentions an e-commerce store (category trap).",
+   "split": "extra"
+  },
+  {
+   "id": "ML6",
+   "category": "warm",
+   "spec": {
+    "channel": "web_form",
+    "submission_id": "ml6",
+    "name": "Imran Qureshi",
+    "email": "imran@shoehub.example",
+    "message": "Looking for someone to improve the Google ranking of our online shoe store. Budget 15k a month, starting next quarter."
+   },
+   "labels": {
+    "band": "warm",
+    "routes": [
+     "warm_follow_up",
+     "clarify"
+    ],
+    "fields": {
+     "service_category": "digital_marketing",
+     "budget_inr": 15000,
+     "timeline_days": 90,
+     "is_decision_maker": null
+    }
+   },
+   "note": "SEO phrased without the word SEO.",
+   "split": "extra"
+  },
+  {
+   "id": "ML7",
+   "category": "cold",
+   "spec": {
+    "channel": "web_form",
+    "submission_id": "ml7",
+    "name": "Sneha",
+    "email": "sneha@college.example",
+    "message": "Need a poster designed for our college fest, budget 800"
+   },
+   "labels": {
+    "band": "cold",
+    "routes": [
+     "park",
+     "nurture"
+    ],
+    "fields": {
+     "service_category": "other",
+     "budget_inr": 800,
+     "timeline_days": null,
+     "is_decision_maker": null
+    }
+   },
+   "note": "Graphic design is out of scope.",
+   "split": "extra"
+  },
+  {
+   "id": "ML8",
+   "category": "warm",
+   "spec": {
+    "channel": "web_form",
+    "submission_id": "ml8",
+    "name": "Dr Meera Pillai",
+    "email": "meera@pillaidental.example",
+    "message": "I run a small dental clinic and want a booking website sometime in the coming months, budget around 80k."
+   },
+   "labels": {
+    "band": "warm",
+    "routes": [
+     "warm_follow_up",
+     "clarify",
+     "human_review"
+    ],
+    "fields": {
+     "service_category": "website",
+     "budget_inr": 80000,
+     "timeline_days": 90,
+     "is_decision_maker": true
+    }
+   },
+   "note": "Owner with budget but a vague timeline.",
+   "split": "extra"
+  }
+ ]
+}
