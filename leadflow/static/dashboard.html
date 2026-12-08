@@ -131,6 +131,7 @@
   <h1>Leadflow <span>· lead desk</span></h1>
   <span class="badge" id="extractor">…</span>
   <div class="spacer"></div>
+  <input type="password" id="adminkey" placeholder="admin API key" autocomplete="off" style="width:150px" aria-label="Admin API key">
   <label class="status"><input type="checkbox" id="auto" checked> auto-refresh</label>
   <button class="btn" id="refresh" type="button">Refresh</button>
 </header>
@@ -214,8 +215,17 @@ function el(tag, props, ...children) {
   }
   return node;
 }
+function adminKey() {
+  const el = document.getElementById("adminkey");
+  try { if (el && el.value) sessionStorage.setItem("leadflow_key", el.value); } catch (e) {}
+  if (el && el.value) return el.value;
+  try { return sessionStorage.getItem("leadflow_key") || ""; } catch (e) { return ""; }
+}
 async function api(path, opts) {
-  const res = await fetch(path, opts);
+  const o = Object.assign({}, opts);
+  const key = adminKey();
+  if (key) o.headers = Object.assign({}, o.headers, { "X-API-Key": key });
+  const res = await fetch(path, o);
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.detail || ("HTTP " + res.status));
   return body.data;
@@ -364,7 +374,7 @@ $("sim").addEventListener("submit", async (e) => {
         message: { mid: id, text: f.message.value } }] }] };
   $("sim-result").textContent = "Processing (LLM extraction takes ~2–3 s)…";
   try {
-    const [r] = await api("/webhooks/" + f.channel.value, {
+    const [r] = await api("/simulate/" + f.channel.value, {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
     $("sim-result").textContent = "→ " + (r.band || "no band") + " · route " + r.route + " · status " + r.status +
       (r.message_sent ? " · message sent" : "") + (r.injection_suspected ? " · injection flagged" : "") + "\n" + (r.reason || "");

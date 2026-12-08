@@ -63,6 +63,11 @@ CREATE TABLE IF NOT EXISTS outbox (
     created_at TEXT NOT NULL, sent_at TEXT,
     UNIQUE (lead_id, template)
 );
+CREATE TABLE IF NOT EXISTS extraction_cache (
+    cache_key TEXT PRIMARY KEY,
+    result_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS error_queue (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     lead_id TEXT, stage TEXT NOT NULL, error TEXT NOT NULL, context_masked TEXT,
@@ -227,12 +232,25 @@ class Repository:
         )
 
     def save_qualification(self, lead_id: str, extraction: dict, band: str, points: int,
-                           confidence: float, reason: str, signals: dict) -> None:
+                           confidence: float, reason: str, signals: dict,
+                           company: Optional[str] = None) -> None:
+        """Persist the scored extraction. A company already on the lead (e.g. typed into the form) wins."""
         self._execute(
             "UPDATE leads SET extraction_json = ?, band = ?, points = ?, confidence = ?, reason = ?,"
-            " signals_json = ?, updated_at = ? WHERE id = ?",
+            " signals_json = ?, company = COALESCE(NULLIF(company, ''), ?), updated_at = ? WHERE id = ?",
             (json.dumps(extraction), band, points, confidence, reason, json.dumps(signals),
-             now_iso(), lead_id),
+             company or None, now_iso(), lead_id),
+        )
+
+    # -- extraction cache ----------------------------------------------------------
+    def cached_extraction(self, cache_key: str) -> Optional[str]:
+        rows = self._query("SELECT result_json FROM extraction_cache WHERE cache_key = ?", (cache_key,))
+        return rows[0]["result_json"] if rows else None
+
+    def cache_extraction(self, cache_key: str, result_json: str) -> None:
+        self._execute(
+            "INSERT OR IGNORE INTO extraction_cache (cache_key, result_json, created_at) VALUES (?,?,?)",
+            (cache_key, result_json, now_iso()),
         )
 
     def increment_clarifications(self, lead_id: str) -> None:

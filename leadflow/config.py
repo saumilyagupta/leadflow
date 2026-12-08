@@ -1,6 +1,6 @@
 """Runtime settings, read from environment variables or a local .env file (never from code)."""
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
@@ -13,6 +13,19 @@ PROVIDER_DEFAULT_MODELS = {
 }
 
 
+def _clean_env_value(raw: str) -> str:
+    """Quoted values keep everything inside the quotes; unquoted values lose a ' #comment' tail."""
+    value = raw.strip()
+    if value[:1] in ('"', "'") and value.endswith(value[:1]) and len(value) >= 2:
+        return value[1:-1]
+    for marker in (" #", "	#"):
+        if marker in value:
+            value = value.split(marker, 1)[0]
+    if value.startswith("#"):
+        return ""
+    return value.strip()
+
+
 def load_env_file(path: Path = DEFAULT_ENV_FILE) -> None:
     """Minimal .env loader: KEY=VALUE lines; real environment variables always win."""
     if not path.exists():
@@ -22,17 +35,17 @@ def load_env_file(path: Path = DEFAULT_ENV_FILE) -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
-        key, value = key.strip(), value.strip().strip('"').strip("'")
+        key, value = key.strip(), _clean_env_value(value)
         if key and key not in os.environ:
             os.environ[key] = value
 
 
 def _env_int(name: str, default: int) -> int:
-    return int(os.environ.get(name, default))
+    return int(os.environ.get(name) or default)
 
 
 def _env_float(name: str, default: float) -> float:
-    return float(os.environ.get(name, default))
+    return float(os.environ.get(name) or default)
 
 
 def resolve_provider(requested: str, openai_key: Optional[str], anthropic_key: Optional[str],
@@ -53,9 +66,9 @@ def resolve_provider(requested: str, openai_key: Optional[str], anthropic_key: O
 @dataclass(frozen=True)
 class Settings:
     llm_provider: Optional[str] = None  # "openai" | "anthropic" | "typesafe" | None (heuristic)
-    openai_api_key: Optional[str] = None
-    anthropic_api_key: Optional[str] = None
-    typesafe_api_key: Optional[str] = None
+    openai_api_key: Optional[str] = field(default=None, repr=False)
+    anthropic_api_key: Optional[str] = field(default=None, repr=False)
+    typesafe_api_key: Optional[str] = field(default=None, repr=False)
     primary_model: str = "gpt-4o-mini"
     fallback_model: str = "gpt-4o"
     prompt_version: str = "v3c"
@@ -69,6 +82,22 @@ class Settings:
     default_country_code: str = "91"
     owner_sales: str = "sales-team"
     owner_review: str = "review-queue"
+    admin_api_key: Optional[str] = field(default=None, repr=False)
+    meta_app_secret: Optional[str] = field(default=None, repr=False)
+    meta_verify_token: Optional[str] = field(default=None, repr=False)
+    website_webhook_secret: Optional[str] = field(default=None, repr=False)
+    require_auth: bool = False
+    rate_limit_per_minute: int = 0
+    quiet_hours: Optional[str] = None  # "21:00-09:00": promotional follow-ups wait until it ends
+    quiet_utc_offset_min: int = 330  # timezone the quiet window is expressed in (default IST)
+    log_json: bool = False
+    smtp_host: Optional[str] = None
+    smtp_port: int = 587
+    smtp_user: Optional[str] = None
+    smtp_password: Optional[str] = field(default=None, repr=False)
+    smtp_from: Optional[str] = None
+    telegram_bot_token: Optional[str] = field(default=None, repr=False)
+    telegram_chat_id: Optional[str] = None
 
     @property
     def api_key(self) -> Optional[str]:
@@ -104,4 +133,20 @@ class Settings:
             min_confidence=_env_float("LEADFLOW_MIN_CONFIDENCE", cls.min_confidence),
             business_name=os.environ.get("LEADFLOW_BUSINESS_NAME", cls.business_name),
             booking_url=os.environ.get("LEADFLOW_BOOKING_URL", cls.booking_url),
+            admin_api_key=os.environ.get("LEADFLOW_ADMIN_API_KEY") or None,
+            meta_app_secret=os.environ.get("META_APP_SECRET") or None,
+            meta_verify_token=os.environ.get("META_VERIFY_TOKEN") or None,
+            website_webhook_secret=os.environ.get("WEBSITE_WEBHOOK_SECRET") or None,
+            require_auth=os.environ.get("LEADFLOW_REQUIRE_AUTH", "").lower() in ("1", "true", "yes"),
+            rate_limit_per_minute=_env_int("LEADFLOW_RATE_LIMIT_PER_MINUTE", cls.rate_limit_per_minute),
+            quiet_hours=os.environ.get("LEADFLOW_QUIET_HOURS") or None,
+            quiet_utc_offset_min=_env_int("LEADFLOW_QUIET_UTC_OFFSET_MIN", cls.quiet_utc_offset_min),
+            log_json=os.environ.get("LEADFLOW_LOG_JSON", "").lower() in ("1", "true", "yes"),
+            smtp_host=os.environ.get("SMTP_HOST") or None,
+            smtp_port=_env_int("SMTP_PORT", cls.smtp_port),
+            smtp_user=os.environ.get("SMTP_USER") or None,
+            smtp_password=os.environ.get("SMTP_PASSWORD") or None,
+            smtp_from=os.environ.get("SMTP_FROM") or None,
+            telegram_bot_token=os.environ.get("TELEGRAM_BOT_TOKEN") or None,
+            telegram_chat_id=os.environ.get("TELEGRAM_CHAT_ID") or None,
         )

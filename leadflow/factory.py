@@ -1,13 +1,16 @@
 """Wire a Pipeline from Settings: LLM extractor when a provider key exists, heuristic otherwise."""
 from typing import Optional
 
+from leadflow.channels import EmailDeliverer, RoutingDeliverer
 from leadflow.config import Settings
 from leadflow.delivery import Deliverer, SimulatedDeliverer
 from leadflow.config import PROVIDER_DEFAULT_MODELS
 from leadflow.extractor import ChainExtractor, HeuristicExtractor, LLMExtractor
 from leadflow.jev import JevClient, JevExtractor
 from leadflow.llm import AnthropicClient, LLMClient, OpenAIClient
+from leadflow.notify import Notifier, NullNotifier, TelegramNotifier
 from leadflow.pipeline import Pipeline
+from leadflow.policy import parse_quiet_hours
 from leadflow.repository import Repository
 
 CLIENTS = {"openai": OpenAIClient, "anthropic": AnthropicClient}
@@ -41,8 +44,28 @@ def build_extractor(settings: Settings, prompt_version: Optional[str] = None,
     return LLMExtractor(clients, prompt_version=prompt_version or settings.prompt_version)
 
 
+def build_deliverer(settings: Settings) -> Deliverer:
+    """Real SMTP email when configured; Instagram DM / WhatsApp stay simulated (see README)."""
+    simulated = SimulatedDeliverer(echo=True)
+    if not (settings.smtp_host and settings.smtp_from):
+        return simulated
+    email = EmailDeliverer(settings.smtp_host, settings.smtp_port, settings.smtp_from,
+                           username=settings.smtp_user, password=settings.smtp_password,
+                           business_name=settings.business_name)
+    return RoutingDeliverer({"email": email}, simulated)
+
+
+def build_notifier(settings: Settings) -> Notifier:
+    if settings.telegram_bot_token and settings.telegram_chat_id:
+        return TelegramNotifier(settings.telegram_bot_token, settings.telegram_chat_id)
+    return NullNotifier()
+
+
 def build_pipeline(settings: Optional[Settings] = None, db_path: Optional[str] = None,
                    deliverer: Optional[Deliverer] = None) -> Pipeline:
     settings = settings or Settings.from_env()
+    if settings.quiet_hours:
+        parse_quiet_hours(settings.quiet_hours)  # fail at boot, not on the first lead
     repo = Repository(db_path or settings.db_path)
-    return Pipeline(repo, settings, build_extractor(settings), deliverer or SimulatedDeliverer(echo=True))
+    return Pipeline(repo, settings, build_extractor(settings), deliverer or build_deliverer(settings),
+                    notifier=build_notifier(settings))

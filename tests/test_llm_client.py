@@ -156,3 +156,18 @@ def test_auth_errors_are_fatal(monkeypatch):
     with pytest.raises(LLMFatalError) as info:
         AnthropicClient("key", "m").complete("s", [])
     assert "authentication_error" in str(info.value)
+
+
+def test_env_loader_strips_inline_comments_so_template_comments_never_become_secrets(tmp_path, monkeypatch):
+    env = tmp_path / ".env"
+    env.write_text('SECRET_A=   # public hint\nSECRET_B=abc  # trailing\nSECRET_C="has # inside"\n', encoding="utf-8")
+    for key in ("SECRET_A", "SECRET_B", "SECRET_C"):
+        monkeypatch.delenv(key, raising=False)
+
+    load_env_file(env)
+
+    import os
+    assert os.environ["SECRET_A"] == "" and os.environ["SECRET_B"] == "abc"
+    assert os.environ["SECRET_C"] == "has # inside"
+    for key in ("SECRET_A", "SECRET_B", "SECRET_C"):
+        monkeypatch.delenv(key, raising=False)
