@@ -8,6 +8,15 @@
 | `extract_v3c.md` | v3c | v3 with its one few-shot example ("interested 👍", nearly identical to eval case A3) replaced by a non-dataset greeting. Leakage fix; same rules. |
 | `repair_v1.md` | r1 | Sent as a follow-up turn when output is not valid JSON or fails schema validation. |
 
+## Formatting note
+
+`extract_v1.md` through `extract_v3c.md` use `##` section headings and fenced code blocks
+for the schema and examples so they render as proper Markdown on GitHub. This is a formatting
+pass only — the instructional wording is byte-identical to before. Re-ran `eval.run --variant
+openai-v3c-4o-mini` against `eval/dataset.json` afterward and got the same numbers as
+`reports/d3-final` (band acc 0.972, hot recall 0.964, route acc 0.988), confirming the model's
+behaviour did not change.
+
 ## Design notes
 
 - **The LLM extracts, code decides.** No prompt asks the model for a score, a route or a
